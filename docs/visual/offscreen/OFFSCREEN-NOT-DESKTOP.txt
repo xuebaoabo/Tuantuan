@@ -1,0 +1,60 @@
+离屏 WPF 布局检查
+
+这是 RenderTargetBitmap 输出，不是真实桌面截图、输入测试或用户验收。测试从未调用 Show，未创建顶层窗口句柄，未发送键鼠输入。
+数据：随机临时数据库，仅含标注为“离屏样例”的测试文字；不读取用户资料，结束后删除测试库。
+100% 表示 96 DPI 离屏像素输出，不证明真实显示器 DPI 行为。卡片构造时读取正式角色 PNG，角色及正文参与布局；没有触发 Loaded、显示窗口或桌面输入。
+轮盘离屏图只有六个入口；中央预留给实际桌宠窗口，不绘制第二只仓鼠。组合效果以真实桌面截图为准。
+
+01-notes-sample.png：520 × 452 DIP；PNG 附带离屏标识。
+02-todos-sample.png：520 × 452 DIP；PNG 附带离屏标识。
+03-reminders-sample.png：356 × 460 DIP；PNG 附带离屏标识。
+04-chat.png：390 × 560 DIP；PNG 附带离屏标识。
+05-translation.png：390 × 560 DIP；PNG 附带离屏标识。
+09-ai-settings.png：620 × 610 DIP；PNG 附带离屏标识。
+31-ai-settings-success.png：620 × 610 DIP；PNG 附带离屏标识。
+32-ai-settings-success-minimum.png：320 × 400 DIP；PNG 附带离屏标识。
+15-speech-settings.png：480 × 680 DIP；PNG 附带离屏标识。
+16-speech-settings-minimum.png：320 × 300 DIP；PNG 附带离屏标识。
+28-settings.png：600 × 640 DIP；PNG 附带离屏标识。
+29-settings-minimum.png：360 × 320 DIP；PNG 附带离屏标识。
+33-settings-sound.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-33-settings-sound.png：360 × 320 DIP；PNG 附带离屏标识。
+34-settings-ai.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-34-settings-ai.png：360 × 320 DIP；PNG 附带离屏标识。
+35-settings-speech.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-35-settings-speech.png：360 × 320 DIP；PNG 附带离屏标识。
+30-settings-bottom.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-30-settings-system.png：360 × 320 DIP；PNG 附带离屏标识。
+10-chat-minimum.png：320 × 400 DIP；PNG 附带离屏标识。
+11-translation-minimum.png：320 × 400 DIP；PNG 附带离屏标识。
+17-translation-speech-error-minimum.png：320 × 400 DIP；PNG 附带离屏标识。
+18-speech-azure.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-18-speech-azure.png：360 × 320 DIP；PNG 附带离屏标识。
+19-speech-kokoro.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-19-speech-kokoro.png：360 × 320 DIP；PNG 附带离屏标识。
+20-speech-cosyvoice.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-20-speech-cosyvoice.png：360 × 320 DIP；PNG 附带离屏标识。
+21-speech-doubao.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-21-speech-doubao.png：360 × 320 DIP；PNG 附带离屏标识。
+22-speech-minimax.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-22-speech-minimax.png：360 × 320 DIP；PNG 附带离屏标识。
+23-speech-aliyun.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-23-speech-aliyun.png：360 × 320 DIP；PNG 附带离屏标识。
+24-speech-tencent.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-24-speech-tencent.png：360 × 320 DIP；PNG 附带离屏标识。
+25-speech-elevenlabs.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-25-speech-elevenlabs.png：360 × 320 DIP；PNG 附带离屏标识。
+26-speech-cartesia.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-26-speech-cartesia.png：360 × 320 DIP；PNG 附带离屏标识。
+27-speech-siliconflow.png：600 × 640 DIP；PNG 附带离屏标识。
+minimum-27-speech-siliconflow.png：360 × 320 DIP；PNG 附带离屏标识。
+06-radial-layout.png：364 × 364 DIP；PNG 附带离屏标识。
+12-note-proposal.png：390 × 550 DIP；PNG 附带离屏标识。
+minimum-12-note-proposal.png：320 × 400 DIP；PNG 附带离屏标识。
+13-todo-proposal.png：390 × 550 DIP；PNG 附带离屏标识。
+minimum-13-todo-proposal.png：320 × 400 DIP；PNG 附带离屏标识。
+14-reminder-proposal.png：390 × 550 DIP；PNG 附带离屏标识。
+minimum-14-reminder-proposal.png：320 × 400 DIP；PNG 附带离屏标识。
+07-reminder-editor-minimum-size.png：320 × 420 DIP；PNG 附带离屏标识。
+08-note-editor-minimum-size.png：460 × 400 DIP；PNG 附带离屏标识。
+结果：上述内容完成布局与 PNG 输出，所有测试窗口句柄为 0。未验证真实焦点、输入法、多屏、系统缩放、透明命中或动画播放。

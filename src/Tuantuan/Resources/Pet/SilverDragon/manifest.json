@@ -1,0 +1,433 @@
+{
+  "version": 1,
+  "character": "银龙",
+  "created": "2026-10-08",
+  "updated": "2026-10-09",
+  "revision": 2,
+  "canvas": {
+    "width": 1254,
+    "height": 1254,
+    "format": "PNG RGBA"
+  },
+  "source": {
+    "method": "OpenAI built-in image_gen, distinct body poses and edited motion keyframes",
+    "reference": "ChatGPT_银龙_完整角色设定书_V1.0.docx / PDF and its embedded visual reference",
+    "variant": "Q版桌宠；沿用银白发、紫瞳、双角、左侧花结、膜翼与鳞尾",
+    "processing": "保留生成原始PNG与alpha；构图修订由image_gen完成，未做程序裁切、缩放、镜像或抠图后处理",
+    "promptSet": "artifacts/silver-dragon-v2/generation-prompts.json",
+    "distinctImages": 29,
+    "newImages": 21,
+    "archivedUnusedImages": [
+      "sleep.png"
+    ],
+    "limits": "低帧数姿态动画：挥手、原地走动、转身、坐下、伸展与跳跃按关键帧播放；不是骨骼动画或高帧率连续动画。原地走动不移动桌宠窗口。"
+  },
+  "states": {
+    "idle": {
+      "label": "自然待机与日常小动作",
+      "frames": [
+        {
+          "file": "idle.png",
+          "durationMs": 10000
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 140
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 9860
+        },
+        {
+          "file": "turn-left.png",
+          "durationMs": 900
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 9100
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 10000
+        },
+        {
+          "file": "stretch.png",
+          "durationMs": 1500
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 8500
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 10000
+        },
+        {
+          "file": "crouch.png",
+          "durationMs": 160
+        },
+        {
+          "file": "sit.png",
+          "durationMs": 2400
+        },
+        {
+          "file": "crouch.png",
+          "durationMs": 160
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 7280
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 10000
+        },
+        {
+          "file": "wave-open.png",
+          "durationMs": 260
+        },
+        {
+          "file": "wave-fold.png",
+          "durationMs": 260
+        },
+        {
+          "file": "wave-open.png",
+          "durationMs": 260
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 9220
+        }
+      ],
+      "loop": true
+    },
+    "blink": {
+      "label": "轻轻眨眼",
+      "frames": [
+        {
+          "file": "idle.png",
+          "durationMs": 80
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 140
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 600
+        }
+      ],
+      "loop": false
+    },
+    "happy": {
+      "label": "开心招呼",
+      "frames": [
+        {
+          "file": "happy.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false
+    },
+    "thinking": {
+      "label": "认真思考",
+      "frames": [
+        {
+          "file": "thinking.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false
+    },
+    "surprised": {
+      "label": "轻微惊讶",
+      "frames": [
+        {
+          "file": "surprised.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false
+    },
+    "reminder": {
+      "label": "温柔提醒",
+      "frames": [
+        {
+          "file": "reminder.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false,
+      "symbol": "clock"
+    },
+    "hold-note": {
+      "label": "坐下写备忘",
+      "frames": [
+        {
+          "file": "hold-note-v2.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false,
+      "symbol": "note"
+    },
+    "hold-book": {
+      "label": "阅读与翻译",
+      "frames": [
+        {
+          "file": "reading.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false,
+      "symbol": "translation"
+    },
+    "hold-list": {
+      "label": "查看待办清单",
+      "frames": [
+        {
+          "file": "hold-list.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false,
+      "symbol": "note"
+    },
+    "confused": {
+      "label": "歪头挠头疑惑",
+      "frames": [
+        {
+          "file": "confused-v2.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false,
+      "symbol": "question"
+    },
+    "error": {
+      "label": "错误反馈",
+      "frames": [
+        {
+          "file": "error.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false,
+      "symbol": "question"
+    },
+    "sleep": {
+      "label": "蜷身睡觉",
+      "frames": [
+        {
+          "file": "sleep-v2.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false
+    },
+    "drowsy": {
+      "label": "坐着打哈欠",
+      "frames": [
+        {
+          "file": "drowsy-v2.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false
+    },
+    "angry": {
+      "label": "抱臂生闷气",
+      "frames": [
+        {
+          "file": "angry.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false
+    },
+    "sad": {
+      "label": "抱膝低落",
+      "frames": [
+        {
+          "file": "sad.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false
+    },
+    "shy": {
+      "label": "侧身害羞",
+      "frames": [
+        {
+          "file": "shy.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false
+    },
+    "talking": {
+      "label": "展开双手说话",
+      "frames": [
+        {
+          "file": "talking.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false
+    },
+    "sit": {
+      "label": "屈膝坐下再起身",
+      "frames": [
+        {
+          "file": "crouch.png",
+          "durationMs": 140
+        },
+        {
+          "file": "sit.png",
+          "durationMs": 1340
+        },
+        {
+          "file": "crouch.png",
+          "durationMs": 180
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 200
+        }
+      ],
+      "loop": false
+    },
+    "lying": {
+      "label": "托腮侧躺",
+      "frames": [
+        {
+          "file": "lying.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false
+    },
+    "stretch": {
+      "label": "伸个懒腰",
+      "frames": [
+        {
+          "file": "idle.png",
+          "durationMs": 120
+        },
+        {
+          "file": "stretch.png",
+          "durationMs": 1280
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 400
+        }
+      ],
+      "loop": false
+    },
+    "wave": {
+      "label": "挥手招呼",
+      "frames": [
+        {
+          "file": "wave-open.png",
+          "durationMs": 280
+        },
+        {
+          "file": "wave-fold.png",
+          "durationMs": 280
+        },
+        {
+          "file": "wave-open.png",
+          "durationMs": 280
+        },
+        {
+          "file": "wave-fold.png",
+          "durationMs": 280
+        },
+        {
+          "file": "wave-open.png",
+          "durationMs": 280
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 360
+        }
+      ],
+      "loop": false
+    },
+    "turn": {
+      "label": "侧面与背面转身",
+      "frames": [
+        {
+          "file": "idle.png",
+          "durationMs": 120
+        },
+        {
+          "file": "turn-left.png",
+          "durationMs": 320
+        },
+        {
+          "file": "turn-back.png",
+          "durationMs": 380
+        },
+        {
+          "file": "turn-right.png",
+          "durationMs": 320
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 500
+        }
+      ],
+      "loop": false
+    },
+    "walk": {
+      "label": "原地轻步走动",
+      "frames": [
+        {
+          "file": "walk-leftstep.png",
+          "durationMs": 320
+        },
+        {
+          "file": "walk-rightstep.png",
+          "durationMs": 320
+        },
+        {
+          "file": "walk-leftstep.png",
+          "durationMs": 320
+        },
+        {
+          "file": "walk-rightstep.png",
+          "durationMs": 320
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 420
+        }
+      ],
+      "loop": false
+    },
+    "jump": {
+      "label": "蓄力轻轻跳起",
+      "frames": [
+        {
+          "file": "crouch.png",
+          "durationMs": 180
+        },
+        {
+          "file": "jump-air.png",
+          "durationMs": 480
+        },
+        {
+          "file": "crouch.png",
+          "durationMs": 180
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 560
+        }
+      ],
+      "loop": false
+    }
+  }
+}

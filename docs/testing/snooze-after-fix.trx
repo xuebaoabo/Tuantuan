@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b5179a16-cf50-4f90-be2d-04802bc69dde" name="13959@LAPTOP-5M36Q4C1 2026-10-07 12:53:00" runUser="LAPTOP-5M36Q4C1\CodexSandboxOffline" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-07T12:53:00.2353791+08:00" queuing="2026-10-07T12:53:00.2353796+08:00" start="2026-10-07T12:52:59.4257266+08:00" finish="2026-10-07T12:53:03.1612472+08:00" />
+  <TestSettings name="default" id="daa569d1-8a64-43a8-b7db-4e2b814fe591">
+    <Deployment runDeploymentRoot="13959_LAPTOP-5M36Q4C1_2026-10-07_12_53_00" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ccf69c53-a684-41a7-bdab-c227c5cbc343" testId="a2741d6a-0dcb-6da0-62fd-a3f6cd4c448e" testName="Tuantuan.Tests.DataStoreTests.CheckDue_RepeatedRecovery_CoalescesMissedOccurrencesAndDeduplicates" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0685265" startTime="2026-10-07T12:52:59.9182768+08:00" endTime="2026-10-07T12:52:59.9923346+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ccf69c53-a684-41a7-bdab-c227c5cbc343" />
+    <UnitTestResult executionId="591285d5-259f-46b4-be5a-3a7fc7d8bb1f" testId="b8e15d05-b90b-0070-9454-b0f3f41d6db0" testName="Tuantuan.Tests.DataStoreTests.SaveReminder_MissingTodo_RollsBackWithoutCancellingExistingOccurrence" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0169566" startTime="2026-10-07T12:53:00.8895741+08:00" endTime="2026-10-07T12:53:00.9064567+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="591285d5-259f-46b4-be5a-3a7fc7d8bb1f" />
+    <UnitTestResult executionId="42d3973f-898c-47ea-84a3-edf8770aa8b3" testId="82cfbb96-270e-8104-f429-3dafdd758536" testName="Tuantuan.Tests.DataStoreTests.GetNextWakeUtc_SnoozeDeadlineAfterCheckedSnapshot_PreservesDeadlineAcrossClockRead" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0192071" startTime="2026-10-07T12:53:00.9546855+08:00" endTime="2026-10-07T12:53:00.9736780+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="42d3973f-898c-47ea-84a3-edf8770aa8b3" />
+    <UnitTestResult executionId="613de6b4-ba0b-4d3a-978c-eb99806dcd6f" testId="2763a779-19d4-9cb0-37d7-223472a0f748" testName="Tuantuan.Tests.DataStoreTests.CheckDue_ClockMovesBackward_DoesNotRepeatAcknowledgedOccurrence" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0270265" startTime="2026-10-07T12:53:00.0319612+08:00" endTime="2026-10-07T12:53:00.0589754+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="613de6b4-ba0b-4d3a-978c-eb99806dcd6f" />
+    <UnitTestResult executionId="a05dfbbe-4357-4d42-8612-f72e7a4f3a32" testId="9d62ca08-1bfb-7230-fb07-518abf6ecbf9" testName="Tuantuan.Tests.DataStoreTests.SaveNote_ReadOnlyDatabase_ThrowsAndDoesNotClaimSaved" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0110899" startTime="2026-10-07T12:53:00.0214497+08:00" endTime="2026-10-07T12:53:00.0317907+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a05dfbbe-4357-4d42-8612-f72e7a4f3a32" />
+    <UnitTestResult executionId="8f58d644-ddae-4077-935f-3b62617c1f65" testId="22d60dda-b191-f899-920d-8e54cb5053a2" testName="Tuantuan.Tests.DataStoreTests.DeleteReminder_WithPendingOccurrence_RemovesFurtherDelivery" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0213207" startTime="2026-10-07T12:53:00.1692510+08:00" endTime="2026-10-07T12:53:00.1904930+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8f58d644-ddae-4077-935f-3b62617c1f65" />
+    <UnitTestResult executionId="ab41d3aa-da32-46d8-9c75-86d86c6d0955" testId="e4a36ce1-8937-1f17-46f8-21f2d802e5bc" testName="Tuantuan.Tests.DataStoreTests.SaveNote_RestartSearchAndDeleteUndo_PreservesText" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0279079" startTime="2026-10-07T12:52:59.9989839+08:00" endTime="2026-10-07T12:53:00.0205970+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab41d3aa-da32-46d8-9c75-86d86c6d0955" />
+    <UnitTestResult executionId="f0b5979e-d463-4136-b24c-19086bee5454" testId="a0e78c14-c0ec-5fdd-67b7-3573688408a9" testName="Tuantuan.Tests.DataStoreTests.ReminderScheduler_SnoozeExpiresDuringDelivery_DeliversWithoutWaitingForValidationInterval" computerName="LAPTOP-5M36Q4C1" duration="00:00:02.1039205" startTime="2026-10-07T12:53:00.9739803+08:00" endTime="2026-10-07T12:53:03.0779685+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0b5979e-d463-4136-b24c-19086bee5454" />
+    <UnitTestResult executionId="25df5e9d-e6a0-4ae1-8786-84753f9f3084" testId="2c486d71-9d9b-1ecb-01e6-faa59d60435e" testName="Tuantuan.Tests.DataStoreTests.GetSetting_Restart_RestoresIndependentDrafts" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0260700" startTime="2026-10-07T12:53:00.0842524+08:00" endTime="2026-10-07T12:53:00.1102243+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="25df5e9d-e6a0-4ae1-8786-84753f9f3084" />
+    <UnitTestResult executionId="f7cf0dd7-3a41-4d87-9f78-78b9c8bda83b" testId="01e822a0-87b9-c71c-ba52-ddb415236c4e" testName="Tuantuan.Tests.DataStoreTests.CheckDue_ConcurrentCalls_RegistersOneOccurrence" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0265501" startTime="2026-10-07T12:53:03.0782438+08:00" endTime="2026-10-07T12:53:03.1048062+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f7cf0dd7-3a41-4d87-9f78-78b9c8bda83b" />
+    <UnitTestResult executionId="b5db2058-2cff-45f9-9334-9c9f5a4c6dc4" testId="823c848e-51eb-ac0c-631d-cb49f766f919" testName="Tuantuan.Tests.DataStoreTests.RestoreBackup_ValidSnapshot_BacksUpCurrentAndRestoresRelations" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0476303" startTime="2026-10-07T12:53:00.9066941+08:00" endTime="2026-10-07T12:53:00.9543078+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b5db2058-2cff-45f9-9334-9c9f5a4c6dc4" />
+    <UnitTestResult executionId="9d2ce525-89d9-4a15-b089-db16b7964a3e" testId="a2a95b8c-f14e-dad2-9db8-ca2d79b2f88a" testName="Tuantuan.Tests.DataStoreTests.ReminderScheduler_WithoutAnyWindow_DeliversAndPersistsOneOccurrence" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.2779814" startTime="2026-10-07T12:53:00.2106644+08:00" endTime="2026-10-07T12:53:00.4706497+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d2ce525-89d9-4a15-b089-db16b7964a3e" />
+    <UnitTestResult executionId="b776db4a-e23a-47b4-89a6-adee5963246c" testId="761027f8-25d9-072a-c79f-4cde60c9b8b8" testName="Tuantuan.Tests.DataStoreTests.SaveReminder_EditPlan_CancelsOldPendingAndUsesNewVersion" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0281960" startTime="2026-10-07T12:53:00.1104444+08:00" endTime="2026-10-07T12:53:00.1385647+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b776db4a-e23a-47b4-89a6-adee5963246c" />
+    <UnitTestResult executionId="be483f6f-9675-4f13-904f-94709233b988" testId="a9f5b189-55cb-097b-db00-0a1cd1c5e036" testName="Tuantuan.Tests.DataStoreTests.SetTodoCompleted_ThenUndo_DoesNotReactivateOldReminder" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0249337" startTime="2026-10-07T12:53:00.0591955+08:00" endTime="2026-10-07T12:53:00.0840376+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be483f6f-9675-4f13-904f-94709233b988" />
+    <UnitTestResult executionId="7805d91f-80dc-4c6a-85a7-a5cedb3d42fd" testId="2baac420-9392-f3de-02e2-8dff4f169866" testName="Tuantuan.Tests.DataStoreTests.ReminderScheduler_SnoozeAndRecheck_DeliversAgainOnlyAfterSnooze" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.3796450" startTime="2026-10-07T12:53:00.4712545+08:00" endTime="2026-10-07T12:53:00.8512864+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7805d91f-80dc-4c6a-85a7-a5cedb3d42fd" />
+    <UnitTestResult executionId="6ccae0c5-ea72-457d-b245-569c16fd6867" testId="c1f413d4-e6b6-bf27-33b8-2928c079dfd0" testName="Tuantuan.Tests.DataStoreTests.Initialize_CorruptExistingDatabase_DoesNotEraseFile" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0076118" startTime="2026-10-07T12:53:00.8818018+08:00" endTime="2026-10-07T12:53:00.8893430+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ccae0c5-ea72-457d-b245-569c16fd6867" />
+    <UnitTestResult executionId="8f33c57b-1f79-4538-9600-16d0d1b92273" testId="93b99024-f047-eecd-8c80-5411427c815e" testName="Tuantuan.Tests.DataStoreTests.CheckDue_OnceRestartSnoozeAndAcknowledge_PreservesSeparateStates" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0303656" startTime="2026-10-07T12:53:00.1387859+08:00" endTime="2026-10-07T12:53:00.1690402+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8f33c57b-1f79-4538-9600-16d0d1b92273" />
+    <UnitTestResult executionId="0e898567-cd35-4b83-8abf-c5f62605c5d1" testId="27627f81-fa58-c785-7190-61c3ecb0263f" testName="Tuantuan.Tests.DataStoreTests.RestoreBackup_CorruptOrFutureVersion_LeavesCurrentDataUnchanged" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0300339" startTime="2026-10-07T12:53:00.8515519+08:00" endTime="2026-10-07T12:53:00.8815731+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0e898567-cd35-4b83-8abf-c5f62605c5d1" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.RestoreBackup_CorruptOrFutureVersion_LeavesCurrentDataUnchanged" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="27627f81-fa58-c785-7190-61c3ecb0263f">
+      <Execution id="0e898567-cd35-4b83-8abf-c5f62605c5d1" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="RestoreBackup_CorruptOrFutureVersion_LeavesCurrentDataUnchanged" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.SaveReminder_EditPlan_CancelsOldPendingAndUsesNewVersion" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="761027f8-25d9-072a-c79f-4cde60c9b8b8">
+      <Execution id="b776db4a-e23a-47b4-89a6-adee5963246c" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="SaveReminder_EditPlan_CancelsOldPendingAndUsesNewVersion" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.SaveNote_ReadOnlyDatabase_ThrowsAndDoesNotClaimSaved" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="9d62ca08-1bfb-7230-fb07-518abf6ecbf9">
+      <Execution id="a05dfbbe-4357-4d42-8612-f72e7a4f3a32" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="SaveNote_ReadOnlyDatabase_ThrowsAndDoesNotClaimSaved" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.ReminderScheduler_SnoozeExpiresDuringDelivery_DeliversWithoutWaitingForValidationInterval" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="a0e78c14-c0ec-5fdd-67b7-3573688408a9">
+      <Execution id="f0b5979e-d463-4136-b24c-19086bee5454" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="ReminderScheduler_SnoozeExpiresDuringDelivery_DeliversWithoutWaitingForValidationInterval" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.CheckDue_ConcurrentCalls_RegistersOneOccurrence" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="01e822a0-87b9-c71c-ba52-ddb415236c4e">
+      <Execution id="f7cf0dd7-3a41-4d87-9f78-78b9c8bda83b" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="CheckDue_ConcurrentCalls_RegistersOneOccurrence" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.SaveNote_RestartSearchAndDeleteUndo_PreservesText" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="e4a36ce1-8937-1f17-46f8-21f2d802e5bc">
+      <Execution id="ab41d3aa-da32-46d8-9c75-86d86c6d0955" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="SaveNote_RestartSearchAndDeleteUndo_PreservesText" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.SaveReminder_MissingTodo_RollsBackWithoutCancellingExistingOccurrence" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="b8e15d05-b90b-0070-9454-b0f3f41d6db0">
+      <Execution id="591285d5-259f-46b4-be5a-3a7fc7d8bb1f" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="SaveReminder_MissingTodo_RollsBackWithoutCancellingExistingOccurrence" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.ReminderScheduler_SnoozeAndRecheck_DeliversAgainOnlyAfterSnooze" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="2baac420-9392-f3de-02e2-8dff4f169866">
+      <Execution id="7805d91f-80dc-4c6a-85a7-a5cedb3d42fd" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="ReminderScheduler_SnoozeAndRecheck_DeliversAgainOnlyAfterSnooze" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.GetNextWakeUtc_SnoozeDeadlineAfterCheckedSnapshot_PreservesDeadlineAcrossClockRead" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="82cfbb96-270e-8104-f429-3dafdd758536">
+      <Execution id="42d3973f-898c-47ea-84a3-edf8770aa8b3" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="GetNextWakeUtc_SnoozeDeadlineAfterCheckedSnapshot_PreservesDeadlineAcrossClockRead" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.Initialize_CorruptExistingDatabase_DoesNotEraseFile" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="c1f413d4-e6b6-bf27-33b8-2928c079dfd0">
+      <Execution id="6ccae0c5-ea72-457d-b245-569c16fd6867" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="Initialize_CorruptExistingDatabase_DoesNotEraseFile" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.RestoreBackup_ValidSnapshot_BacksUpCurrentAndRestoresRelations" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="823c848e-51eb-ac0c-631d-cb49f766f919">
+      <Execution id="b5db2058-2cff-45f9-9334-9c9f5a4c6dc4" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="RestoreBackup_ValidSnapshot_BacksUpCurrentAndRestoresRelations" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.GetSetting_Restart_RestoresIndependentDrafts" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="2c486d71-9d9b-1ecb-01e6-faa59d60435e">
+      <Execution id="25df5e9d-e6a0-4ae1-8786-84753f9f3084" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="GetSetting_Restart_RestoresIndependentDrafts" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.CheckDue_OnceRestartSnoozeAndAcknowledge_PreservesSeparateStates" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="93b99024-f047-eecd-8c80-5411427c815e">
+      <Execution id="8f33c57b-1f79-4538-9600-16d0d1b92273" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="CheckDue_OnceRestartSnoozeAndAcknowledge_PreservesSeparateStates" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.CheckDue_RepeatedRecovery_CoalescesMissedOccurrencesAndDeduplicates" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="a2741d6a-0dcb-6da0-62fd-a3f6cd4c448e">
+      <Execution id="ccf69c53-a684-41a7-bdab-c227c5cbc343" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="CheckDue_RepeatedRecovery_CoalescesMissedOccurrencesAndDeduplicates" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.DeleteReminder_WithPendingOccurrence_RemovesFurtherDelivery" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="22d60dda-b191-f899-920d-8e54cb5053a2">
+      <Execution id="8f58d644-ddae-4077-935f-3b62617c1f65" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="DeleteReminder_WithPendingOccurrence_RemovesFurtherDelivery" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.CheckDue_ClockMovesBackward_DoesNotRepeatAcknowledgedOccurrence" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="2763a779-19d4-9cb0-37d7-223472a0f748">
+      <Execution id="613de6b4-ba0b-4d3a-978c-eb99806dcd6f" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="CheckDue_ClockMovesBackward_DoesNotRepeatAcknowledgedOccurrence" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.SetTodoCompleted_ThenUndo_DoesNotReactivateOldReminder" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="a9f5b189-55cb-097b-db00-0a1cd1c5e036">
+      <Execution id="be483f6f-9675-4f13-904f-94709233b988" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="SetTodoCompleted_ThenUndo_DoesNotReactivateOldReminder" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DataStoreTests.ReminderScheduler_WithoutAnyWindow_DeliversAndPersistsOneOccurrence" storage="c:\projects\personal\tuantuan\artifacts\verification\snooze-regression\tuantuan.tests.dll" id="a2a95b8c-f14e-dad2-9db8-ca2d79b2f88a">
+      <Execution id="9d2ce525-89d9-4a15-b089-db16b7964a3e" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\snooze-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DataStoreTests" name="ReminderScheduler_WithoutAnyWindow_DeliversAndPersistsOneOccurrence" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a2741d6a-0dcb-6da0-62fd-a3f6cd4c448e" executionId="ccf69c53-a684-41a7-bdab-c227c5cbc343" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b8e15d05-b90b-0070-9454-b0f3f41d6db0" executionId="591285d5-259f-46b4-be5a-3a7fc7d8bb1f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="82cfbb96-270e-8104-f429-3dafdd758536" executionId="42d3973f-898c-47ea-84a3-edf8770aa8b3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2763a779-19d4-9cb0-37d7-223472a0f748" executionId="613de6b4-ba0b-4d3a-978c-eb99806dcd6f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d62ca08-1bfb-7230-fb07-518abf6ecbf9" executionId="a05dfbbe-4357-4d42-8612-f72e7a4f3a32" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="22d60dda-b191-f899-920d-8e54cb5053a2" executionId="8f58d644-ddae-4077-935f-3b62617c1f65" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4a36ce1-8937-1f17-46f8-21f2d802e5bc" executionId="ab41d3aa-da32-46d8-9c75-86d86c6d0955" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a0e78c14-c0ec-5fdd-67b7-3573688408a9" executionId="f0b5979e-d463-4136-b24c-19086bee5454" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2c486d71-9d9b-1ecb-01e6-faa59d60435e" executionId="25df5e9d-e6a0-4ae1-8786-84753f9f3084" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01e822a0-87b9-c71c-ba52-ddb415236c4e" executionId="f7cf0dd7-3a41-4d87-9f78-78b9c8bda83b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="823c848e-51eb-ac0c-631d-cb49f766f919" executionId="b5db2058-2cff-45f9-9334-9c9f5a4c6dc4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a2a95b8c-f14e-dad2-9db8-ca2d79b2f88a" executionId="9d2ce525-89d9-4a15-b089-db16b7964a3e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="761027f8-25d9-072a-c79f-4cde60c9b8b8" executionId="b776db4a-e23a-47b4-89a6-adee5963246c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9f5b189-55cb-097b-db00-0a1cd1c5e036" executionId="be483f6f-9675-4f13-904f-94709233b988" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2baac420-9392-f3de-02e2-8dff4f169866" executionId="7805d91f-80dc-4c6a-85a7-a5cedb3d42fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c1f413d4-e6b6-bf27-33b8-2928c079dfd0" executionId="6ccae0c5-ea72-457d-b245-569c16fd6867" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="93b99024-f047-eecd-8c80-5411427c815e" executionId="8f33c57b-1f79-4538-9600-16d0d1b92273" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="27627f81-fa58-c785-7190-61c3ecb0263f" executionId="0e898567-cd35-4b83-8abf-c5f62605c5d1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="18" executed="18" passed="18" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.10)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.09]   Discovered:  Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.11]   Starting:    Tuantuan.Tests&#xD;
+[xUnit.net 00:00:03.32]   Finished:    Tuantuan.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

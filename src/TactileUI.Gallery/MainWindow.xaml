@@ -1,0 +1,114 @@
+<Window x:Class="TactileUI.Gallery.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:TactileUI.Wpf;assembly=TactileUI.Wpf"
+        Title="Tactile UI · WPF 交互实验室" Width="1080" Height="820" MinWidth="790" MinHeight="650"
+        Background="#F2E8E0" Foreground="#292B30" FontFamily="Microsoft YaHei UI" FontSize="13"
+        UseLayoutRounding="True" ui:Motion.IsEnabled="{Binding IsMotionEnabled}">
+    <Window.Resources>
+        <Style x:Key="SectionTitle" TargetType="TextBlock"><Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,8"/></Style>
+        <Style x:Key="Hint" TargetType="TextBlock"><Setter Property="Foreground" Value="#645D58"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="0,4,0,12"/><Setter Property="FontSize" Value="12"/></Style>
+        <Style TargetType="TabItem"><Setter Property="Padding" Value="16,10"/><Setter Property="FontSize" Value="13"/></Style>
+        <Style TargetType="TextBox"><Setter Property="Padding" Value="8,6"/><Setter Property="Background" Value="#FFFDFC"/><Setter Property="BorderBrush" Value="#CDC4BB"/><Setter Property="Foreground" Value="#292B30"/><Setter Property="CaretBrush" Value="#292B30"/></Style>
+        <Style x:Key="DemoCard" TargetType="ui:SurfaceCard"><Setter Property="Margin" Value="8"/><Setter Property="Padding" Value="22"/><Setter Property="VerticalContentAlignment" Value="Stretch"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
+    </Window.Resources>
+    <Grid x:Name="Root" Background="{Binding RelativeSource={RelativeSource AncestorType=Window},Path=Background}">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid Margin="30,24,30,18">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Text="TACTILE / WPF" FontSize="11" Foreground="#8C5D40" FontWeight="Bold"/><TextBlock Text="把交互握在手里" FontSize="27" FontWeight="SemiBold" Margin="0,4,0,6"/><TextBlock Text="11 种可操作交互 · 独立组件库 · 内存演示数据" Foreground="#645D58"/></StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <CheckBox Content="开启动效" Style="{StaticResource Tactile.Switch}" IsChecked="{Binding IsMotionEnabled}" Margin="0,0,0,12"/>
+                <Button Content="搜索示例命令  Ctrl+K" Style="{StaticResource Tactile.Button}" Click="OpenPalette" Padding="14,8"/>
+            </StackPanel>
+        </Grid>
+        <TabControl x:Name="Pages" Grid.Row="1" Margin="22,0" Background="Transparent" BorderThickness="0">
+            <TabItem Header="01 触感与数值">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,10,0,0">
+                        <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <ui:SurfaceCard Style="{StaticResource DemoCard}"><StackPanel>
+                                <TextBlock Text="01 / 实体按键" Style="{StaticResource SectionTitle}"/><TextBlock Text="悬停抬起、按下凹陷、松开复原；持续选中另用开关表达。" Style="{StaticResource Hint}"/>
+                                <WrapPanel><Button Content="按下试试" Style="{StaticResource Tactile.Button}" Click="PressDemo" Padding="18,10" Margin="0,0,12,10"/><Button Content="禁用状态" Style="{StaticResource Tactile.Button}" IsEnabled="False" Padding="18,10"/></WrapPanel>
+                                <TextBlock x:Name="PressCount" Text="点击次数：0" Margin="0,8,0,0"/>
+                            </StackPanel></ui:SurfaceCard>
+                            <ui:SurfaceCard Grid.Column="1" Style="{StaticResource DemoCard}"><StackPanel>
+                                <TextBlock Text="03 / 开关通电" Style="{StaticResource SectionTitle}"/><CheckBox Content="示例模块电源" Style="{StaticResource Tactile.Switch}" IsChecked="{Binding IsPowered}" Margin="0,8,0,14"/>
+                                <Border Height="34" CornerRadius="8"><Border.Style><Style TargetType="Border"><Setter Property="Background" Value="#BAB6B2"/><Style.Triggers><DataTrigger Binding="{Binding IsPowered}" Value="True"><Setter Property="Background" Value="#6075C9"/></DataTrigger></Style.Triggers></Style></Border.Style><TextBlock Text="状态与绑定同步" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                            </StackPanel></ui:SurfaceCard>
+                        </Grid>
+                        <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <ui:SurfaceCard Style="{StaticResource DemoCard}"><StackPanel>
+                                <TextBlock Text="02 / 旋钮调值" Style="{StaticResource SectionTitle}"/><TextBlock Text="拖动旋钮、方向键、Home / End 或精确输入；步长为 5。" Style="{StaticResource Hint}"/>
+                                <DockPanel><ui:RotaryKnob x:Name="Knob" Width="150" Height="150" Minimum="0" Maximum="100" Step="5" Value="{Binding Value,Mode=TwoWay}" AutomationProperties.Name="演示目标值"/><StackPanel VerticalAlignment="Center" Margin="24,0,0,0"><TextBox Text="{Binding Value,Mode=TwoWay,UpdateSourceTrigger=LostFocus,ValidatesOnExceptions=True}" Width="110" HorizontalAlignment="Left" AutomationProperties.Name="精确目标值"/><ProgressBar Minimum="0" Maximum="100" Value="{Binding Value}" Height="8" Margin="0,20,0,0"/></StackPanel></DockPanel>
+                            </StackPanel></ui:SurfaceCard>
+                            <ui:SurfaceCard Grid.Column="1" Style="{StaticResource DemoCard}"><StackPanel>
+                                <TextBlock Text="04 / 机械数字" Style="{StaticResource SectionTitle}"/><TextBlock Text="逐位裁剪滚动。连点会转向最新值；数字不负责业务计时。" Style="{StaticResource Hint}"/>
+                                <ui:MechanicalNumber x:Name="Counter" Value="{Binding Count}" Format="N0" FontSize="36" Height="64" HorizontalAlignment="Left"/>
+                                <WrapPanel Margin="0,16,0,0"><Button Content="− 137" Tag="-137" Click="ChangeCount" Style="{StaticResource Tactile.Button}" Margin="0,0,12,8"/><Button Content="＋ 137" Tag="137" Click="ChangeCount" Style="{StaticResource Tactile.Button}" Margin="0,0,12,8"/><Button Content="测试进位 999 → 1000" Click="TestCarry" Style="{StaticResource Tactile.Button}"/></WrapPanel>
+                            </StackPanel></ui:SurfaceCard>
+                        </Grid>
+                        <ui:SurfaceCard Style="{StaticResource DemoCard}"><StackPanel>
+                            <TextBlock Text="05 / 卡片抽拉" Style="{StaticResource SectionTitle}"/><TextBlock Text="只从把手拖动；不足阈值归位，超过阈值进入详情，也可键盘/点击展开。编辑框可正常选字。" Style="{StaticResource Hint}"/>
+                            <ui:PullCard x:Name="PullDemo" Header="演示备忘 · 拉开把手查看" DragThreshold="64" Content="三张有限卡片的视觉堆叠 · 不读取真实备忘">
+                                <ui:PullCard.DetailContent><StackPanel><TextBlock Text="已进入真实可编辑内容" Margin="0,0,0,8"/><TextBox Text="这是 Gallery 演示文字，可输入中文与选字。" AcceptsReturn="True" MinHeight="70"/></StackPanel></ui:PullCard.DetailContent>
+                            </ui:PullCard>
+                        </StackPanel></ui:SurfaceCard>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="02 液态与展开">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,10,0,0">
+                    <ui:SurfaceCard Style="{StaticResource DemoCard}"><StackPanel>
+                        <TextBlock Text="06 / 液态高亮块" Style="{StaticResource SectionTitle}"/><TextBlock Text="共享的选择块随真实选中项滑动、伸展、回弹；支持非等宽项目和连续切换。" Style="{StaticResource Hint}"/>
+                        <ui:LiquidSelector x:Name="LiquidDemo" ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=Window},Path=FilterOptions}" SelectedIndex="0" SelectionChanged="OnLiquidSelection"/>
+                    </StackPanel></ui:SurfaceCard>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <ui:SurfaceCard Style="{StaticResource DemoCard}" HoverGlowEnabled="True"><StackPanel>
+                            <TextBlock Text="07 / 弱鼠标跟随光" Style="{StaticResource SectionTitle}"/><TextBlock Text="移动鼠标观察边界内的柔光。正文与输入框保持稳定；当前未实现 3D 倾斜或液态折射。" Style="{StaticResource Hint}"/><TextBox Text="试着选中这段文字" Margin="0,10,0,18"/>
+                        </StackPanel></ui:SurfaceCard>
+                        <ui:SurfaceCard Style="{StaticResource DemoCard}" Grid.Column="1"><StackPanel>
+                            <TextBlock Text="08 / 模块就地展开" Style="{StaticResource SectionTitle}"/><ui:ExpandableCard x:Name="ExpandDemo" Header="演示摘要：今天的灵感" Content="点击展开，其他示例入口仍保留。"><ui:ExpandableCard.DetailContent><StackPanel><TextBox Text="展开后的内容可编辑，收回再打开仍保留。" AcceptsReturn="True" Height="90"/><Button Content="切换到命令与 Dock" Click="GoToCommands" Style="{StaticResource Tactile.Button}" Margin="0,10,0,0"/></StackPanel></ui:ExpandableCard.DetailContent></ui:ExpandableCard>
+                        </StackPanel></ui:SurfaceCard>
+                    </Grid>
+                    <ui:SurfaceCard Style="{StaticResource DemoCard}"><StackPanel>
+                        <TextBlock Text="09 / 水滴融合筛选" Style="{StaticResource SectionTitle}"/><TextBlock Text="真实几何融合：连接 → 颈部变细 → 分离 → 重新融合。几何装饰与选项命中分开；不含背景折射。" Style="{StaticResource Hint}"/>
+                        <WrapPanel Margin="0,0,0,8"><Button Content="展开 / 收回" Click="ToggleFusion" Style="{StaticResource Tactile.Button}" Margin="0,0,16,0"/><TextBlock x:Name="FusionStatus" Text="选择筛选项后收回，结果立即生效" VerticalAlignment="Center"/></WrapPanel>
+                        <ui:FusionFilter x:Name="FusionDemo" ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=Window},Path=FilterOptions}" SelectedIndex="0" SelectionChanged="OnFusionSelection" MinHeight="64"/>
+                        <TextBlock Text="慢动作检查几何：拖动下方滑条观察连接、细颈与断开" Style="{StaticResource Hint}" Margin="0,12,0,4"/>
+                        <Slider x:Name="FusionProgress" Minimum="0" Maximum="1" ValueChanged="InspectFusionProgress" AutomationProperties.Name="融合几何进度"/>
+                    </StackPanel></ui:SurfaceCard>
+                </StackPanel></ScrollViewer>
+            </TabItem>
+            <TabItem Header="03 命令与 Dock">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,10,0,0">
+                    <ui:SurfaceCard Style="{StaticResource DemoCard}"><StackPanel>
+                        <TextBlock Text="10 / 本地命令面板" Style="{StaticResource SectionTitle}"/><TextBlock Text="Ctrl+K 仅在 Gallery 有焦点时有效。搜索、匹配高亮、方向键选择、Enter 执行、Esc 返回。示例命令只操作此窗口。" Style="{StaticResource Hint}"/>
+                        <WrapPanel><Button Content="打开命令面板" Click="OpenPalette" Style="{StaticResource Tactile.Button}" Margin="0,0,20,0"/><CheckBox Content="允许示例增加计数命令" IsChecked="{Binding IsCommandEnabled}" Style="{StaticResource Tactile.Switch}"/></WrapPanel>
+                        <TextBox Text="焦点归还测试：先把光标放这里，再按 Ctrl+K。" Margin="0,20,0,0"/>
+                    </StackPanel></ui:SurfaceCard>
+                    <ui:SurfaceCard Style="{StaticResource DemoCard}"><StackPanel>
+                        <TextBlock Text="11 / 玻璃 Dock" Style="{StaticResource SectionTitle}"/><TextBlock Text="当前项与相邻项按距离放大，名称提示、选择指示点及键盘导航。团团继续使用原轮盘，此控件仅在 Gallery 展示。" Style="{StaticResource Hint}"/>
+                        <ui:GlassDock x:Name="DockDemo" ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=Window},Path=DockOptions}" SelectedIndex="0" SelectionChanged="OnDockSelection" Height="100" HorizontalAlignment="Center">
+                            <ui:GlassDock.ItemTemplate><DataTemplate><TextBlock Text="{Binding Symbol}" FontSize="26" Width="34" TextAlignment="Center"/></DataTemplate></ui:GlassDock.ItemTemplate>
+                            <ui:GlassDock.ItemContainerStyle><Style TargetType="ListBoxItem" BasedOn="{StaticResource Tactile.DockItem}"><Setter Property="ToolTip" Value="{Binding Title}"/><Setter Property="ToolTipService.Placement" Value="Top"/><Setter Property="ToolTipService.InitialShowDelay" Value="100"/><Setter Property="AutomationProperties.Name" Value="{Binding Title}"/><Setter Property="VerticalAlignment" Value="Center"/></Style></ui:GlassDock.ItemContainerStyle>
+                        </ui:GlassDock>
+                        <TextBlock x:Name="DockStatus" Text="当前：备忘" HorizontalAlignment="Center" Margin="0,10,0,18"/>
+                    </StackPanel></ui:SurfaceCard>
+                </StackPanel></ScrollViewer>
+            </TabItem>
+            <TabItem Header="04 材质与降级">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,10,0,0">
+                    <ui:SurfaceCard Style="{StaticResource DemoCard}"><StackPanel><TextBlock Text="背景来自哪里" Style="{StaticResource SectionTitle}"/><TextBlock Text="样式玻璃使用填充、边缘高光与阴影。应用内模糊只采样宿主明确提供的独立背景层，文字保持清楚。系统材质与折射不在本版中冒充实现。" Style="{StaticResource Hint}"/></StackPanel></ui:SurfaceCard>
+                    <Grid Height="210" Margin="8">
+                        <Grid x:Name="MaterialBackdrop" IsHitTestVisible="False" Background="#DDBCAE"><Ellipse Fill="#7396AF" Width="180" HorizontalAlignment="Left" Margin="35,0,0,0"/><Ellipse Fill="#B66D44" Width="150" HorizontalAlignment="Right" Margin="0,0,45,0"/><TextBlock Text="独立背景层  0123456789" FontSize="26" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid>
+                        <ui:SurfaceCard x:Name="BlurSample" Margin="60,24" Padding="20" Background="#70FFFFFF" BackdropMode="ApplicationBlur" BackgroundVisual="{Binding ElementName=MaterialBackdrop}"><StackPanel><TextBlock Text="应用内背景模糊 · 文字不模糊" FontSize="19" FontWeight="SemiBold"/><TextBox Text="可编辑前景，光标与中文输入保持清晰。" Margin="0,16,0,0"/></StackPanel></ui:SurfaceCard>
+                    </Grid>
+                    <ui:SurfaceCard x:Name="SystemSample" Style="{StaticResource DemoCard}" BackdropMode="SystemBackdrop"><StackPanel><TextBlock Text="系统背景材质：请求与实际模式分开" Style="{StaticResource SectionTitle}"/><TextBlock Text="{Binding ElementName=SystemSample,Path=BackdropStatus}" TextWrapping="Wrap"/><TextBlock Text="本版不调用 DWM 改造窗口，回退样式玻璃。未实现桌面背景采样、光学折射和 3D 透视倾斜。" Style="{StaticResource Hint}"/></StackPanel></ui:SurfaceCard>
+                    <TextBlock Text="验收提示：手动检查 100/125/150/200% DPI、多屏边缘、中文输入法选字、Tab/方向键/Enter/Esc、快速连点及关闭动画。自动回归和离屏截图不能代替实机验收。" Style="{StaticResource Hint}" Margin="16"/>
+                </StackPanel></ScrollViewer>
+            </TabItem>
+        </TabControl>
+        <Border Grid.Row="2" Background="#E6DDD4" Padding="30,12"><TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontSize="12"/></Border>
+        <ui:CommandPalette x:Name="Palette" Grid.RowSpan="3" Panel.ZIndex="10" Margin="0,100,0,0"/>
+    </Grid>
+</Window>

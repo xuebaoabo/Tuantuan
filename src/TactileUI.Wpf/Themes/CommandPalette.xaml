@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="clr-namespace:TactileUI.Wpf">
+    <Style TargetType="{x:Type ui:CommandPalette}">
+        <Setter Property="Foreground" Value="{DynamicResource Tactile.ForegroundBrush}" />
+        <Setter Property="FontFamily" Value="Microsoft YaHei UI" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ui:CommandPalette}">
+                    <Border Background="#650E151A" Padding="16">
+                        <Border Background="{DynamicResource Tactile.SurfaceBrush}" BorderBrush="{DynamicResource Tactile.BorderBrush}" BorderThickness="1" CornerRadius="18" Padding="16" MaxWidth="560" VerticalAlignment="Top">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <DockPanel Margin="0,0,0,12">
+                                    <Button x:Name="PART_Close" DockPanel.Dock="Right" Content="关闭 Esc" Style="{DynamicResource Tactile.Button}" Padding="10,4" AutomationProperties.Name="关闭命令面板"/>
+                                    <TextBlock Text="搜索功能与操作" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <TextBox x:Name="PART_Search" Grid.Row="1" Padding="10,9" Margin="0,0,0,10" Background="{DynamicResource Tactile.SurfaceBrush}" Foreground="{TemplateBinding Foreground}" CaretBrush="{TemplateBinding Foreground}" BorderBrush="{DynamicResource Tactile.AccentBrush}" BorderThickness="1"/>
+                                <ListBox x:Name="PART_Results" Grid.Row="2" MinHeight="0" MaxHeight="300" Background="Transparent" Foreground="{TemplateBinding Foreground}" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+                                <TextBlock x:Name="PART_Status" Grid.Row="3" Margin="0,12,0,0" FontSize="11" TextWrapping="Wrap"/>
+                            </Grid>
+                        </Border>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
+

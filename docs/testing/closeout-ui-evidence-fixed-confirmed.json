@@ -1,0 +1,87 @@
+{
+  "capturedAtUtc": "2026-10-07T05:07:41.1638816+00:00",
+  "capturedAtAsiaShanghai": "2026-10-07T13:07:41.1638816+08:00",
+  "databasePath": "C:\\Projects\\Personal\\Tuantuan\\artifacts\\closeout-ui\\tuantuan.db",
+  "method": "Microsoft.Data.Sqlite 10.0.10, SQLitePCLRaw 3.0.5, SQLite 3.53.4; Mode=ReadOnly; Pooling=False; one deferred read transaction; no UI, time, or database mutations",
+  "evidenceScope": "Actual isolated GUI test data. Database state evidence only; does not substitute for desktop interaction, screenshot, or IME evidence.",
+  "Notes": [
+    {
+      "Id": "395ce3d215a04a10a2bf8447aee7bb84",
+      "Title": "模块 A 收尾验收",
+      "Body": "仅供本轮隔离验收。备忘保存、待办关联提醒、稍后十分钟、确认、重启与备份恢复。",
+      "IsPinned": 0,
+      "IsDeleted": 0,
+      "UpdatedUtc": 1791347602433,
+      "UpdatedUtcIso": "2026-10-07T04:33:22.4330000+00:00",
+      "UpdatedUtcAsiaShanghai": "2026-10-07T12:33:22.4330000+08:00"
+    }
+  ],
+  "Todos": [
+    {
+      "Id": "88fe2d92fae44fae910b274177732f47",
+      "Title": "模块A定时验收",
+      "Details": "关联一次提醒，真实等待十分钟稍后，再确认；不改系统时间。",
+      "DueDate": null,
+      "Priority": 0,
+      "IsCompleted": 0,
+      "UpdatedUtc": 1791347696553,
+      "UpdatedUtcIso": "2026-10-07T04:34:56.5530000+00:00",
+      "UpdatedUtcAsiaShanghai": "2026-10-07T12:34:56.5530000+08:00"
+    }
+  ],
+  "Reminders": [
+    {
+      "Id": "9d2dcdc6e5504750918048204c02f297",
+      "Title": "模块A定时验收",
+      "TodoId": "88fe2d92fae44fae910b274177732f47",
+      "Repeat": 0,
+      "DueUtc": 1791347850000,
+      "DueUtcIso": "2026-10-07T04:37:30.0000000+00:00",
+      "DueUtcAsiaShanghai": "2026-10-07T12:37:30.0000000+08:00",
+      "LocalTime": "12:37:30",
+      "TimeZoneId": "China Standard Time",
+      "WeekdaysMask": 8,
+      "IsEnabled": 0,
+      "PlanVersion": 1,
+      "NextDueUtc": null
+    }
+  ],
+  "ReminderOccurrences": [
+    {
+      "Id": "9d2dcdc6e5504750918048204c02f297:1:1791347850000",
+      "ReminderId": "9d2dcdc6e5504750918048204c02f297",
+      "Title": "模块A定时验收",
+      "PlanVersion": 1,
+      "ScheduledUtc": 1791347850000,
+      "ScheduledUtcIso": "2026-10-07T04:37:30.0000000+00:00",
+      "ScheduledUtcAsiaShanghai": "2026-10-07T12:37:30.0000000+08:00",
+      "DisplayedUtc": 1791349592285,
+      "DisplayedUtcIso": "2026-10-07T05:06:32.2850000+00:00",
+      "DisplayedUtcAsiaShanghai": "2026-10-07T13:06:32.2850000+08:00",
+      "AcknowledgedUtc": 1791349660018,
+      "AcknowledgedUtcIso": "2026-10-07T05:07:40.0180000+00:00",
+      "AcknowledgedUtcAsiaShanghai": "2026-10-07T13:07:40.0180000+08:00",
+      "SnoozedUntilUtc": null,
+      "IsCancelled": 0,
+      "MissedCount": 1
+    }
+  ],
+  "DesktopSettings": [
+    {
+      "Key": "desktop",
+      "Value": "{\"PetSize\":140,\"PetX\":3563,\"PetY\":1808,\"IsTopmost\":true,\"HasAnimation\":true,\"HideInFullscreen\":true,\"IsMuted\":false,\"Volume\":0.35,\"DoNotDisturb\":false,\"HasPlayedWelcome\":true}",
+      "ParsedValue": {
+        "PetSize": 140,
+        "PetX": 3563,
+        "PetY": 1808,
+        "IsTopmost": true,
+        "HasAnimation": true,
+        "HideInFullscreen": true,
+        "IsMuted": false,
+        "Volume": 0.35,
+        "DoNotDisturb": false,
+        "HasPlayedWelcome": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "Kind": "Native Windows SAPI synthesis to memory only; no playback or network",
+  "CapturedUtc": "2026-10-08T01:19:22.8524429+00:00",
+  "Voices": [
+    {
+      "Name": "Microsoft Huihui Desktop - Chinese (Simplified)",
+      "Language": "zh-CN"
+    },
+    {
+      "Name": "Microsoft Zira Desktop - English (United States)",
+      "Language": "en-US"
+    }
+  ],
+  "WaveBytes": 246258,
+  "SampleRate": 22050,
+  "Channels": 1,
+  "BitsPerSample": 16,
+  "HasNonzeroSample": true,
+  "CancellationVerified": true,
+  "PlayedAudio": false
+}

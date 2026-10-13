@@ -1,0 +1,956 @@
+{
+  "MeasurementStartUtc": "2026-10-07T04:59:00.6114697Z",
+  "TargetProcessId": 38216,
+  "ExecutablePath": "C:\\Projects\\Personal\\Tuantuan\\artifacts\\release\\Tuantuan-0.1.1-win-x64\\Tuantuan.exe",
+  "ExecutableSha256": "64F7F975299CEB8DFF813539641FDB91B8FE05871DF8DBDE2CE038B1A865670B",
+  "AssemblySha256": "D89D6B8F2FCEA5196FA723F3833E4FD99303A874DE01FEF3C878BB21BB68853B",
+  "SelfContainedVerified": true,
+  "ReleaseConfiguration": "由发布命令与交付记录确认；本脚本验证自包含文件，不从路径猜测编译优化选项。",
+  "DebuggerAttachment": "请运行前确认未附加调试器；本脚本未改变进程调试状态。",
+  "Scenario": "最终修复候选；一张备忘卡片空闲；桌宠140DIP、动效开启；未到延期截止",
+  "SamplingMode": "TimedInterval",
+  "Dpi": "GetDpiForWindow及启动日志144 DPI/150%",
+  "DpiSource": "逐样本调用 GetDpiForWindow，枚举目标 PID 当前桌面的可见顶层 HWND；96 = 100%，144 = 150%，192 = 200%。返回 0 表示读取失败；不推断未显示窗口或未连接显示器。",
+  "DataScale": "备忘1；待办1；提醒计划1；稍后未确认1",
+  "DatabaseFileBytes": 57344,
+  "Machine": {
+    "ComputerName": "LAPTOP-5M36Q4C1",
+    "OsDescription": "Microsoft Windows NT 10.0.26200.0",
+    "LogicalProcessors": 24,
+    "ProcessorNames": [
+      "AMD RYZEN AI MAX+ 392 w/ Radeon 8060S"
+    ],
+    "TotalPhysicalMemoryBytes": 33982058496
+  },
+  "CpuFormula": "(TotalProcessorTime 秒差 / 实際采样墙钟秒 / 逻辑处理器数量) × 100；100% 表示整机全部逻辑核占满。",
+  "PrivateWorkingSetSource": "Win32_PerfRawData_PerfProc_Process.WorkingSetPrivate，按 IDProcess 精确过滤。",
+  "WindowCounting": "当前桌面 HWND：含隐藏顶层、其全部子 HWND、message-only HWND；不含其他桌面/会话，WPF 无句柄视觉控件不另计。",
+  "ModelAccounting": "仅包含指定 Tuantuan PID。Ollama/模型进程未采样，不合并且不宣称其占用为零。模块 A 不请求模型。",
+  "Diagnostics": [],
+  "Summary": {
+    "ActualSampledSeconds": 60.415400000000005,
+    "SampleCount": 29,
+    "AverageCpuPercentOfMachine": 0.2155,
+    "PrivateWorkingSetBytes": {
+      "Minimum": 99770368.0,
+      "Mean": 102323588.41,
+      "Maximum": 107618304.0
+    },
+    "PrivateBytes": {
+      "Minimum": 137060352.0,
+      "Mean": 140564126.9,
+      "Maximum": 146382848.0
+    },
+    "HandleCount": {
+      "Minimum": 2207.0,
+      "Mean": 2212.1,
+      "Maximum": 2216.0
+    },
+    "TotalEnumeratedWindows": {
+      "Minimum": 24.0,
+      "Mean": 24.0,
+      "Maximum": 24.0
+    }
+  },
+  "Samples": [
+    {
+      "TimestampUtc": "2026-10-07T04:59:00.8152785Z",
+      "ElapsedSeconds": 0.0085,
+      "PrivateWorkingSetBytes": 102371328,
+      "PrivateBytes": 139563008,
+      "WorkingSetBytes": 207355904,
+      "TotalCpuSeconds": 2.671875,
+      "CpuPercentOfMachine": null,
+      "HandleCount": 2211,
+      "ThreadCount": 24,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:03.0261151Z",
+      "ElapsedSeconds": 2.2366,
+      "PrivateWorkingSetBytes": 102301696,
+      "PrivateBytes": 139452416,
+      "WorkingSetBytes": 207331328,
+      "TotalCpuSeconds": 2.8125,
+      "CpuPercentOfMachine": 0.263,
+      "HandleCount": 2211,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:05.2171659Z",
+      "ElapsedSeconds": 4.4349,
+      "PrivateWorkingSetBytes": 102305792,
+      "PrivateBytes": 138735616,
+      "WorkingSetBytes": 207233024,
+      "TotalCpuSeconds": 2.9375,
+      "CpuPercentOfMachine": 0.2369,
+      "HandleCount": 2211,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:07.3910375Z",
+      "ElapsedSeconds": 6.6208,
+      "PrivateWorkingSetBytes": 102309888,
+      "PrivateBytes": 139784192,
+      "WorkingSetBytes": 207384576,
+      "TotalCpuSeconds": 3.09375,
+      "CpuPercentOfMachine": 0.2978,
+      "HandleCount": 2211,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:09.5907019Z",
+      "ElapsedSeconds": 8.7943,
+      "PrivateWorkingSetBytes": 102309888,
+      "PrivateBytes": 139915264,
+      "WorkingSetBytes": 207450112,
+      "TotalCpuSeconds": 3.171875,
+      "CpuPercentOfMachine": 0.1498,
+      "HandleCount": 2211,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:11.8064597Z",
+      "ElapsedSeconds": 11.0081,
+      "PrivateWorkingSetBytes": 102309888,
+      "PrivateBytes": 139915264,
+      "WorkingSetBytes": 207450112,
+      "TotalCpuSeconds": 3.265625,
+      "CpuPercentOfMachine": 0.1764,
+      "HandleCount": 2211,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:14.0057502Z",
+      "ElapsedSeconds": 13.2083,
+      "PrivateWorkingSetBytes": 100233216,
+      "PrivateBytes": 137060352,
+      "WorkingSetBytes": 205377536,
+      "TotalCpuSeconds": 3.390625,
+      "CpuPercentOfMachine": 0.2367,
+      "HandleCount": 2207,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:16.2066459Z",
+      "ElapsedSeconds": 15.4213,
+      "PrivateWorkingSetBytes": 100438016,
+      "PrivateBytes": 138174464,
+      "WorkingSetBytes": 205697024,
+      "TotalCpuSeconds": 3.515625,
+      "CpuPercentOfMachine": 0.2354,
+      "HandleCount": 2210,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:18.3786204Z",
+      "ElapsedSeconds": 17.6084,
+      "PrivateWorkingSetBytes": 99770368,
+      "PrivateBytes": 137961472,
+      "WorkingSetBytes": 205135872,
+      "TotalCpuSeconds": 3.59375,
+      "CpuPercentOfMachine": 0.1488,
+      "HandleCount": 2210,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:20.5935174Z",
+      "ElapsedSeconds": 19.7816,
+      "PrivateWorkingSetBytes": 99860480,
+      "PrivateBytes": 138022912,
+      "WorkingSetBytes": 205164544,
+      "TotalCpuSeconds": 3.71875,
+      "CpuPercentOfMachine": 0.2397,
+      "HandleCount": 2210,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:22.7703229Z",
+      "ElapsedSeconds": 21.9955,
+      "PrivateWorkingSetBytes": 99827712,
+      "PrivateBytes": 137297920,
+      "WorkingSetBytes": 205131776,
+      "TotalCpuSeconds": 3.8125,
+      "CpuPercentOfMachine": 0.1764,
+      "HandleCount": 2207,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:24.9487624Z",
+      "ElapsedSeconds": 24.1834,
+      "PrivateWorkingSetBytes": 100569088,
+      "PrivateBytes": 138711040,
+      "WorkingSetBytes": 205914112,
+      "TotalCpuSeconds": 3.9375,
+      "CpuPercentOfMachine": 0.2381,
+      "HandleCount": 2210,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:27.1339497Z",
+      "ElapsedSeconds": 26.3553,
+      "PrivateWorkingSetBytes": 100597760,
+      "PrivateBytes": 138878976,
+      "WorkingSetBytes": 206118912,
+      "TotalCpuSeconds": 4.03125,
+      "CpuPercentOfMachine": 0.1799,
+      "HandleCount": 2210,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:29.3221108Z",
+      "ElapsedSeconds": 28.5423,
+      "PrivateWorkingSetBytes": 102518784,
+      "PrivateBytes": 140427264,
+      "WorkingSetBytes": 207978496,
+      "TotalCpuSeconds": 4.140625,
+      "CpuPercentOfMachine": 0.2084,
+      "HandleCount": 2210,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:31.5087517Z",
+      "ElapsedSeconds": 30.7289,
+      "PrivateWorkingSetBytes": 102518784,
+      "PrivateBytes": 139837440,
+      "WorkingSetBytes": 207982592,
+      "TotalCpuSeconds": 4.234375,
+      "CpuPercentOfMachine": 0.1786,
+      "HandleCount": 2210,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:33.7098564Z",
+      "ElapsedSeconds": 32.9156,
+      "PrivateWorkingSetBytes": 102518784,
+      "PrivateBytes": 140492800,
+      "WorkingSetBytes": 207978496,
+      "TotalCpuSeconds": 4.34375,
+      "CpuPercentOfMachine": 0.2084,
+      "HandleCount": 2211,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:35.8924111Z",
+      "ElapsedSeconds": 35.116,
+      "PrivateWorkingSetBytes": 102518784,
+      "PrivateBytes": 140492800,
+      "WorkingSetBytes": 207978496,
+      "TotalCpuSeconds": 4.484375,
+      "CpuPercentOfMachine": 0.2663,
+      "HandleCount": 2210,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:38.0750984Z",
+      "ElapsedSeconds": 37.303,
+      "PrivateWorkingSetBytes": 102551552,
+      "PrivateBytes": 140640256,
+      "WorkingSetBytes": 208171008,
+      "TotalCpuSeconds": 4.640625,
+      "CpuPercentOfMachine": 0.2977,
+      "HandleCount": 2210,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:40.2893868Z",
+      "ElapsedSeconds": 39.4762,
+      "PrivateWorkingSetBytes": 100618240,
+      "PrivateBytes": 139927552,
+      "WorkingSetBytes": 206237696,
+      "TotalCpuSeconds": 4.78125,
+      "CpuPercentOfMachine": 0.2696,
+      "HandleCount": 2210,
+      "ThreadCount": 22,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:42.4646076Z",
+      "ElapsedSeconds": 41.6895,
+      "PrivateWorkingSetBytes": 107581440,
+      "PrivateBytes": 146251776,
+      "WorkingSetBytes": 213409792,
+      "TotalCpuSeconds": 4.875,
+      "CpuPercentOfMachine": 0.1765,
+      "HandleCount": 2216,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:44.6530941Z",
+      "ElapsedSeconds": 43.8766,
+      "PrivateWorkingSetBytes": 107618304,
+      "PrivateBytes": 146251776,
+      "WorkingSetBytes": 213413888,
+      "TotalCpuSeconds": 5.0,
+      "CpuPercentOfMachine": 0.2381,
+      "HandleCount": 2216,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:46.8584702Z",
+      "ElapsedSeconds": 46.0653,
+      "PrivateWorkingSetBytes": 107618304,
+      "PrivateBytes": 146382848,
+      "WorkingSetBytes": 213561344,
+      "TotalCpuSeconds": 5.140625,
+      "CpuPercentOfMachine": 0.2677,
+      "HandleCount": 2216,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:49.0427344Z",
+      "ElapsedSeconds": 48.2657,
+      "PrivateWorkingSetBytes": 105304064,
+      "PrivateBytes": 143982592,
+      "WorkingSetBytes": 211247104,
+      "TotalCpuSeconds": 5.25,
+      "CpuPercentOfMachine": 0.2071,
+      "HandleCount": 2216,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:51.2286003Z",
+      "ElapsedSeconds": 50.4498,
+      "PrivateWorkingSetBytes": 105467904,
+      "PrivateBytes": 145022976,
+      "WorkingSetBytes": 211447808,
+      "TotalCpuSeconds": 5.375,
+      "CpuPercentOfMachine": 0.2385,
+      "HandleCount": 2216,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:53.4299468Z",
+      "ElapsedSeconds": 52.6291,
+      "PrivateWorkingSetBytes": 101011456,
+      "PrivateBytes": 140320768,
+      "WorkingSetBytes": 206991360,
+      "TotalCpuSeconds": 5.453125,
+      "CpuPercentOfMachine": 0.1494,
+      "HandleCount": 2216,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:55.6203008Z",
+      "ElapsedSeconds": 54.8372,
+      "PrivateWorkingSetBytes": 101011456,
+      "PrivateBytes": 140509184,
+      "WorkingSetBytes": 207003648,
+      "TotalCpuSeconds": 5.515625,
+      "CpuPercentOfMachine": 0.1179,
+      "HandleCount": 2216,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T04:59:57.8202524Z",
+      "ElapsedSeconds": 57.0286,
+      "PrivateWorkingSetBytes": 101011456,
+      "PrivateBytes": 139788288,
+      "WorkingSetBytes": 207003648,
+      "TotalCpuSeconds": 5.609375,
+      "CpuPercentOfMachine": 0.1783,
+      "HandleCount": 2216,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T05:00:00.0181189Z",
+      "ElapsedSeconds": 59.2244,
+      "PrivateWorkingSetBytes": 101154816,
+      "PrivateBytes": 141279232,
+      "WorkingSetBytes": 207147008,
+      "TotalCpuSeconds": 5.75,
+      "CpuPercentOfMachine": 0.2669,
+      "HandleCount": 2216,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    },
+    {
+      "TimestampUtc": "2026-10-07T05:00:01.2027733Z",
+      "ElapsedSeconds": 60.4239,
+      "PrivateWorkingSetBytes": 101154816,
+      "PrivateBytes": 141279232,
+      "WorkingSetBytes": 207147008,
+      "TotalCpuSeconds": 5.796875,
+      "CpuPercentOfMachine": 0.1628,
+      "HandleCount": 2216,
+      "ThreadCount": 21,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    }
+  ]
+}

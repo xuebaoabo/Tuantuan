@@ -1,0 +1,2 @@
+"TimestampUtc","ElapsedSeconds","PrivateWorkingSetBytes","PrivateBytes","WorkingSetBytes","TotalCpuSeconds","CpuPercentOfMachine","HandleCount","ThreadCount","TopLevelWindows","VisibleTopLevelWindows","ChildWindows","MessageOnlyWindows","TotalEnumeratedWindows","ForegroundHandleIfTargetProcess","VisibleWindowDpi"
+"2026-10-07T05:00:56.5893959Z","0.0095","105631744","148004864","212209664","9.125",,"2210","18","19","3","1","4","24","331966","[{""Handle"":""0x391264"",""Dpi"":144},{""Handle"":""0xC90E84"",""Dpi"":144},{""Handle"":""0x510BE"",""Dpi"":144}]"

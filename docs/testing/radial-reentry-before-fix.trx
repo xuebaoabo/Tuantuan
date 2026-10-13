@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="349b9f2d-4dc3-4257-ac3f-f8b972e24afa" name="13959@LAPTOP-5M36Q4C1 2026-10-07 14:19:20" runUser="LAPTOP-5M36Q4C1\CodexSandboxOffline" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-07T14:19:20.2849479+08:00" queuing="2026-10-07T14:19:20.2849481+08:00" start="2026-10-07T14:19:18.5988415+08:00" finish="2026-10-07T14:19:20.2905410+08:00" />
+  <TestSettings name="default" id="b38a3157-314a-4735-802f-33cd5816b987">
+    <Deployment runDeploymentRoot="13959_LAPTOP-5M36Q4C1_2026-10-07_14_19_20" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="1ee12728-6158-4b07-af41-fbd3db4d0ab3" testId="86020bd5-9171-5aae-ae31-0ee142e2c8ac" testName="Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.3413926" startTime="2026-10-07T14:19:19.8272085+08:00" endTime="2026-10-07T14:19:20.1769850+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1ee12728-6158-4b07-af41-fbd3db4d0ab3">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Null() Failure: Value is not null&#xD;
+Expected: null&#xD;
+Actual:   System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.&#xD;
+ ---&gt; System.InvalidOperationException: 在窗口关闭期间，无法将可见性设置为可见，也无法调用 Show、ShowDialog、Close 或 WindowInteropHelper.EnsureHandle。&#xD;
+   at System.Windows.Window.VerifyNotClosing()&#xD;
+   at System.Windows.Window.InternalClose(Boolean shutdown, Boolean ignoreCancel)&#xD;
+   at Tuantuan.Pet.RadialMenuWindow.&lt;&gt;c__DisplayClass0_0.&lt;.ctor&gt;b__1(Object _, EventArgs _) in C:\Projects\Personal\Tuantuan\src\Tuantuan\Pet\RadialMenuWindow.cs:line 48&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+   --- End of inner exception stack trace ---&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+   at System.Reflection.MethodBase.Invoke(Object obj, Object[] parameters)&#xD;
+   at Tuantuan.Tests.DraftLifecycleTests.&lt;&gt;c__DisplayClass2_0.&lt;RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry&gt;b__3(Object _, CancelEventArgs _) in C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs:line 74&#xD;
+   at System.Windows.Window.InternalClose(Boolean shutdown, Boolean ignoreCancel)&#xD;
+   at Xunit.Record.Exception(Action testCode) in /_/src/xunit.core/Record.cs:line 25</Message>
+          <StackTrace>   at Tuantuan.Tests.DraftLifecycleTests.&lt;&gt;c.&lt;RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry&gt;b__2_0() in C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs:line 80&#xD;
+   at System.Windows.Threading.DispatcherOperation.InvokeDelegateCore()&#xD;
+   at System.Windows.Threading.DispatcherOperation.InvokeImpl()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Windows.Threading.DispatcherOperation.Wait(TimeSpan timeout)&#xD;
+   at System.Windows.Threading.Dispatcher.InvokeImpl(DispatcherOperation operation, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+   at System.Windows.Threading.Dispatcher.Invoke(Action callback, DispatcherPriority priority, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+   at System.Windows.Threading.Dispatcher.Invoke(Action callback)&#xD;
+   at Tuantuan.Tests.HiddenWpfHost.Run(Action action) in C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs:line 47&#xD;
+   at Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry() in C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs:line 67&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="86020bd5-9171-5aae-ae31-0ee142e2c8ac">
+      <Execution id="1ee12728-6158-4b07-af41-fbd3db4d0ab3" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DraftLifecycleTests" name="RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="86020bd5-9171-5aae-ae31-0ee142e2c8ac" executionId="1ee12728-6158-4b07-af41-fbd3db4d0ab3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.10)&#xD;
+[xUnit.net 00:00:00.49]   Discovering: Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.52]   Discovered:  Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.54]   Starting:    Tuantuan.Tests&#xD;
+[xUnit.net 00:00:01.01]       Assert.Null() Failure: Value is not null&#xD;
+[xUnit.net 00:00:01.01]       Expected: null&#xD;
+[xUnit.net 00:00:01.01]       Actual:   System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.&#xD;
+[xUnit.net 00:00:01.01]        ---&gt; System.InvalidOperationException: 在窗口关闭期间，无法将可见性设置为可见，也无法调用 Show、ShowDialog、Close 或 WindowInteropHelper.EnsureHandle。&#xD;
+[xUnit.net 00:00:01.01]          at System.Windows.Window.VerifyNotClosing()&#xD;
+[xUnit.net 00:00:01.01]          at System.Windows.Window.InternalClose(Boolean shutdown, Boolean ignoreCancel)&#xD;
+[xUnit.net 00:00:01.01]          at Tuantuan.Pet.RadialMenuWindow.&lt;&gt;c__DisplayClass0_0.&lt;.ctor&gt;b__1(Object _, EventArgs _) in C:\Projects\Personal\Tuantuan\src\Tuantuan\Pet\RadialMenuWindow.cs:line 48&#xD;
+[xUnit.net 00:00:01.01]          at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:01.01]          at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:01.01]          --- End of inner exception stack trace ---&#xD;
+[xUnit.net 00:00:01.01]          at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:01.01]          at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:01.01]          at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:01.01]          at System.Reflection.MethodBase.Invoke(Object obj, Object[] parameters)&#xD;
+[xUnit.net 00:00:01.01]          at Tuantuan.Tests.DraftLifecycleTests.&lt;&gt;c__DisplayClass2_0.&lt;RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry&gt;b__3(Object _, CancelEventArgs _) in C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs:line 74&#xD;
+[xUnit.net 00:00:01.01]          at System.Windows.Window.InternalClose(Boolean shutdown, Boolean ignoreCancel)&#xD;
+[xUnit.net 00:00:01.01]          at Xunit.Record.Exception(Action testCode) in /_/src/xunit.core/Record.cs:line 25&#xD;
+[xUnit.net 00:00:01.01]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.01]         C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs(80,0): at Tuantuan.Tests.DraftLifecycleTests.&lt;&gt;c.&lt;RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry&gt;b__2_0()&#xD;
+[xUnit.net 00:00:01.01]            at System.Windows.Threading.DispatcherOperation.InvokeDelegateCore()&#xD;
+[xUnit.net 00:00:01.01]            at System.Windows.Threading.DispatcherOperation.InvokeImpl()&#xD;
+[xUnit.net 00:00:01.01]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.01]            at System.Windows.Threading.DispatcherOperation.Wait(TimeSpan timeout)&#xD;
+[xUnit.net 00:00:01.01]            at System.Windows.Threading.Dispatcher.InvokeImpl(DispatcherOperation operation, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+[xUnit.net 00:00:01.01]            at System.Windows.Threading.Dispatcher.Invoke(Action callback, DispatcherPriority priority, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+[xUnit.net 00:00:01.01]            at System.Windows.Threading.Dispatcher.Invoke(Action callback)&#xD;
+[xUnit.net 00:00:01.01]         C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs(47,0): at Tuantuan.Tests.HiddenWpfHost.Run(Action action)&#xD;
+[xUnit.net 00:00:01.01]         C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs(67,0): at Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry()&#xD;
+[xUnit.net 00:00:01.01]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:01.01]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:01.02]   Finished:    Tuantuan.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-5M36Q4C1" outcome="Error" timestamp="2026-10-07T14:19:20.1793019+08:00">
+        <Text>[xUnit.net 00:00:01.01]     Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

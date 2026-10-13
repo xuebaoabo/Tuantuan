@@ -1,0 +1,540 @@
+{
+  "version": 1,
+  "character": "Tuantuan",
+  "created": "2026-10-07",
+  "canvas": {
+    "width": 384,
+    "height": 384,
+    "format": "PNG RGBA"
+  },
+  "anchor": {
+    "x": 0.5,
+    "y": 0.9192708333333334
+  },
+  "propAnchor": {
+    "x": 0.5,
+    "y": 0.66,
+    "description": "道具与前爪遮挡分别绘入各姿态帧；本锚点仅作位置参考，不是统一的道具贴图点。"
+  },
+  "source": {
+    "method": "OpenAI built-in image_gen; identity-preserving redraw",
+    "reference": "references/01-approved-design.png",
+    "characterOnlyReference": "references/03-character-reference.png",
+    "masters": "docs/visual/assets",
+    "processing": "System.Drawing deterministic atlas splitting for original frames; revised individual masters cropped and downscaled proportionally to 384x384 with alpha retained, never enlarged",
+    "prompts": "docs/visual/assets/generation-prompts.md",
+    "revisions": [
+      {
+        "release": "0.1.4",
+        "date": "2026-10-07",
+        "file": "hold-note.png",
+        "master": "hold-note-v2-master.png",
+        "originalWidth": 1254,
+        "originalHeight": 1254,
+        "generatedFile": "exec-462391d0-1f4f-4fd5-9bef-cddd19793c32.png",
+        "pose": "Three-quarter seated pose holding an open blue notebook",
+        "maxWidth": 336,
+        "maxHeight": 320,
+        "baseline": 353
+      },
+      {
+        "release": "0.1.4",
+        "date": "2026-10-07",
+        "file": "hold-list.png",
+        "master": "hold-list-v2-master.png",
+        "originalWidth": 1254,
+        "originalHeight": 1254,
+        "generatedFile": "exec-dabef3b0-b321-4653-8913-8a08baaecca2.png",
+        "pose": "Three-quarter standing pose holding a mint checklist to one side",
+        "maxWidth": 336,
+        "maxHeight": 320,
+        "baseline": 353
+      },
+      {
+        "release": "0.1.4",
+        "date": "2026-10-07",
+        "file": "reminder.png",
+        "master": "reminder-v2-master.png",
+        "originalWidth": 1254,
+        "originalHeight": 1254,
+        "generatedFile": "exec-6a4afaac-690a-4365-9ba3-9cabff19603a.png",
+        "pose": "Tilted seated pose with a blue alarm clock beside the body",
+        "maxWidth": 336,
+        "maxHeight": 320,
+        "baseline": 353
+      },
+      {
+        "release": "0.1.4",
+        "date": "2026-10-07",
+        "file": "lying.png",
+        "master": "lying-v2-master.png",
+        "originalWidth": 1254,
+        "originalHeight": 1254,
+        "generatedFile": "exec-f27bf699-2b86-481a-ab5e-acbcd2d0b2f5.png",
+        "pose": "Low horizontal body with head resting on forepaws",
+        "maxWidth": 348,
+        "maxHeight": 190,
+        "baseline": 353
+      }
+    ]
+  },
+  "playback": {
+    "singleMainAction": true,
+    "priorityOrder": [
+      "drag",
+      "reminder",
+      "feedback",
+      "preview",
+      "idle"
+    ],
+    "hidePausesAnimation": true,
+    "missingFrameFallback": "idle",
+    "timerIndependentOfReminderScheduling": true,
+    "idleCycleMs": 70000,
+    "idleSequence": "Mostly idle and blink; a brief turn sequence near the middle, then short seated and lying rests without changing window position"
+  },
+  "states": {
+    "idle": {
+      "label": "默认 / 自然待机",
+      "category": "expression",
+      "frames": [
+        {
+          "file": "idle.png",
+          "durationMs": 8000
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 150
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 8000
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 150
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 7000
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 150
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 6500
+        },
+        {
+          "file": "turn-01.png",
+          "durationMs": 240
+        },
+        {
+          "file": "turn-02.png",
+          "durationMs": 240
+        },
+        {
+          "file": "turn-03.png",
+          "durationMs": 240
+        },
+        {
+          "file": "turn-04.png",
+          "durationMs": 600
+        },
+        {
+          "file": "turn-03.png",
+          "durationMs": 240
+        },
+        {
+          "file": "turn-02.png",
+          "durationMs": 240
+        },
+        {
+          "file": "turn-01.png",
+          "durationMs": 240
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 8500
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 150
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 7000
+        },
+        {
+          "file": "sit.png",
+          "durationMs": 3000
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 6500
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 150
+        },
+        {
+          "file": "drowsy.png",
+          "durationMs": 1200
+        },
+        {
+          "file": "lying.png",
+          "durationMs": 3000
+        },
+        {
+          "file": "drowsy.png",
+          "durationMs": 1000
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 7510
+        }
+      ],
+      "loop": true
+    },
+    "blink": {
+      "label": "眨眼",
+      "category": "expression",
+      "frames": [
+        {
+          "file": "blink.png",
+          "durationMs": 160
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 140
+        }
+      ],
+      "loop": false
+    },
+    "happy": {
+      "label": "开心",
+      "category": "expression",
+      "frames": [
+        {
+          "file": "happy.png",
+          "durationMs": 1250
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 200
+        }
+      ],
+      "loop": false,
+      "symbol": "star"
+    },
+    "confused": {
+      "label": "疑惑",
+      "category": "expression",
+      "frames": [
+        {
+          "file": "confused.png",
+          "durationMs": 1700
+        }
+      ],
+      "loop": false,
+      "symbol": "question"
+    },
+    "surprised": {
+      "label": "惊讶",
+      "category": "expression",
+      "frames": [
+        {
+          "file": "surprised.png",
+          "durationMs": 1200
+        }
+      ],
+      "loop": false,
+      "symbol": "exclamation"
+    },
+    "angry": {
+      "label": "生气",
+      "category": "expression",
+      "frames": [
+        {
+          "file": "angry.png",
+          "durationMs": 1400
+        }
+      ],
+      "loop": false,
+      "symbol": "exclamation"
+    },
+    "sad": {
+      "label": "委屈",
+      "category": "expression",
+      "frames": [
+        {
+          "file": "sad.png",
+          "durationMs": 1800
+        }
+      ],
+      "loop": false,
+      "symbol": "sweat"
+    },
+    "thinking": {
+      "label": "思考",
+      "category": "expression",
+      "frames": [
+        {
+          "file": "thinking.png",
+          "durationMs": 1500
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 350
+        }
+      ],
+      "loop": true,
+      "symbol": "ellipsis"
+    },
+    "drowsy": {
+      "label": "困倦",
+      "category": "expression",
+      "frames": [
+        {
+          "file": "drowsy.png",
+          "durationMs": 2200
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 500
+        }
+      ],
+      "loop": false
+    },
+    "talking": {
+      "label": "聊天表情（仅预览）",
+      "category": "expression",
+      "frames": [
+        {
+          "file": "talking.png",
+          "durationMs": 420
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 250
+        },
+        {
+          "file": "talking.png",
+          "durationMs": 420
+        }
+      ],
+      "loop": false,
+      "symbol": "bubble"
+    },
+    "sit": {
+      "label": "坐下 / 抱瓜子",
+      "category": "pose",
+      "frames": [
+        {
+          "file": "sit.png",
+          "durationMs": 2600
+        }
+      ],
+      "loop": false,
+      "symbol": "heart"
+    },
+    "lying": {
+      "label": "趴着",
+      "category": "pose",
+      "frames": [
+        {
+          "file": "lying.png",
+          "durationMs": 3200
+        }
+      ],
+      "loop": false
+    },
+    "sleep": {
+      "label": "睡觉",
+      "category": "pose",
+      "frames": [
+        {
+          "file": "sleep.png",
+          "durationMs": 5000
+        }
+      ],
+      "loop": true
+    },
+    "jump": {
+      "label": "跳跃",
+      "category": "motion",
+      "frames": [
+        {
+          "file": "jump-01.png",
+          "durationMs": 120
+        },
+        {
+          "file": "jump-02.png",
+          "durationMs": 120
+        },
+        {
+          "file": "jump-03.png",
+          "durationMs": 190
+        },
+        {
+          "file": "jump-04.png",
+          "durationMs": 150
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 180
+        }
+      ],
+      "loop": false
+    },
+    "run": {
+      "label": "奔跑",
+      "category": "motion",
+      "frames": [
+        {
+          "file": "run-01.png",
+          "durationMs": 110
+        },
+        {
+          "file": "run-02.png",
+          "durationMs": 110
+        },
+        {
+          "file": "run-03.png",
+          "durationMs": 110
+        },
+        {
+          "file": "run-04.png",
+          "durationMs": 110
+        },
+        {
+          "file": "run-01.png",
+          "durationMs": 110
+        },
+        {
+          "file": "run-02.png",
+          "durationMs": 110
+        },
+        {
+          "file": "run-03.png",
+          "durationMs": 110
+        },
+        {
+          "file": "run-04.png",
+          "durationMs": 110
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 150
+        }
+      ],
+      "loop": false
+    },
+    "turn": {
+      "label": "转身",
+      "category": "motion",
+      "frames": [
+        {
+          "file": "turn-01.png",
+          "durationMs": 130
+        },
+        {
+          "file": "turn-02.png",
+          "durationMs": 130
+        },
+        {
+          "file": "turn-03.png",
+          "durationMs": 150
+        },
+        {
+          "file": "turn-04.png",
+          "durationMs": 480
+        },
+        {
+          "file": "turn-03.png",
+          "durationMs": 150
+        },
+        {
+          "file": "turn-02.png",
+          "durationMs": 130
+        },
+        {
+          "file": "turn-01.png",
+          "durationMs": 130
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 150
+        }
+      ],
+      "loop": false
+    },
+    "hold-note": {
+      "label": "读备忘本",
+      "category": "prop",
+      "frames": [
+        {
+          "file": "hold-note.png",
+          "durationMs": 2400
+        }
+      ],
+      "loop": false,
+      "symbol": "note"
+    },
+    "hold-list": {
+      "label": "指向清单",
+      "category": "prop",
+      "frames": [
+        {
+          "file": "hold-list.png",
+          "durationMs": 2400
+        }
+      ],
+      "loop": false
+    },
+    "reminder": {
+      "label": "扶闹钟提示 / 待确认提醒",
+      "category": "prop",
+      "frames": [
+        {
+          "file": "reminder.png",
+          "durationMs": 1600
+        }
+      ],
+      "loop": true,
+      "symbol": "clock"
+    },
+    "hold-book": {
+      "label": "抱词典（仅预览）",
+      "category": "prop",
+      "frames": [
+        {
+          "file": "hold-book.png",
+          "durationMs": 2400
+        }
+      ],
+      "loop": false,
+      "symbol": "translation"
+    },
+    "error": {
+      "label": "保存或操作失败",
+      "category": "feedback",
+      "frames": [
+        {
+          "file": "error.png",
+          "durationMs": 2200
+        }
+      ],
+      "loop": false,
+      "symbol": "question"
+    }
+  },
+  "emotionSymbols": {
+    "source": "Resources/EmotionSymbols.xaml",
+    "format": "WPF DrawingImage; original vector artwork",
+    "canvas": "32x32 logical units, resolution independent",
+    "composition": "Separate top-right vector layer; symbols are not baked into character PNGs; pointer input disabled",
+    "preview": "Settings independent symbol preview; bubble and translation are resources only"
+  }
+}

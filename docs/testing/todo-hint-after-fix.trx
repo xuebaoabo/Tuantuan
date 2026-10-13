@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="87c991a8-52fe-4e92-8eae-80230faff3be" name="13959@LAPTOP-5M36Q4C1 2026-10-07 12:37:56" runUser="LAPTOP-5M36Q4C1\CodexSandboxOffline" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-07T12:37:56.4909336+08:00" queuing="2026-10-07T12:37:56.4909340+08:00" start="2026-10-07T12:37:55.3166429+08:00" finish="2026-10-07T12:37:56.4954251+08:00" />
+  <TestSettings name="default" id="ecacf50f-6f35-4924-9b0f-4696051d6ff2">
+    <Deployment runDeploymentRoot="13959_LAPTOP-5M36Q4C1_2026-10-07_12_37_56" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b2c6c480-a11e-474b-b2d8-22ca0ee98fe0" testId="45340612-aaff-6dc2-c607-45b5b24735bc" testName="Tuantuan.Tests.DraftLifecycleTests.TodosWindow_SaveOldDraftOfCompletedTodo_PreservesCompletionAndCancelledReminder" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0528554" startTime="2026-10-07T12:37:56.2478559+08:00" endTime="2026-10-07T12:37:56.2994694+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2c6c480-a11e-474b-b2d8-22ca0ee98fe0" />
+    <UnitTestResult executionId="1d6aa3f7-4900-4fe8-8d71-418466c3facf" testId="1f678265-8e13-cebc-a6a3-0ba2d251a1e6" testName="Tuantuan.Tests.DraftLifecycleTests.TodosWindow_ActivateAfterLinkedReminderSaved_RefreshesHintAndPreservesDraft" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0547844" startTime="2026-10-07T12:37:56.1977373+08:00" endTime="2026-10-07T12:37:56.2471817+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1d6aa3f7-4900-4fe8-8d71-418466c3facf" />
+    <UnitTestResult executionId="7c3a86d8-6dfa-4e89-bba5-4cb0ff7d9709" testId="125f69ba-c596-c10e-ffe0-d318bdb428a3" testName="Tuantuan.Tests.DraftLifecycleTests.RemindersWindow_InvalidTimeDraft_CloseAndReopenPreservesOriginalInputWithoutScheduling" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.3742910" startTime="2026-10-07T12:37:55.8119862+08:00" endTime="2026-10-07T12:37:56.1915101+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c3a86d8-6dfa-4e89-bba5-4cb0ff7d9709" />
+    <UnitTestResult executionId="11f89c12-8a67-4da5-b892-8debc19e5312" testId="393349c6-f7e5-c41a-af8b-77941010375e" testName="Tuantuan.Tests.DraftLifecycleTests.NotesWindow_DeleteUntouchedNewNote_DiscardsDraftAndPreservesPreviousUndo" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0344834" startTime="2026-10-07T12:37:56.3609226+08:00" endTime="2026-10-07T12:37:56.3953060+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="11f89c12-8a67-4da5-b892-8debc19e5312" />
+    <UnitTestResult executionId="798e4ce3-b983-4bf6-b00e-045a7568c0c9" testId="3e8da17d-f275-8f8d-e215-975c9cd3939c" testName="Tuantuan.Tests.DraftLifecycleTests.TodosWindow_TwoDraftsAndSaveOne_PreservesTheOtherDraftAfterReopening" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0613554" startTime="2026-10-07T12:37:56.2996857+08:00" endTime="2026-10-07T12:37:56.3606839+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="798e4ce3-b983-4bf6-b00e-045a7568c0c9" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Tuantuan.Tests.DraftLifecycleTests.TodosWindow_ActivateAfterLinkedReminderSaved_RefreshesHintAndPreservesDraft" storage="c:\projects\personal\tuantuan\artifacts\verification\todo-hint-regression\tuantuan.tests.dll" id="1f678265-8e13-cebc-a6a3-0ba2d251a1e6">
+      <Execution id="1d6aa3f7-4900-4fe8-8d71-418466c3facf" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\todo-hint-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DraftLifecycleTests" name="TodosWindow_ActivateAfterLinkedReminderSaved_RefreshesHintAndPreservesDraft" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DraftLifecycleTests.RemindersWindow_InvalidTimeDraft_CloseAndReopenPreservesOriginalInputWithoutScheduling" storage="c:\projects\personal\tuantuan\artifacts\verification\todo-hint-regression\tuantuan.tests.dll" id="125f69ba-c596-c10e-ffe0-d318bdb428a3">
+      <Execution id="7c3a86d8-6dfa-4e89-bba5-4cb0ff7d9709" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\todo-hint-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DraftLifecycleTests" name="RemindersWindow_InvalidTimeDraft_CloseAndReopenPreservesOriginalInputWithoutScheduling" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DraftLifecycleTests.TodosWindow_SaveOldDraftOfCompletedTodo_PreservesCompletionAndCancelledReminder" storage="c:\projects\personal\tuantuan\artifacts\verification\todo-hint-regression\tuantuan.tests.dll" id="45340612-aaff-6dc2-c607-45b5b24735bc">
+      <Execution id="b2c6c480-a11e-474b-b2d8-22ca0ee98fe0" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\todo-hint-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DraftLifecycleTests" name="TodosWindow_SaveOldDraftOfCompletedTodo_PreservesCompletionAndCancelledReminder" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DraftLifecycleTests.NotesWindow_DeleteUntouchedNewNote_DiscardsDraftAndPreservesPreviousUndo" storage="c:\projects\personal\tuantuan\artifacts\verification\todo-hint-regression\tuantuan.tests.dll" id="393349c6-f7e5-c41a-af8b-77941010375e">
+      <Execution id="11f89c12-8a67-4da5-b892-8debc19e5312" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\todo-hint-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DraftLifecycleTests" name="NotesWindow_DeleteUntouchedNewNote_DiscardsDraftAndPreservesPreviousUndo" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DraftLifecycleTests.TodosWindow_TwoDraftsAndSaveOne_PreservesTheOtherDraftAfterReopening" storage="c:\projects\personal\tuantuan\artifacts\verification\todo-hint-regression\tuantuan.tests.dll" id="3e8da17d-f275-8f8d-e215-975c9cd3939c">
+      <Execution id="798e4ce3-b983-4bf6-b00e-045a7568c0c9" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\artifacts\verification\todo-hint-regression\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DraftLifecycleTests" name="TodosWindow_TwoDraftsAndSaveOne_PreservesTheOtherDraftAfterReopening" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="45340612-aaff-6dc2-c607-45b5b24735bc" executionId="b2c6c480-a11e-474b-b2d8-22ca0ee98fe0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f678265-8e13-cebc-a6a3-0ba2d251a1e6" executionId="1d6aa3f7-4900-4fe8-8d71-418466c3facf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="125f69ba-c596-c10e-ffe0-d318bdb428a3" executionId="7c3a86d8-6dfa-4e89-bba5-4cb0ff7d9709" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="393349c6-f7e5-c41a-af8b-77941010375e" executionId="11f89c12-8a67-4da5-b892-8debc19e5312" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3e8da17d-f275-8f8d-e215-975c9cd3939c" executionId="798e4ce3-b983-4bf6-b00e-045a7568c0c9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.10)&#xD;
+[xUnit.net 00:00:00.07]   Discovering: Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.11]   Discovered:  Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.12]   Starting:    Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.76]   Finished:    Tuantuan.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

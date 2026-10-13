@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="1023442a-f14f-48f1-9646-746b66789b14" name="13959@LAPTOP-5M36Q4C1 2026-10-08 12:07:32" runUser="LAPTOP-5M36Q4C1\13959" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-08T12:07:32.6039592+08:00" queuing="2026-10-08T12:07:32.6039593+08:00" start="2026-10-08T12:07:31.5460169+08:00" finish="2026-10-08T12:07:32.6077722+08:00" />
+  <TestSettings name="default" id="ff93fe93-c19f-413b-9c5f-a298097fcefe">
+    <Deployment runDeploymentRoot="13959_LAPTOP-5M36Q4C1_2026-10-08_12_07_32" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="38bc0135-396c-4c20-ae1a-641db1dc7f69" testId="d92b277e-61fe-d651-f11a-2cb4fb0f5f2b" testName="Tuantuan.Tests.SettingsWindowTests.SettingsWindow_MinimumSize_KeepsAllTabHeadersAndSelectedViewportWithinBounds" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.4025565" startTime="2026-10-08T12:07:32.0909039+08:00" endTime="2026-10-08T12:07:32.5048868+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="38bc0135-396c-4c20-ae1a-641db1dc7f69">
+      <Output>
+        <ErrorInfo>
+          <Message>选中页的内容容器应从左上角填满可用区域，不能按内容自然大小居中。</Message>
+          <StackTrace>   at Tuantuan.Tests.SettingsWindowTests.&lt;&gt;c__DisplayClass6_0.&lt;SettingsWindow_MinimumSize_KeepsAllTabHeadersAndSelectedViewportWithinBounds&gt;b__0() in C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\SettingsWindowTests.cs:line 224&#xD;
+   at System.Windows.Threading.DispatcherOperation.InvokeDelegateCore()&#xD;
+   at System.Windows.Threading.DispatcherOperation.InvokeImpl()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Windows.Threading.DispatcherOperation.Wait(TimeSpan timeout)&#xD;
+   at System.Windows.Threading.Dispatcher.InvokeImpl(DispatcherOperation operation, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+   at System.Windows.Threading.Dispatcher.Invoke(Action callback, DispatcherPriority priority, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+   at System.Windows.Threading.Dispatcher.Invoke(Action callback)&#xD;
+   at Tuantuan.Tests.HiddenWpfHost.Run(Action action) in C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs:line 47&#xD;
+   at Tuantuan.Tests.SettingsWindowTests.SettingsWindow_MinimumSize_KeepsAllTabHeadersAndSelectedViewportWithinBounds() in C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\SettingsWindowTests.cs:line 182&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Tuantuan.Tests.SettingsWindowTests.SettingsWindow_MinimumSize_KeepsAllTabHeadersAndSelectedViewportWithinBounds" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="d92b277e-61fe-d651-f11a-2cb4fb0f5f2b">
+      <Execution id="38bc0135-396c-4c20-ae1a-641db1dc7f69" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.SettingsWindowTests" name="SettingsWindow_MinimumSize_KeepsAllTabHeadersAndSelectedViewportWithinBounds" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d92b277e-61fe-d651-f11a-2cb4fb0f5f2b" executionId="38bc0135-396c-4c20-ae1a-641db1dc7f69" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.10)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.14]   Discovered:  Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.16]   Starting:    Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.62]       选中页的内容容器应从左上角填满可用区域，不能按内容自然大小居中。&#xD;
+[xUnit.net 00:00:00.62]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.62]         C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\SettingsWindowTests.cs(224,0): at Tuantuan.Tests.SettingsWindowTests.&lt;&gt;c__DisplayClass6_0.&lt;SettingsWindow_MinimumSize_KeepsAllTabHeadersAndSelectedViewportWithinBounds&gt;b__0()&#xD;
+[xUnit.net 00:00:00.62]            at System.Windows.Threading.DispatcherOperation.InvokeDelegateCore()&#xD;
+[xUnit.net 00:00:00.62]            at System.Windows.Threading.DispatcherOperation.InvokeImpl()&#xD;
+[xUnit.net 00:00:00.62]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.62]            at System.Windows.Threading.DispatcherOperation.Wait(TimeSpan timeout)&#xD;
+[xUnit.net 00:00:00.62]            at System.Windows.Threading.Dispatcher.InvokeImpl(DispatcherOperation operation, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+[xUnit.net 00:00:00.62]            at System.Windows.Threading.Dispatcher.Invoke(Action callback, DispatcherPriority priority, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+[xUnit.net 00:00:00.62]            at System.Windows.Threading.Dispatcher.Invoke(Action callback)&#xD;
+[xUnit.net 00:00:00.62]         C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs(47,0): at Tuantuan.Tests.HiddenWpfHost.Run(Action action)&#xD;
+[xUnit.net 00:00:00.62]         C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\SettingsWindowTests.cs(182,0): at Tuantuan.Tests.SettingsWindowTests.SettingsWindow_MinimumSize_KeepsAllTabHeadersAndSelectedViewportWithinBounds()&#xD;
+[xUnit.net 00:00:00.62]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.62]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.63]   Finished:    Tuantuan.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-5M36Q4C1" outcome="Error" timestamp="2026-10-08T12:07:32.5074489+08:00">
+        <Text>[xUnit.net 00:00:00.62]     Tuantuan.Tests.SettingsWindowTests.SettingsWindow_MinimumSize_KeepsAllTabHeadersAndSelectedViewportWithinBounds [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

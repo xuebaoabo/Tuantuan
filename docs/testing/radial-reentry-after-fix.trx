@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="af23e4e9-ec11-4d3b-b685-2f8fcee1066f" name="13959@LAPTOP-5M36Q4C1 2026-10-07 14:21:29" runUser="LAPTOP-5M36Q4C1\CodexSandboxOffline" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-07T14:21:29.1961752+08:00" queuing="2026-10-07T14:21:29.1961754+08:00" start="2026-10-07T14:21:28.2585870+08:00" finish="2026-10-07T14:21:29.2003446+08:00" />
+  <TestSettings name="default" id="07494445-65fa-4d7b-a14b-a3856190e9fd">
+    <Deployment runDeploymentRoot="13959_LAPTOP-5M36Q4C1_2026-10-07_14_21_29" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="bec0c1db-84d0-441d-8adb-f03fe4426bac" testId="b357a1e9-abcd-099a-2732-7935d2cb144f" testName="Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_RepeatedEntryClick_OpensFeatureOnceAfterClosing" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0077055" startTime="2026-10-07T14:21:29.1003573+08:00" endTime="2026-10-07T14:21:29.1029885+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bec0c1db-84d0-441d-8adb-f03fe4426bac" />
+    <UnitTestResult executionId="6d98027d-f850-4a92-b010-09c01bd70ef5" testId="78767b02-56ef-ccb7-7816-e882e48357b1" testName="Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry(isExternalClose: False)" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0006853" startTime="2026-10-07T14:21:29.1002503+08:00" endTime="2026-10-07T14:21:29.1002780+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6d98027d-f850-4a92-b010-09c01bd70ef5" />
+    <UnitTestResult executionId="877e1950-8740-43a9-9623-082fd6ed27a2" testId="176a81f2-0a69-9017-7af2-2cf248dbd9ba" testName="Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry(isExternalClose: True)" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0014506" startTime="2026-10-07T14:21:29.0998526+08:00" endTime="2026-10-07T14:21:29.0999033+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="877e1950-8740-43a9-9623-082fd6ed27a2" />
+    <UnitTestResult executionId="f9ac1212-ae08-4e5c-95f0-794cc7617798" testId="3e0e1855-a1ff-9940-fcca-7d820d2b83eb" testName="Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_CloseCancelled_CanCloseAgainWithoutReentry" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.1401617" startTime="2026-10-07T14:21:28.9481739+08:00" endTime="2026-10-07T14:21:29.0929538+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9ac1212-ae08-4e5c-95f0-794cc7617798" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry(isExternalClose: False)" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="78767b02-56ef-ccb7-7816-e882e48357b1">
+      <Execution id="6d98027d-f850-4a92-b010-09c01bd70ef5" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DraftLifecycleTests" name="RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry(isExternalClose: True)" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="176a81f2-0a69-9017-7af2-2cf248dbd9ba">
+      <Execution id="877e1950-8740-43a9-9623-082fd6ed27a2" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DraftLifecycleTests" name="RadialMenuWindow_CloseDuringDeactivation_ClosesOnceWithoutReentry" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_RepeatedEntryClick_OpensFeatureOnceAfterClosing" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="b357a1e9-abcd-099a-2732-7935d2cb144f">
+      <Execution id="bec0c1db-84d0-441d-8adb-f03fe4426bac" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DraftLifecycleTests" name="RadialMenuWindow_RepeatedEntryClick_OpensFeatureOnceAfterClosing" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.DraftLifecycleTests.RadialMenuWindow_CloseCancelled_CanCloseAgainWithoutReentry" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="3e0e1855-a1ff-9940-fcca-7d820d2b83eb">
+      <Execution id="f9ac1212-ae08-4e5c-95f0-794cc7617798" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.DraftLifecycleTests" name="RadialMenuWindow_CloseCancelled_CanCloseAgainWithoutReentry" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b357a1e9-abcd-099a-2732-7935d2cb144f" executionId="bec0c1db-84d0-441d-8adb-f03fe4426bac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="78767b02-56ef-ccb7-7816-e882e48357b1" executionId="6d98027d-f850-4a92-b010-09c01bd70ef5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="176a81f2-0a69-9017-7af2-2cf248dbd9ba" executionId="877e1950-8740-43a9-9623-082fd6ed27a2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3e0e1855-a1ff-9940-fcca-7d820d2b83eb" executionId="f9ac1212-ae08-4e5c-95f0-794cc7617798" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.10)&#xD;
+[xUnit.net 00:00:00.25]   Discovering: Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.28]   Discovered:  Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.30]   Starting:    Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.51]   Finished:    Tuantuan.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

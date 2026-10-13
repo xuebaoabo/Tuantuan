@@ -1,0 +1,88 @@
+{
+  "MeasurementStartUtc": "2026-10-07T05:00:56.3855167Z",
+  "TargetProcessId": 38216,
+  "ExecutablePath": "C:\\Projects\\Personal\\Tuantuan\\artifacts\\release\\Tuantuan-0.1.1-win-x64\\Tuantuan.exe",
+  "ExecutableSha256": "64F7F975299CEB8DFF813539641FDB91B8FE05871DF8DBDE2CE038B1A865670B",
+  "AssemblySha256": "D89D6B8F2FCEA5196FA723F3833E4FD99303A874DE01FEF3C878BB21BB68853B",
+  "SelfContainedVerified": true,
+  "ReleaseConfiguration": "由发布命令与交付记录确认；本脚本验证自包含文件，不从路径猜测编译优化选项。",
+  "DebuggerAttachment": "请运行前确认未附加调试器；本脚本未改变进程调试状态。",
+  "Scenario": "反复开关前：一张备忘卡+桌宠；即将开关待办10次",
+  "SamplingMode": "SingleSnapshot",
+  "Dpi": "144 DPI/150%，动效开启，140 DIP",
+  "DpiSource": "逐样本调用 GetDpiForWindow，枚举目标 PID 当前桌面的可见顶层 HWND；96 = 100%，144 = 150%，192 = 200%。返回 0 表示读取失败；不推断未显示窗口或未连接显示器。",
+  "DataScale": "备忘1；待办1；一次提醒1；稍后未确认1",
+  "DatabaseFileBytes": 57344,
+  "Machine": {
+    "ComputerName": "LAPTOP-5M36Q4C1",
+    "OsDescription": "Microsoft Windows NT 10.0.26200.0",
+    "LogicalProcessors": 24,
+    "ProcessorNames": [
+      "AMD RYZEN AI MAX+ 392 w/ Radeon 8060S"
+    ],
+    "TotalPhysicalMemoryBytes": 33982058496
+  },
+  "CpuFormula": "(TotalProcessorTime 秒差 / 实際采样墙钟秒 / 逻辑处理器数量) × 100；100% 表示整机全部逻辑核占满。",
+  "PrivateWorkingSetSource": "Win32_PerfRawData_PerfProc_Process.WorkingSetPrivate，按 IDProcess 精确过滤。",
+  "WindowCounting": "当前桌面 HWND：含隐藏顶层、其全部子 HWND、message-only HWND；不含其他桌面/会话，WPF 无句柄视觉控件不另计。",
+  "ModelAccounting": "仅包含指定 Tuantuan PID。Ollama/模型进程未采样，不合并且不宣称其占用为零。模块 A 不请求模型。",
+  "Diagnostics": [],
+  "Summary": {
+    "ActualSampledSeconds": 0.0,
+    "SampleCount": 1,
+    "AverageCpuPercentOfMachine": null,
+    "PrivateWorkingSetBytes": {
+      "Minimum": 105631744.0,
+      "Mean": 105631744.0,
+      "Maximum": 105631744.0
+    },
+    "PrivateBytes": {
+      "Minimum": 148004864.0,
+      "Mean": 148004864.0,
+      "Maximum": 148004864.0
+    },
+    "HandleCount": {
+      "Minimum": 2210.0,
+      "Mean": 2210.0,
+      "Maximum": 2210.0
+    },
+    "TotalEnumeratedWindows": {
+      "Minimum": 24.0,
+      "Mean": 24.0,
+      "Maximum": 24.0
+    }
+  },
+  "Samples": [
+    {
+      "TimestampUtc": "2026-10-07T05:00:56.5893959Z",
+      "ElapsedSeconds": 0.0095,
+      "PrivateWorkingSetBytes": 105631744,
+      "PrivateBytes": 148004864,
+      "WorkingSetBytes": 212209664,
+      "TotalCpuSeconds": 9.125,
+      "CpuPercentOfMachine": null,
+      "HandleCount": 2210,
+      "ThreadCount": 18,
+      "TopLevelWindows": 19,
+      "VisibleTopLevelWindows": 3,
+      "ChildWindows": 1,
+      "MessageOnlyWindows": 4,
+      "TotalEnumeratedWindows": 24,
+      "ForegroundHandleIfTargetProcess": 331966,
+      "VisibleWindowDpi": [
+        {
+          "Handle": "0x391264",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0xC90E84",
+          "Dpi": 144
+        },
+        {
+          "Handle": "0x510BE",
+          "Dpi": 144
+        }
+      ]
+    }
+  ]
+}

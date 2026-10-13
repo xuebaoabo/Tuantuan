@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="8061d5d9-0406-474c-8215-69f352b8468f" name="13959@LAPTOP-5M36Q4C1 2026-10-08 11:41:08" runUser="LAPTOP-5M36Q4C1\13959" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-08T11:41:08.1260603+08:00" queuing="2026-10-08T11:41:08.1260604+08:00" start="2026-10-08T11:41:04.7711572+08:00" finish="2026-10-08T11:41:11.5601876+08:00" />
+  <TestSettings name="default" id="736cb8fb-3bcd-43aa-a931-bb3feb2246bb">
+    <Deployment runDeploymentRoot="13959_LAPTOP-5M36Q4C1_2026-10-08_11_41_08" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="20d164ba-287f-43c6-88a2-5473227cb6ca" testId="b6aed416-880c-1396-781f-078e727069da" testName="Tuantuan.Tests.AiWindowTests.AiSettingsWindow_ConnectionSucceeds_ShowsFloatingToastAndRestoresFormSpace" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0711478" startTime="2026-10-08T11:41:11.4102000+08:00" endTime="2026-10-08T11:41:11.4805715+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20d164ba-287f-43c6-88a2-5473227cb6ca" />
+    <UnitTestResult executionId="19fe6d02-8eaf-40f4-b526-5dc00728f241" testId="5bdd23ba-94f4-6972-3401-7abe49e7e2a9" testName="Tuantuan.Tests.CardToastTests.ShowSuccess_CopyPreservesStatus_KeepsImportantStateAndBodyLayout(message: &quot;保存失败，请重试。&quot;, isError: True)" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0037871" startTime="2026-10-08T11:41:07.5763875+08:00" endTime="2026-10-08T11:41:07.5796893+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="19fe6d02-8eaf-40f4-b526-5dc00728f241" />
+    <UnitTestResult executionId="0dc6cde3-bdf1-49ba-8aca-f2860ef06d9b" testId="1441de14-09c6-12d7-d8e1-6f79155b569c" testName="Tuantuan.Tests.CardToastTests.ShowSuccess_RepeatedOperations_ReusesOneToastAndReplacesText" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0106893" startTime="2026-10-08T11:41:11.3862882+08:00" endTime="2026-10-08T11:41:11.4044684+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0dc6cde3-bdf1-49ba-8aca-f2860ef06d9b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at Tuantuan.Tests.CardToastTests.&lt;&gt;c.&lt;ShowSuccess_RepeatedOperations_ReusesOneToastAndReplacesText&gt;b__3_0() in C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\CardToastTests.cs:line 76&#xD;
+   at System.Windows.Threading.DispatcherOperation.InvokeDelegateCore()&#xD;
+   at System.Windows.Threading.DispatcherOperation.InvokeImpl()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at System.Windows.Threading.DispatcherOperation.Wait(TimeSpan timeout)&#xD;
+   at System.Windows.Threading.Dispatcher.InvokeImpl(DispatcherOperation operation, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+   at System.Windows.Threading.Dispatcher.Invoke(Action callback, DispatcherPriority priority, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+   at System.Windows.Threading.Dispatcher.Invoke(Action callback)&#xD;
+   at Tuantuan.Tests.HiddenWpfHost.Run(Action action) in C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs:line 47&#xD;
+   at Tuantuan.Tests.CardToastTests.ShowSuccess_RepeatedOperations_ReusesOneToastAndReplacesText() in C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\CardToastTests.cs:line 60&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b55ff91f-f1cf-4417-8a6f-66e68f5b65ac" testId="8f04e506-180c-3018-1998-6fb19d03cced" testName="Tuantuan.Tests.CardToastTests.ShowSuccess_PreviousStatus_UsesTopOverlayWithoutReservingBodySpace" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0046461" startTime="2026-10-08T11:41:07.5798317+08:00" endTime="2026-10-08T11:41:07.5844228+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b55ff91f-f1cf-4417-8a6f-66e68f5b65ac" />
+    <UnitTestResult executionId="ebcd1b86-0da1-4ce9-ae11-fbf3433996c6" testId="31a9460a-9568-393d-a362-d59e018ca870" testName="Tuantuan.Tests.CardToastTests.ShowSuccess_EditorHasLogicalFocus_PreservesFocus" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0042977" startTime="2026-10-08T11:41:11.4099529+08:00" endTime="2026-10-08T11:41:11.4100017+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ebcd1b86-0da1-4ce9-ae11-fbf3433996c6" />
+    <UnitTestResult executionId="99587e77-46a8-4bb9-83f0-33c7e2715e4e" testId="59abd012-43e8-db9f-d97b-80918d0fa7ef" testName="Tuantuan.Tests.VisualLayoutTests.CardContents_OffscreenLayout_StayWithinAllocatedSpaceWithoutOpeningWindows" computerName="LAPTOP-5M36Q4C1" duration="00:00:02.1788801" startTime="2026-10-08T11:41:05.3709855+08:00" endTime="2026-10-08T11:41:07.5565080+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="99587e77-46a8-4bb9-83f0-33c7e2715e4e" />
+    <UnitTestResult executionId="9442ccd0-0403-4137-9162-d5b3032f3dfa" testId="6b618e05-5656-f536-215b-5d6e5449cc31" testName="Tuantuan.Tests.CardToastTests.ShowSuccess_CopyPreservesStatus_KeepsImportantStateAndBodyLayout(message: &quot;配置已修改，尚未保存。&quot;, isError: False)" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0177785" startTime="2026-10-08T11:41:07.5659004+08:00" endTime="2026-10-08T11:41:07.5758653+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9442ccd0-0403-4137-9162-d5b3032f3dfa" />
+    <UnitTestResult executionId="b2b74fb4-fb4e-4843-aa4a-d46e6d33544c" testId="f055dc49-4ad6-6b9d-f266-98f6d2c578b4" testName="Tuantuan.Tests.CardToastTests.SetStatus_ImportantStateAfterSuccess_CancelsToastAndKeepsState(message: &quot;连接失败，请检查设置。&quot;, isError: True)" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0013136" startTime="2026-10-08T11:41:07.5880742+08:00" endTime="2026-10-08T11:41:07.5894641+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2b74fb4-fb4e-4843-aa4a-d46e6d33544c" />
+    <UnitTestResult executionId="26841a86-317f-4cc0-bdf8-0b8b417d5016" testId="ef73120c-c8cc-0b20-8336-ee327bea55b5" testName="Tuantuan.Tests.CardToastTests.ShowSuccess_ReplacedThenElapsed_RestartsExpiryAndClosedCardStaysInactive" computerName="LAPTOP-5M36Q4C1" duration="00:00:03.7925855" startTime="2026-10-08T11:41:07.5896331+08:00" endTime="2026-10-08T11:41:11.3840864+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="26841a86-317f-4cc0-bdf8-0b8b417d5016" />
+    <UnitTestResult executionId="5faaedc5-bf6b-423c-8ba1-03b2ccffdfe9" testId="a9dfdd1e-9379-af25-6493-8ce4ba823fcd" testName="Tuantuan.Tests.CardToastTests.SetStatus_ImportantStateAfterSuccess_CancelsToastAndKeepsState(message: &quot;正在测试连接……&quot;, isError: False)" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0018961" startTime="2026-10-08T11:41:07.5845335+08:00" endTime="2026-10-08T11:41:07.5863910+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5faaedc5-bf6b-423c-8ba1-03b2ccffdfe9" />
+    <UnitTestResult executionId="e828a68f-8eca-41fe-bd1d-1788cf5c38fb" testId="a647689f-58e8-272d-776a-bd5fd46689f5" testName="Tuantuan.Tests.CardToastTests.SetStatus_ImportantStateAfterSuccess_CancelsToastAndKeepsState(message: &quot;配置已修改，尚未保存。&quot;, isError: False)" computerName="LAPTOP-5M36Q4C1" duration="00:00:00.0016259" startTime="2026-10-08T11:41:07.5864553+08:00" endTime="2026-10-08T11:41:07.5880436+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e828a68f-8eca-41fe-bd1d-1788cf5c38fb" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Tuantuan.Tests.CardToastTests.ShowSuccess_RepeatedOperations_ReusesOneToastAndReplacesText" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="1441de14-09c6-12d7-d8e1-6f79155b569c">
+      <Execution id="0dc6cde3-bdf1-49ba-8aca-f2860ef06d9b" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.CardToastTests" name="ShowSuccess_RepeatedOperations_ReusesOneToastAndReplacesText" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.CardToastTests.ShowSuccess_CopyPreservesStatus_KeepsImportantStateAndBodyLayout(message: &quot;保存失败，请重试。&quot;, isError: True)" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="5bdd23ba-94f4-6972-3401-7abe49e7e2a9">
+      <Execution id="19fe6d02-8eaf-40f4-b526-5dc00728f241" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.CardToastTests" name="ShowSuccess_CopyPreservesStatus_KeepsImportantStateAndBodyLayout" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.CardToastTests.ShowSuccess_CopyPreservesStatus_KeepsImportantStateAndBodyLayout(message: &quot;配置已修改，尚未保存。&quot;, isError: False)" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="6b618e05-5656-f536-215b-5d6e5449cc31">
+      <Execution id="9442ccd0-0403-4137-9162-d5b3032f3dfa" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.CardToastTests" name="ShowSuccess_CopyPreservesStatus_KeepsImportantStateAndBodyLayout" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.VisualLayoutTests.CardContents_OffscreenLayout_StayWithinAllocatedSpaceWithoutOpeningWindows" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="59abd012-43e8-db9f-d97b-80918d0fa7ef">
+      <Execution id="99587e77-46a8-4bb9-83f0-33c7e2715e4e" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.VisualLayoutTests" name="CardContents_OffscreenLayout_StayWithinAllocatedSpaceWithoutOpeningWindows" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.AiWindowTests.AiSettingsWindow_ConnectionSucceeds_ShowsFloatingToastAndRestoresFormSpace" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="b6aed416-880c-1396-781f-078e727069da">
+      <Execution id="20d164ba-287f-43c6-88a2-5473227cb6ca" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.AiWindowTests" name="AiSettingsWindow_ConnectionSucceeds_ShowsFloatingToastAndRestoresFormSpace" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.CardToastTests.SetStatus_ImportantStateAfterSuccess_CancelsToastAndKeepsState(message: &quot;正在测试连接……&quot;, isError: False)" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="a9dfdd1e-9379-af25-6493-8ce4ba823fcd">
+      <Execution id="5faaedc5-bf6b-423c-8ba1-03b2ccffdfe9" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.CardToastTests" name="SetStatus_ImportantStateAfterSuccess_CancelsToastAndKeepsState" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.CardToastTests.SetStatus_ImportantStateAfterSuccess_CancelsToastAndKeepsState(message: &quot;配置已修改，尚未保存。&quot;, isError: False)" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="a647689f-58e8-272d-776a-bd5fd46689f5">
+      <Execution id="e828a68f-8eca-41fe-bd1d-1788cf5c38fb" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.CardToastTests" name="SetStatus_ImportantStateAfterSuccess_CancelsToastAndKeepsState" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.CardToastTests.SetStatus_ImportantStateAfterSuccess_CancelsToastAndKeepsState(message: &quot;连接失败，请检查设置。&quot;, isError: True)" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="f055dc49-4ad6-6b9d-f266-98f6d2c578b4">
+      <Execution id="b2b74fb4-fb4e-4843-aa4a-d46e6d33544c" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.CardToastTests" name="SetStatus_ImportantStateAfterSuccess_CancelsToastAndKeepsState" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.CardToastTests.ShowSuccess_EditorHasLogicalFocus_PreservesFocus" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="31a9460a-9568-393d-a362-d59e018ca870">
+      <Execution id="ebcd1b86-0da1-4ce9-ae11-fbf3433996c6" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.CardToastTests" name="ShowSuccess_EditorHasLogicalFocus_PreservesFocus" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.CardToastTests.ShowSuccess_ReplacedThenElapsed_RestartsExpiryAndClosedCardStaysInactive" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="ef73120c-c8cc-0b20-8336-ee327bea55b5">
+      <Execution id="26841a86-317f-4cc0-bdf8-0b8b417d5016" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.CardToastTests" name="ShowSuccess_ReplacedThenElapsed_RestartsExpiryAndClosedCardStaysInactive" />
+    </UnitTest>
+    <UnitTest name="Tuantuan.Tests.CardToastTests.ShowSuccess_PreviousStatus_UsesTopOverlayWithoutReservingBodySpace" storage="c:\projects\personal\tuantuan\tests\tuantuan.tests\bin\release\net10.0-windows\tuantuan.tests.dll" id="8f04e506-180c-3018-1998-6fb19d03cced">
+      <Execution id="b55ff91f-f1cf-4417-8a6f-66e68f5b65ac" />
+      <TestMethod codeBase="C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\bin\Release\net10.0-windows\Tuantuan.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Tuantuan.Tests.CardToastTests" name="ShowSuccess_PreviousStatus_UsesTopOverlayWithoutReservingBodySpace" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b6aed416-880c-1396-781f-078e727069da" executionId="20d164ba-287f-43c6-88a2-5473227cb6ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5bdd23ba-94f4-6972-3401-7abe49e7e2a9" executionId="19fe6d02-8eaf-40f4-b526-5dc00728f241" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1441de14-09c6-12d7-d8e1-6f79155b569c" executionId="0dc6cde3-bdf1-49ba-8aca-f2860ef06d9b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8f04e506-180c-3018-1998-6fb19d03cced" executionId="b55ff91f-f1cf-4417-8a6f-66e68f5b65ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31a9460a-9568-393d-a362-d59e018ca870" executionId="ebcd1b86-0da1-4ce9-ae11-fbf3433996c6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="59abd012-43e8-db9f-d97b-80918d0fa7ef" executionId="99587e77-46a8-4bb9-83f0-33c7e2715e4e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6b618e05-5656-f536-215b-5d6e5449cc31" executionId="9442ccd0-0403-4137-9162-d5b3032f3dfa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f055dc49-4ad6-6b9d-f266-98f6d2c578b4" executionId="b2b74fb4-fb4e-4843-aa4a-d46e6d33544c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ef73120c-c8cc-0b20-8336-ee327bea55b5" executionId="26841a86-317f-4cc0-bdf8-0b8b417d5016" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9dfdd1e-9379-af25-6493-8ce4ba823fcd" executionId="5faaedc5-bf6b-423c-8ba1-03b2ccffdfe9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a647689f-58e8-272d-776a-bd5fd46689f5" executionId="e828a68f-8eca-41fe-bd1d-1788cf5c38fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="11" executed="11" passed="10" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.10)&#xD;
+[xUnit.net 00:00:00.12]   Discovering: Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.20]   Discovered:  Tuantuan.Tests&#xD;
+[xUnit.net 00:00:00.22]   Starting:    Tuantuan.Tests&#xD;
+[xUnit.net 00:00:06.30]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:06.30]       Expected: True&#xD;
+[xUnit.net 00:00:06.30]       Actual:   False&#xD;
+[xUnit.net 00:00:06.30]       Stack Trace:&#xD;
+[xUnit.net 00:00:06.30]         C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\CardToastTests.cs(76,0): at Tuantuan.Tests.CardToastTests.&lt;&gt;c.&lt;ShowSuccess_RepeatedOperations_ReusesOneToastAndReplacesText&gt;b__3_0()&#xD;
+[xUnit.net 00:00:06.30]            at System.Windows.Threading.DispatcherOperation.InvokeDelegateCore()&#xD;
+[xUnit.net 00:00:06.30]            at System.Windows.Threading.DispatcherOperation.InvokeImpl()&#xD;
+[xUnit.net 00:00:06.30]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:06.30]            at System.Windows.Threading.DispatcherOperation.Wait(TimeSpan timeout)&#xD;
+[xUnit.net 00:00:06.30]            at System.Windows.Threading.Dispatcher.InvokeImpl(DispatcherOperation operation, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+[xUnit.net 00:00:06.30]            at System.Windows.Threading.Dispatcher.Invoke(Action callback, DispatcherPriority priority, CancellationToken cancellationToken, TimeSpan timeout)&#xD;
+[xUnit.net 00:00:06.30]            at System.Windows.Threading.Dispatcher.Invoke(Action callback)&#xD;
+[xUnit.net 00:00:06.30]         C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\DraftLifecycleTests.cs(47,0): at Tuantuan.Tests.HiddenWpfHost.Run(Action action)&#xD;
+[xUnit.net 00:00:06.30]         C:\Projects\Personal\Tuantuan\tests\Tuantuan.Tests\CardToastTests.cs(60,0): at Tuantuan.Tests.CardToastTests.ShowSuccess_RepeatedOperations_ReusesOneToastAndReplacesText()&#xD;
+[xUnit.net 00:00:06.30]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:06.30]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:06.39]   Finished:    Tuantuan.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-5M36Q4C1" outcome="Error" timestamp="2026-10-08T11:41:11.4069820+08:00">
+        <Text>[xUnit.net 00:00:06.30]     Tuantuan.Tests.CardToastTests.ShowSuccess_RepeatedOperations_ReusesOneToastAndReplacesText [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

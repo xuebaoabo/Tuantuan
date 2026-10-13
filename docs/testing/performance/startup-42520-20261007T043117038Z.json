@@ -1,0 +1,21 @@
+{
+  "TimestampUtc": "2026-10-07T04:31:17.0386526Z",
+  "ProcessId": 42520,
+  "ProcessStartUtc": "2026-10-07T04:31:15.1163624Z",
+  "ProcessStartToContentRenderedAndIdleMilliseconds": 1922.29,
+  "Measurement": "\u8FDB\u7A0B\u521B\u5EFA\u81F3\u9996\u8F6E ContentRendered \u540E Dispatcher ContextIdle\uFF1B\u672A\u6E05\u7406\u64CD\u4F5C\u7CFB\u7EDF\u6587\u4EF6\u7F13\u5B58\uFF0C\u4E0D\u4EE3\u8868 OS \u51B7\u7F13\u5B58\u542F\u52A8\u6216\u5B8C\u6574\u4EA4\u4E92\u9A8C\u6536\u3002",
+  "DpiX": 144,
+  "DpiY": 144,
+  "DpiScaleX": 1.5,
+  "DpiScaleY": 1.5,
+  "PetWidthDip": 140,
+  "PetHeightDip": 140,
+  "DebuggerAttached": false,
+  "HasCharacterAsset": true,
+  "IsFirstRun": false,
+  "ExecutablePath": "C:\\Projects\\Personal\\Tuantuan\\artifacts\\release\\Tuantuan-0.1.1-win-x64\\Tuantuan.exe",
+  "ExecutableSha256": "64F7F975299CEB8DFF813539641FDB91B8FE05871DF8DBDE2CE038B1A865670B",
+  "AssemblySha256": "1AC5388BE33C1DD36ED3E3F06354622C6C6BD2BF97D64C627F000DDFC3DE90FB",
+  "HasSelfContainedCoreClr": true,
+  "HasSelfContainedHostFxr": true
+}

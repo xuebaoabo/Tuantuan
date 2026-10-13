@@ -1,0 +1,1073 @@
+{
+  "version": 1,
+  "character": "蓝色大肥鱼",
+  "source": {
+    "author": "YunYueSama",
+    "repository": "https://github.com/YunYueSama/codex-deepseek-pet",
+    "revision": "7661c8b304c5400701f91da01b1a643a207331de",
+    "license": "LICENSE",
+    "notice": "NOTICE.txt",
+    "adaptation": "按原图集单元格无重绘拆帧，选择关键帧并映射为团团动作。阅读/备忘/清单使用原手势与团团独立符号，不包含实际道具。",
+    "atlases": [
+      {
+        "path": "assets/whale/actions.png",
+        "sha256": "b3f5063653a5366f35f93e95a2717076571c67a390a99794c2b7fa35e155146b"
+      },
+      {
+        "path": "assets/whale/dense-wave.png",
+        "sha256": "d55956f8d50c321760cefa52d594fd93fd804a9c3efa22a0b371e4a601138246"
+      },
+      {
+        "path": "assets/whale/expressions.png",
+        "sha256": "26a9b0edbad1ce1a39011f3daa37165a1dce2aff251f371deeba455807f377e1"
+      },
+      {
+        "path": "assets/whale/idle-front.png",
+        "sha256": "79d3952acfe7620e0c2cfe7b80e9e6793d5f115252962f81cd56778402f4cdcd"
+      },
+      {
+        "path": "assets/whale/inbetween-jump.png",
+        "sha256": "bd20261358afc94b31f853185535339fe2bdb3ab41e228d041a291b306bf561e"
+      },
+      {
+        "path": "assets/whale/inbetween-sleep.png",
+        "sha256": "ae84e50e24b100895d4516641f9afba9805facd27175412a58a0d38decde789f"
+      },
+      {
+        "path": "assets/whale/inbetween-walk.png",
+        "sha256": "5099d6537802f7a2c37477f0c28c6970dfb591dd586cdd10ee7a1afacf784bf5"
+      },
+      {
+        "path": "assets/whale/motion-turn.png",
+        "sha256": "e79e099104e944dde81b0a5b67d1346ed621c093d317f8dea734e4a07611e1b7"
+      }
+    ],
+    "frames": [
+      {
+        "file": "idle.png",
+        "atlas": "assets/whale/idle-front.png",
+        "index": 0,
+        "cell": 1024
+      },
+      {
+        "file": "blink.png",
+        "atlas": "assets/whale/idle-front.png",
+        "index": 1,
+        "cell": 1024
+      },
+      {
+        "file": "dense-wave-01.png",
+        "atlas": "assets/whale/dense-wave.png",
+        "index": 1,
+        "cell": 512
+      },
+      {
+        "file": "dense-wave-05.png",
+        "atlas": "assets/whale/dense-wave.png",
+        "index": 5,
+        "cell": 512
+      },
+      {
+        "file": "dense-wave-09.png",
+        "atlas": "assets/whale/dense-wave.png",
+        "index": 9,
+        "cell": 512
+      },
+      {
+        "file": "dense-wave-13.png",
+        "atlas": "assets/whale/dense-wave.png",
+        "index": 13,
+        "cell": 512
+      },
+      {
+        "file": "dense-wave-17.png",
+        "atlas": "assets/whale/dense-wave.png",
+        "index": 17,
+        "cell": 512
+      },
+      {
+        "file": "dense-wave-21.png",
+        "atlas": "assets/whale/dense-wave.png",
+        "index": 21,
+        "cell": 512
+      },
+      {
+        "file": "dense-wave-25.png",
+        "atlas": "assets/whale/dense-wave.png",
+        "index": 25,
+        "cell": 512
+      },
+      {
+        "file": "dense-wave-29.png",
+        "atlas": "assets/whale/dense-wave.png",
+        "index": 29,
+        "cell": 512
+      },
+      {
+        "file": "dense-wave-31.png",
+        "atlas": "assets/whale/dense-wave.png",
+        "index": 31,
+        "cell": 512
+      },
+      {
+        "file": "expressions-03.png",
+        "atlas": "assets/whale/expressions.png",
+        "index": 3,
+        "cell": 512
+      },
+      {
+        "file": "expressions-00.png",
+        "atlas": "assets/whale/expressions.png",
+        "index": 0,
+        "cell": 512
+      },
+      {
+        "file": "expressions-01.png",
+        "atlas": "assets/whale/expressions.png",
+        "index": 1,
+        "cell": 512
+      },
+      {
+        "file": "expressions-02.png",
+        "atlas": "assets/whale/expressions.png",
+        "index": 2,
+        "cell": 512
+      },
+      {
+        "file": "actions-14.png",
+        "atlas": "assets/whale/actions.png",
+        "index": 14,
+        "cell": 512
+      },
+      {
+        "file": "actions-08.png",
+        "atlas": "assets/whale/actions.png",
+        "index": 8,
+        "cell": 512
+      },
+      {
+        "file": "expressions-10.png",
+        "atlas": "assets/whale/expressions.png",
+        "index": 10,
+        "cell": 512
+      },
+      {
+        "file": "actions-09.png",
+        "atlas": "assets/whale/actions.png",
+        "index": 9,
+        "cell": 512
+      },
+      {
+        "file": "expressions-11.png",
+        "atlas": "assets/whale/expressions.png",
+        "index": 11,
+        "cell": 512
+      },
+      {
+        "file": "actions-02.png",
+        "atlas": "assets/whale/actions.png",
+        "index": 2,
+        "cell": 512
+      },
+      {
+        "file": "actions-03.png",
+        "atlas": "assets/whale/actions.png",
+        "index": 3,
+        "cell": 512
+      },
+      {
+        "file": "expressions-08.png",
+        "atlas": "assets/whale/expressions.png",
+        "index": 8,
+        "cell": 512
+      },
+      {
+        "file": "expressions-14.png",
+        "atlas": "assets/whale/expressions.png",
+        "index": 14,
+        "cell": 512
+      },
+      {
+        "file": "actions-05.png",
+        "atlas": "assets/whale/actions.png",
+        "index": 5,
+        "cell": 512
+      },
+      {
+        "file": "actions-07.png",
+        "atlas": "assets/whale/actions.png",
+        "index": 7,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-07.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 7,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-09.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 9,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-11.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 11,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-13.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 13,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-17.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 17,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-19.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 19,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-21.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 21,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-23.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 23,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-25.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 25,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-27.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 27,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-29.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 29,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-sleep-31.png",
+        "atlas": "assets/whale/inbetween-sleep.png",
+        "index": 31,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-00.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 0,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-01.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 1,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-03.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 3,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-05.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 5,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-07.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 7,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-09.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 9,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-11.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 11,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-13.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 13,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-15.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 15,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-17.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 17,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-19.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 19,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-21.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 21,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-23.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 23,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-25.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 25,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-27.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 27,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-29.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 29,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-jump-31.png",
+        "atlas": "assets/whale/inbetween-jump.png",
+        "index": 31,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-00.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 0,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-01.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 1,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-03.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 3,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-02.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 2,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-04.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 4,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-05.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 5,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-06.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 6,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-07.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 7,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-08.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 8,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-09.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 9,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-11.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 11,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-10.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 10,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-12.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 12,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-13.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 13,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-14.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 14,
+        "cell": 512
+      },
+      {
+        "file": "inbetween-walk-15.png",
+        "atlas": "assets/whale/inbetween-walk.png",
+        "index": 15,
+        "cell": 512
+      },
+      {
+        "file": "motion-turn-00.png",
+        "atlas": "assets/whale/motion-turn.png",
+        "index": 0,
+        "cell": 512
+      },
+      {
+        "file": "motion-turn-01.png",
+        "atlas": "assets/whale/motion-turn.png",
+        "index": 1,
+        "cell": 512
+      },
+      {
+        "file": "motion-turn-02.png",
+        "atlas": "assets/whale/motion-turn.png",
+        "index": 2,
+        "cell": 512
+      },
+      {
+        "file": "motion-turn-03.png",
+        "atlas": "assets/whale/motion-turn.png",
+        "index": 3,
+        "cell": 512
+      },
+      {
+        "file": "motion-turn-04.png",
+        "atlas": "assets/whale/motion-turn.png",
+        "index": 4,
+        "cell": 512
+      },
+      {
+        "file": "motion-turn-05.png",
+        "atlas": "assets/whale/motion-turn.png",
+        "index": 5,
+        "cell": 512
+      },
+      {
+        "file": "motion-turn-06.png",
+        "atlas": "assets/whale/motion-turn.png",
+        "index": 6,
+        "cell": 512
+      },
+      {
+        "file": "motion-turn-07.png",
+        "atlas": "assets/whale/motion-turn.png",
+        "index": 7,
+        "cell": 512
+      },
+      {
+        "file": "actions-10.png",
+        "atlas": "assets/whale/actions.png",
+        "index": 10,
+        "cell": 512
+      },
+      {
+        "file": "expressions-09.png",
+        "atlas": "assets/whale/expressions.png",
+        "index": 9,
+        "cell": 512
+      }
+    ]
+  },
+  "states": {
+    "idle": {
+      "frames": [
+        {
+          "file": "idle.png",
+          "durationMs": 6200
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 120
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 4800
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 120
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 180
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 120
+        }
+      ],
+      "loop": true
+    },
+    "blink": {
+      "frames": [
+        {
+          "file": "idle.png",
+          "durationMs": 120
+        },
+        {
+          "file": "blink.png",
+          "durationMs": 140
+        },
+        {
+          "file": "idle.png",
+          "durationMs": 120
+        }
+      ],
+      "loop": false
+    },
+    "happy": {
+      "frames": [
+        {
+          "file": "dense-wave-01.png",
+          "durationMs": 150
+        },
+        {
+          "file": "dense-wave-05.png",
+          "durationMs": 150
+        },
+        {
+          "file": "dense-wave-09.png",
+          "durationMs": 150
+        },
+        {
+          "file": "dense-wave-13.png",
+          "durationMs": 150
+        },
+        {
+          "file": "dense-wave-17.png",
+          "durationMs": 150
+        },
+        {
+          "file": "dense-wave-21.png",
+          "durationMs": 150
+        },
+        {
+          "file": "dense-wave-25.png",
+          "durationMs": 150
+        },
+        {
+          "file": "dense-wave-29.png",
+          "durationMs": 150
+        },
+        {
+          "file": "dense-wave-31.png",
+          "durationMs": 150
+        }
+      ],
+      "loop": false,
+      "symbol": "star"
+    },
+    "confused": {
+      "frames": [
+        {
+          "file": "expressions-03.png",
+          "durationMs": 320
+        },
+        {
+          "file": "expressions-00.png",
+          "durationMs": 320
+        },
+        {
+          "file": "expressions-01.png",
+          "durationMs": 320
+        },
+        {
+          "file": "expressions-02.png",
+          "durationMs": 320
+        },
+        {
+          "file": "expressions-03.png",
+          "durationMs": 320
+        }
+      ],
+      "loop": false,
+      "symbol": "question"
+    },
+    "surprised": {
+      "frames": [
+        {
+          "file": "actions-14.png",
+          "durationMs": 700
+        }
+      ],
+      "loop": false,
+      "symbol": "exclamation"
+    },
+    "angry": {
+      "frames": [
+        {
+          "file": "actions-08.png",
+          "durationMs": 420
+        },
+        {
+          "file": "expressions-10.png",
+          "durationMs": 700
+        }
+      ],
+      "loop": false
+    },
+    "sad": {
+      "frames": [
+        {
+          "file": "actions-09.png",
+          "durationMs": 420
+        },
+        {
+          "file": "expressions-11.png",
+          "durationMs": 700
+        }
+      ],
+      "loop": false,
+      "symbol": "sweat"
+    },
+    "thinking": {
+      "frames": [
+        {
+          "file": "actions-02.png",
+          "durationMs": 700
+        },
+        {
+          "file": "actions-03.png",
+          "durationMs": 700
+        },
+        {
+          "file": "expressions-08.png",
+          "durationMs": 900
+        }
+      ],
+      "loop": false,
+      "symbol": "ellipsis"
+    },
+    "drowsy": {
+      "frames": [
+        {
+          "file": "expressions-14.png",
+          "durationMs": 1300
+        }
+      ],
+      "loop": false
+    },
+    "talking": {
+      "frames": [
+        {
+          "file": "actions-05.png",
+          "durationMs": 260
+        },
+        {
+          "file": "actions-07.png",
+          "durationMs": 260
+        },
+        {
+          "file": "actions-05.png",
+          "durationMs": 260
+        },
+        {
+          "file": "actions-07.png",
+          "durationMs": 260
+        }
+      ],
+      "loop": true,
+      "symbol": "bubble"
+    },
+    "sit": {
+      "frames": [
+        {
+          "file": "inbetween-sleep-07.png",
+          "durationMs": 160
+        },
+        {
+          "file": "inbetween-sleep-09.png",
+          "durationMs": 160
+        },
+        {
+          "file": "inbetween-sleep-11.png",
+          "durationMs": 180
+        },
+        {
+          "file": "inbetween-sleep-13.png",
+          "durationMs": 700
+        }
+      ],
+      "loop": false,
+      "symbol": "heart"
+    },
+    "lying": {
+      "frames": [
+        {
+          "file": "inbetween-sleep-17.png",
+          "durationMs": 220
+        },
+        {
+          "file": "inbetween-sleep-19.png",
+          "durationMs": 900
+        }
+      ],
+      "loop": false
+    },
+    "sleep": {
+      "frames": [
+        {
+          "file": "inbetween-sleep-17.png",
+          "durationMs": 180
+        },
+        {
+          "file": "inbetween-sleep-19.png",
+          "durationMs": 180
+        },
+        {
+          "file": "inbetween-sleep-21.png",
+          "durationMs": 180
+        },
+        {
+          "file": "inbetween-sleep-23.png",
+          "durationMs": 180
+        },
+        {
+          "file": "inbetween-sleep-25.png",
+          "durationMs": 180
+        },
+        {
+          "file": "inbetween-sleep-27.png",
+          "durationMs": 180
+        },
+        {
+          "file": "inbetween-sleep-29.png",
+          "durationMs": 180
+        },
+        {
+          "file": "inbetween-sleep-31.png",
+          "durationMs": 180
+        }
+      ],
+      "loop": false
+    },
+    "jump": {
+      "frames": [
+        {
+          "file": "inbetween-jump-00.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-01.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-03.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-05.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-07.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-09.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-11.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-13.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-15.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-17.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-19.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-21.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-23.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-25.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-27.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-29.png",
+          "durationMs": 100
+        },
+        {
+          "file": "inbetween-jump-31.png",
+          "durationMs": 100
+        }
+      ],
+      "loop": false
+    },
+    "run": {
+      "frames": [
+        {
+          "file": "inbetween-walk-00.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-01.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-03.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-02.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-04.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-05.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-06.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-07.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-08.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-09.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-11.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-10.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-12.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-13.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-14.png",
+          "durationMs": 90
+        },
+        {
+          "file": "inbetween-walk-15.png",
+          "durationMs": 90
+        }
+      ],
+      "loop": true
+    },
+    "turn": {
+      "frames": [
+        {
+          "file": "motion-turn-00.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-01.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-02.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-03.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-04.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-05.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-06.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-07.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-06.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-05.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-04.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-03.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-02.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-01.png",
+          "durationMs": 110
+        },
+        {
+          "file": "motion-turn-00.png",
+          "durationMs": 110
+        }
+      ],
+      "loop": false
+    },
+    "hold-note": {
+      "frames": [
+        {
+          "file": "actions-02.png",
+          "durationMs": 700
+        },
+        {
+          "file": "actions-03.png",
+          "durationMs": 900
+        }
+      ],
+      "loop": false,
+      "symbol": "note"
+    },
+    "hold-list": {
+      "frames": [
+        {
+          "file": "actions-05.png",
+          "durationMs": 700
+        },
+        {
+          "file": "actions-07.png",
+          "durationMs": 900
+        }
+      ],
+      "loop": false,
+      "symbol": "note"
+    },
+    "reminder": {
+      "frames": [
+        {
+          "file": "actions-10.png",
+          "durationMs": 1200
+        }
+      ],
+      "loop": false,
+      "symbol": "clock"
+    },
+    "hold-book": {
+      "frames": [
+        {
+          "file": "expressions-08.png",
+          "durationMs": 1400
+        }
+      ],
+      "loop": false,
+      "symbol": "translation"
+    },
+    "error": {
+      "frames": [
+        {
+          "file": "expressions-09.png",
+          "durationMs": 1200
+        }
+      ],
+      "loop": false,
+      "symbol": "question"
+    }
+  }
+}
