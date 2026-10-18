@@ -14,5 +14,7 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <ProjectReference Include="../../src/Tuantuan/Tuantuan.csproj" />
+    <ProjectReference Include="../../src/Tuantuan.UpdateSite/Tuantuan.UpdateSite.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 </Project>

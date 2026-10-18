@@ -1,0 +1,19 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.Editors.OperationPreviewStep"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="740"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <Border Style="{StaticResource ToolPage.Card}" Padding="16" Margin="0,6,0,10">
+        <StackPanel>
+            <CheckBox x:Name="IncludeCheck" d:Content="移动 · 设备协议.pdf" FontWeight="SemiBold" IsChecked="True"/>
+            <TextBlock x:Name="SourceValue" d:Text="原位置：D:\下载\设备协议.pdf" Style="{StaticResource ToolPage.Description}" TextWrapping="Wrap"/>
+            <TextBlock x:Name="TargetValue" d:Text="目标：D:\工作文档\设备协议.pdf" FontSize="12" Margin="0,3" TextWrapping="Wrap"/>
+            <TextBlock x:Name="ClassificationValue" Foreground="{DynamicResource Files.Color.FFBF5B1D}" FontSize="12" Margin="0,3" TextWrapping="Wrap" Visibility="Collapsed"/>
+            <TextBlock x:Name="RuleValue" Foreground="{DynamicResource Files.Color.FFBF5B1D}" FontSize="11" Margin="0,3" TextWrapping="Wrap" Visibility="Collapsed"/>
+            <TextBlock x:Name="StatusValue" d:Text="可执行（执行前复核）" Style="{StaticResource ToolPage.Description}" TextWrapping="Wrap"/>
+        </StackPanel>
+    </Border>
+</UserControl>

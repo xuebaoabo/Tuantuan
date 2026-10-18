@@ -1,0 +1,39 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" x:Class="Tuantuan.Files.Views.FileIntakeOptionsView" x:ClassModifier="public" mc:Ignorable="d" d:DesignWidth="530" d:DesignHeight="500"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/FileVisuals.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="FieldLabel" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,5,0,5"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="{DynamicResource Files.Color.FF7A655B}"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <StackPanel>
+        <StackPanel x:Name="FolderOptions">
+            <TextBlock x:Name="SelectedPaths" Style="{StaticResource FieldLabel}"/>
+            <CheckBox x:Name="IncludeSubdirectories" Content="包含子文件夹中的文件" IsChecked="True" Margin="0,7"/>
+            <CheckBox x:Name="ClassifyByFolder" Content="按文件夹自动分好类（创建或复用收纳集合）" IsChecked="True" Margin="0,7"/>
+            <TextBlock Text="例如：项目 / 合同中的文件归入「项目」和「项目 / 合同」集合；保留已有标签、集合及事项。取消勾选则先放入待整理。" Style="{StaticResource FieldLabel}"/>
+        </StackPanel>
+        <TextBlock Text="收纳方式" Style="{StaticResource FieldLabel}"/>
+        <ComboBox x:Name="IntakeMode" SelectedIndex="0" AutomationProperties.Name="收纳方式">
+            <ComboBoxItem Content="引用收纳 · 原件不动（默认）"/>
+            <ComboBoxItem Content="复制收纳 · 保留原件"/>
+            <ComboBoxItem Content="移动收纳 · 改变原位置"/>
+        </ComboBox>
+        <TextBlock Text="复制 / 移动的目标目录（引用模式无需填写）" Style="{StaticResource FieldLabel}"/>
+        <TextBox x:Name="TargetDirectory" AutomationProperties.Name="复制 / 移动的目标目录"/>
+        <Button x:Name="PickTargetButton" Content="选择目标目录" Margin="0,7,0,0"/>
+        <TextBlock Text="复制 / 移动遇同名文件" Style="{StaticResource FieldLabel}"/>
+        <ComboBox x:Name="ConflictPolicy" SelectedIndex="0" AutomationProperties.Name="同名文件处理">
+            <ComboBoxItem Content="跳过，不覆盖"/>
+            <ComboBoxItem Content="追加序号，保留两份"/>
+        </ComboBox>
+        <TextBlock x:Name="Explanation" Text="复制与移动会先显示逐项路径对照；确认预览后才执行。仅收纳这些文件，不扫描整个父目录。" Style="{StaticResource FieldLabel}"/>
+    </StackPanel>
+</UserControl>

@@ -33,7 +33,7 @@ public sealed class ContentGroupStoreTests : IDisposable
 
         Assert.Equal(new[] { archive, notes with { Name = "project" } }, reopened.LoadGroups(ContentGroupKind.Notes));
         Assert.Equal(todos, Assert.Single(reopened.LoadGroups(ContentGroupKind.Todos)));
-        Assert.Equal(5L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
+        Assert.Equal(6L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
     }
 
     [Theory]
@@ -267,7 +267,7 @@ public sealed class ContentGroupStoreTests : IDisposable
         store.Initialize();
         store.Initialize();
 
-        Assert.Equal(5L, ReadScalar(path, "PRAGMA user_version;"));
+        Assert.Equal(6L, ReadScalar(path, "PRAGMA user_version;"));
         Assert.Null(Assert.Single(store.LoadNotes()).GroupId);
         Assert.All(store.LoadTodos(), todo => Assert.Null(todo.GroupId));
         Assert.Equal(TodoStatus.Completed, Assert.Single(store.LoadTodos(), todo => todo.Id == "completed").Status);
@@ -318,7 +318,7 @@ public sealed class ContentGroupStoreTests : IDisposable
 
         Assert.Equal(sourceByteArray, File.ReadAllBytes(sourcePath));
         Assert.Equal(3L, ReadScalar(sourcePath, "PRAGMA user_version;"));
-        Assert.Equal(5L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
+        Assert.Equal(6L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
         Assert.All(_store.LoadTodos(), todo => Assert.Null(todo.GroupId));
         Assert.Empty(_store.LoadGroups(ContentGroupKind.Todos));
         Assert.Equal(group.Id, ReadScalar(currentBackup, "SELECT GroupId FROM Todos;"));

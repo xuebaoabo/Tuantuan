@@ -46,7 +46,7 @@ public sealed class AiActionStoreTests : IDisposable
         Assert.Equal(_now, note.UpdatedUtc);
         Assert.False(note.IsPinned);
         Assert.False(note.IsDeleted);
-        Assert.Equal(5L, ReadScalar("PRAGMA user_version;"));
+        Assert.Equal(6L, ReadScalar("PRAGMA user_version;"));
     }
 
     [Fact]

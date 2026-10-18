@@ -1,0 +1,8 @@
+<UserControl x:Class="Tuantuan.Files.Views.FileFormCheckField"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="530"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/FileVisuals.xaml"/></UserControl.Resources>
+    <CheckBox x:Name="Check" d:Content="启用此选项" Foreground="{DynamicResource Files.Color.FF2C221E}" Margin="0,7"/>
+</UserControl>

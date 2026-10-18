@@ -1,0 +1,22 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.Editors.DuplicateRecycleGroup"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="720"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="PathTemplate"><TextBlock Text="{Binding}" d:Text="D:\工作文档\设备协议.pdf" FontSize="12" TextWrapping="Wrap" Margin="0,3"/></DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Border Style="{StaticResource ToolPage.Card}" Padding="16">
+        <StackPanel>
+            <TextBlock Text="实际保留" FontSize="14" FontWeight="Bold" Margin="0,3"/>
+            <ItemsControl x:Name="KeptPaths" ItemTemplate="{StaticResource PathTemplate}" Foreground="{DynamicResource Files.Color.FF7A655B}"/>
+            <TextBlock Text="将移入系统回收站" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource Files.Color.FFB84038}" Margin="0,3"/>
+            <ItemsControl x:Name="RecycledPaths" ItemTemplate="{StaticResource PathTemplate}"/>
+        </StackPanel>
+    </Border>
+</UserControl>

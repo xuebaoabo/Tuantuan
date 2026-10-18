@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Windows.Input;
 using Tuantuan.Desktop;
 using Xunit;
@@ -7,13 +8,13 @@ namespace Tuantuan.Tests;
 public sealed class HotkeyTests
 {
     [Fact]
-    public void ParseBindings_Defaults_UsesFourDistinctActionsAndStableNativeKeys()
+    public void ParseBindings_Defaults_UsesSixDistinctActionsAndStableNativeKeys()
     {
         IReadOnlyList<HotkeyBinding> bindings = new HotkeySettings().ParseBindings();
-        Assert.Equal(new[] { "notes", "todos", "reminders", "ai-usage" }, bindings.Select(value => value.Action));
-        Assert.Equal(new uint[] { 0x31, 0x32, 0x33, 0x34 }, bindings.Select(value => value.VirtualKey));
+        Assert.Equal(new[] { "notes", "todos", "reminders", "ai-usage", "file-search", "desktop-folders" }, bindings.Select(value => value.Action));
+        Assert.Equal(new uint[] { 0x31, 0x32, 0x33, 0x34, 0x46, 0x44 }, bindings.Select(value => value.VirtualKey));
         Assert.All(bindings, binding => Assert.Equal(3u, binding.Modifiers));
-        Assert.Equal(4, bindings.Select(value => value.Id).Distinct().Count());
+        Assert.Equal(new[] { 0x5410, 0x5411, 0x5412, 0x5413, 0x5414, 0x5415 }, bindings.Select(value => value.Id));
     }
 
     [Theory]
@@ -65,6 +66,17 @@ public sealed class HotkeyTests
         Assert.Empty(DisabledSettings.ParseBindings());
     }
 
+    [Fact]
+    public void Validate_FileSearchDuplicatesExistingShortcut_IdentifiesConflictingActions()
+    {
+        HotkeySettings settings = new() { FileSearch = "alt+control+1" };
+
+        InvalidOperationException error = Assert.Throws<InvalidOperationException>(settings.Validate);
+
+        Assert.Contains("备忘和文件快速搜索", error.Message);
+        Assert.Contains("Ctrl+Alt+1", error.Message);
+    }
+
     [Theory]
     [InlineData(Key.D1, ModifierKeys.Control | ModifierKeys.Alt, "Ctrl+Alt+1")]
     [InlineData(Key.A, ModifierKeys.Control | ModifierKeys.Shift, "Ctrl+Shift+A")]
@@ -105,7 +117,7 @@ public sealed class HotkeyTests
             Assert.True(service.DispatchHotkey(binding.Id, PackKeys(binding)));
         }
 
-        Assert.Equal(new[] { "notes", "todos", "reminders", "ai-usage" }, actionList);
+        Assert.Equal(new[] { "notes", "todos", "reminders", "ai-usage", "file-search", "desktop-folders" }, actionList);
     }
 
     [Fact]
@@ -122,7 +134,7 @@ public sealed class HotkeyTests
 
         Assert.Contains("备忘", error.Message);
         Assert.Contains("Ctrl+Alt+9", error.Message);
-        Assert.Equal(4, registration.Active.Count);
+        Assert.Equal(6, registration.Active.Count);
         HotkeyBinding oldNotes = previous.ParseBindings()[0];
         Assert.True(service.DispatchHotkey(oldNotes.Id, PackKeys(oldNotes)));
         service.SetCaptureActive(true);
@@ -161,12 +173,152 @@ public sealed class HotkeyTests
         IReadOnlyList<string> errors = service.ApplyAvailableSettings(new HotkeySettings());
 
         Assert.Contains("待办", Assert.Single(errors));
-        Assert.Equal(3, registration.Active.Count);
+        Assert.Equal(5, registration.Active.Count);
         service.SetCaptureActive(true);
         Assert.Empty(registration.Active);
         registration.Blocked.Clear();
         Assert.Empty(service.SetCaptureActive(false));
+        Assert.Equal(6, registration.Active.Count);
+    }
+
+    [Fact]
+    public void ApplyAvailableSettings_FileSearchOccupied_KeepsExistingActionsAndReportsSearchConflict()
+    {
+        var registration = new FakeHotkeyRegistration();
+        registration.Blocked.Add((3, 0x46));
+        var actionList = new List<string>();
+        using var service = new GlobalHotkeyService(registration, actionList.Add);
+
+        IReadOnlyList<string> errors = service.ApplyAvailableSettings(new HotkeySettings());
+
+        Assert.Contains("文件快速搜索", Assert.Single(errors));
+        Assert.Contains("Ctrl+Alt+F", errors[0]);
+        Assert.Equal(5, registration.Active.Count);
+        HotkeyBinding search = new HotkeySettings().ParseBindings().Single(binding => binding.Action == "file-search");
+        Assert.False(service.DispatchHotkey(search.Id, PackKeys(search)));
+        registration.Blocked.Clear();
+        service.SetCaptureActive(true);
+        Assert.Empty(service.SetCaptureActive(false));
+        Assert.True(service.DispatchHotkey(search.Id, PackKeys(search)));
+        Assert.Equal(new[] { "file-search" }, actionList);
+    }
+
+    [Fact]
+    public void ApplyAvailableSettings_NewDefaultConflictsWithExistingAction_KeepsExistingShortcutAndDoesNotChangeSettings()
+    {
+        var registration = new FakeHotkeyRegistration();
+        var actionList = new List<string>();
+        using var service = new GlobalHotkeyService(registration, actionList.Add);
+        HotkeySettings settings = JsonSerializer.Deserialize<HotkeySettings>(
+            """{"Notes":"alt+control+f","Todos":"Ctrl+Alt+2","Reminders":"Ctrl+Alt+3","AiUsage":"Ctrl+Alt+4"}""")!;
+
+        IReadOnlyList<string> warnings = service.ApplyAvailableSettings(settings);
+
+        Assert.Contains("已用于备忘", Assert.Single(warnings));
+        Assert.Contains("Ctrl+Alt+F", warnings[0]);
+        Assert.Equal(5, registration.Active.Count);
+        HotkeyBinding notes = (settings with { FileSearch = "" }).ParseBindings()[0];
+        Assert.True(service.DispatchHotkey(notes.Id, PackKeys(notes)));
+        Assert.DoesNotContain(0x5414, registration.Active.Keys);
+        Assert.Equal(new[] { "notes" }, actionList);
+        Assert.Equal("alt+control+f", settings.Notes);
+        Assert.Equal("Ctrl+Alt+F", settings.FileSearch);
+        Assert.Throws<InvalidOperationException>(() => service.ApplySettings(settings));
+        Assert.Equal(5, registration.Active.Count);
+        service.SetCaptureActive(true);
+        Assert.Empty(service.SetCaptureActive(false));
+        Assert.True(service.DispatchHotkey(notes.Id, PackKeys(notes)));
+    }
+
+    [Fact]
+    public void ApplyAvailableSettings_ExistingActionsConflict_StillRejectsInvalidConfiguration()
+    {
+        var registration = new FakeHotkeyRegistration();
+        using var service = new GlobalHotkeyService(registration, _ => { });
+
+        Assert.Throws<InvalidOperationException>(() =>
+            service.ApplyAvailableSettings(new HotkeySettings { Notes = "Ctrl+Alt+2" }));
+
+        Assert.Empty(registration.Active);
+    }
+
+    [Fact]
+    public void ApplyAvailableSettings_LegacySettingsOccupyBothNewDefaults_PreservesBothExistingBindings()
+    {
+        HotkeySettings settings = JsonSerializer.Deserialize<HotkeySettings>(
+            """{"Notes":"alt+control+f","Todos":"alt+control+d","Reminders":"Ctrl+Alt+3","AiUsage":"Ctrl+Alt+4"}""")!;
+        var registration = new FakeHotkeyRegistration();
+        var actionList = new List<string>();
+        using var service = new GlobalHotkeyService(registration, actionList.Add);
+
+        IReadOnlyList<string> warnings = service.ApplyAvailableSettings(settings);
+
+        Assert.Equal(2, warnings.Count);
+        Assert.Contains(warnings, warning => warning.Contains("文件快速搜索") && warning.Contains("已用于备忘"));
+        Assert.Contains(warnings, warning => warning.Contains("桌面文件夹") && warning.Contains("已用于待办"));
+        Assert.All(warnings, warning => Assert.Contains("原快捷键保留", warning));
         Assert.Equal(4, registration.Active.Count);
+        Assert.DoesNotContain(0x5414, registration.Active.Keys);
+        Assert.DoesNotContain(0x5415, registration.Active.Keys);
+        IReadOnlyList<HotkeyBinding> previousBindings = (settings with { FileSearch = "", DesktopFolders = "" }).ParseBindings();
+        Assert.True(service.DispatchHotkey(previousBindings[0].Id, PackKeys(previousBindings[0])));
+        Assert.True(service.DispatchHotkey(previousBindings[1].Id, PackKeys(previousBindings[1])));
+        Assert.Equal(new[] { "notes", "todos" }, actionList);
+        Assert.Equal("alt+control+f", settings.Notes);
+        Assert.Equal("alt+control+d", settings.Todos);
+        Assert.Equal("Ctrl+Alt+F", settings.FileSearch);
+        Assert.Equal("Ctrl+Alt+D", settings.DesktopFolders);
+        service.SetCaptureActive(true);
+        Assert.Empty(service.SetCaptureActive(false));
+        Assert.Equal(4, registration.Active.Count);
+    }
+
+    [Theory]
+    [InlineData("Ctrl+Alt+D", "Ctrl+Alt+D", "file-search", "desktop-folders")]
+    [InlineData("Ctrl+Alt+F", "Ctrl+Alt+F", "desktop-folders", "file-search")]
+    public void ApplyAvailableSettings_NewDefaultConflictsWithOtherCustomAction_PreservesCustomAction(
+        string fileSearch, string desktopFolders, string preservedAction, string skippedAction)
+    {
+        var settings = new HotkeySettings { FileSearch = fileSearch, DesktopFolders = desktopFolders };
+        var registration = new FakeHotkeyRegistration();
+        var actionList = new List<string>();
+        using var service = new GlobalHotkeyService(registration, actionList.Add);
+
+        IReadOnlyList<string> warnings = service.ApplyAvailableSettings(settings);
+
+        Assert.Single(warnings);
+        Assert.Equal(5, registration.Active.Count);
+        HotkeySettings effective = preservedAction == "file-search"
+            ? settings with { DesktopFolders = "" }
+            : settings with { FileSearch = "" };
+        HotkeyBinding preserved = effective.ParseBindings().Single(binding => binding.Action == preservedAction);
+        Assert.True(service.DispatchHotkey(preserved.Id, PackKeys(preserved)));
+        HotkeyBinding skipped = new HotkeySettings().ParseBindings().Single(binding => binding.Action == skippedAction);
+        Assert.DoesNotContain(skipped.Id, registration.Active.Keys);
+        Assert.Equal(new[] { preservedAction }, actionList);
+        Assert.Throws<InvalidOperationException>(() => service.ApplySettings(settings));
+        Assert.Equal(5, registration.Active.Count);
+    }
+
+    [Fact]
+    public void ApplyAvailableSettings_DesktopFoldersOccupied_PreservesOtherActionsAndCanRetryAfterCapture()
+    {
+        var registration = new FakeHotkeyRegistration();
+        registration.Blocked.Add((3, 0x44));
+        var actionList = new List<string>();
+        using var service = new GlobalHotkeyService(registration, actionList.Add);
+
+        IReadOnlyList<string> warnings = service.ApplyAvailableSettings(new HotkeySettings());
+
+        Assert.Contains("桌面文件夹快捷键 Ctrl+Alt+D", Assert.Single(warnings));
+        Assert.Equal(5, registration.Active.Count);
+        HotkeyBinding folders = new HotkeySettings().ParseBindings().Single(binding => binding.Action == "desktop-folders");
+        Assert.False(service.DispatchHotkey(folders.Id, PackKeys(folders)));
+        registration.Blocked.Clear();
+        service.SetCaptureActive(true);
+        Assert.Empty(service.SetCaptureActive(false));
+        Assert.True(service.DispatchHotkey(folders.Id, PackKeys(folders)));
+        Assert.Equal(new[] { "desktop-folders" }, actionList);
     }
 
     [Fact]
@@ -185,7 +337,7 @@ public sealed class HotkeyTests
         Assert.False(service.DispatchHotkey(notes.Id, PackKeys(notes)));
         Assert.Empty(actionList);
         Assert.Empty(service.SetCaptureActive(false));
-        Assert.Equal(4, registration.Active.Count);
+        Assert.Equal(6, registration.Active.Count);
     }
 
     [Fact]
@@ -215,7 +367,7 @@ public sealed class HotkeyTests
         registration.Blocked.Add((3, 0x31));
 
         Assert.Contains("备忘", Assert.Single(service.SetCaptureActive(false)));
-        Assert.Equal(3, registration.Active.Count);
+        Assert.Equal(5, registration.Active.Count);
     }
 
     [Fact]
@@ -227,7 +379,7 @@ public sealed class HotkeyTests
 
         Assert.Throws<InvalidOperationException>(() => service.ApplySettings(new HotkeySettings { Notes = "bad" }));
 
-        Assert.Equal(4, registration.Active.Count);
+        Assert.Equal(6, registration.Active.Count);
         Assert.Equal(0, registration.UnregisterCount);
     }
 
@@ -244,12 +396,12 @@ public sealed class HotkeyTests
         service.Dispose();
 
         Assert.Empty(registration.Active);
-        Assert.Equal(4, registration.UnregisterCount);
+        Assert.Equal(6, registration.UnregisterCount);
         Assert.False(service.DispatchHotkey(notes.Id, PackKeys(notes)));
         Assert.Empty(service.SetCaptureActive(false));
     }
 
-    private static HotkeySettings DisabledSettings => new() { Notes = "", Todos = "", Reminders = "", AiUsage = "" };
+    private static HotkeySettings DisabledSettings => new() { Notes = "", Todos = "", Reminders = "", AiUsage = "", FileSearch = "", DesktopFolders = "" };
     private static nint PackKeys(HotkeyBinding binding) => (nint)((binding.VirtualKey << 16) | binding.Modifiers);
 
     private sealed class FakeHotkeyRegistration : IHotkeyRegistration

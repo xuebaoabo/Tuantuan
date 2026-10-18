@@ -1,0 +1,102 @@
+<Window x:Class="Tuantuan.Files.FileQuickSearchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:Tuantuan.Files.Views"
+        mc:Ignorable="d" Title="团团 · 文件快搜" Width="720" Height="520"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False" Topmost="True"
+        Foreground="{DynamicResource Files.Color.FF2C221E}" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC"
+        d:DesignWidth="720" d:DesignHeight="520" d:Background="#FDFBF7" d:Foreground="#2C221E"
+        d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC"
+        d:FontSize="13" d:DataContext="{d:DesignInstance Type=views:FilePageDesignData, IsDesignTimeCreatable=True}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/FileVisuals.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="ListBoxItem">
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="Padding" Value="12,10"/>
+                <Setter Property="Margin" Value="0,2"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="ContextMenu">
+                    <Setter.Value>
+                        <views:FileContextMenu ShowSelectionActions="False"
+                                               DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"/>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                            <Border x:Name="Surface" CornerRadius="{DynamicResource Files.Radius.12}" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="{DynamicResource Files.Color.FFFAF6EE}"/></Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Surface" Property="Background" Value="{DynamicResource Files.Color.FFFFF3E8}"/>
+                                    <Setter TargetName="Surface" Property="BorderBrush" Value="{DynamicResource Files.Color.FFF4C49F}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Border Margin="12" Background="{DynamicResource Files.Color.FFFDFBF7}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="1" CornerRadius="{DynamicResource Files.Radius.22}">
+        <Border.Effect><DropShadowEffect Color="#5E3820" BlurRadius="18" ShadowDepth="3" Opacity="{DynamicResource Files.Shadow.0.13}"/></Border.Effect>
+        <Grid Margin="22,16,22,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DockPanel x:Name="TitleBar" LastChildFill="True" Margin="0,0,0,12" Background="Transparent">
+                <Button x:Name="CloseButton" DockPanel.Dock="Right" Content="×" ToolTip="关闭（Esc）" AutomationProperties.Name="关闭文件快搜" Width="30" Height="30" FontSize="20" Style="{StaticResource Files.Button.Quiet}"/>
+                <TextBlock Text="团团 · 文件快搜" Foreground="{DynamicResource Files.Color.FFBF5B1D}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Grid Grid.Row="1">
+                <TextBox x:Name="SearchBox" FontSize="17" Height="52" Padding="44,10,14,10" MaxLength="512" AutomationProperties.Name="搜索已收纳文件" ToolTip="按文件名、路径、集合、标签或备注查询" d:Text="设备协议"/>
+                <views:FileGlyph Kind="search" GlyphSize="19" Foreground="{DynamicResource Files.Color.FFBF5B1D}" Margin="15,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                <TextBlock x:Name="SearchPlaceholder" Text="搜索文件名、路径、集合、标签或备注…" FontSize="15" Foreground="{DynamicResource Files.Color.FFAD9B8F}" Margin="44,0,14,0" VerticalAlignment="Center" IsHitTestVisible="False" d:Visibility="Collapsed"/>
+            </Grid>
+            <TextBlock x:Name="StatusText" Grid.Row="2" Text="输入关键词，快速找到已收纳的文件" Foreground="{DynamicResource Files.Color.FF8C786A}" FontSize="11" Margin="2,12,2,8" TextWrapping="Wrap" d:Text="找到 3 个文件"/>
+            <Grid Grid.Row="3">
+                <ListBox x:Name="SearchResults" Background="Transparent" BorderThickness="0" Padding="0" SelectionMode="Single"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" d:ItemsSource="{Binding Rows}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <views:FileGlyph Kind="badge" Extension="{Binding Extension}" GlyphSize="36" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource Files.Color.FF2C221E}" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                    <TextBlock Text="{Binding MembershipSummary}" Foreground="{DynamicResource Files.Color.FFBF5B1D}" FontSize="10" TextTrimming="CharacterEllipsis" ToolTip="{Binding MembershipTooltip}" Margin="0,4,0,0" d:Text="设备协议 · #待确认"/>
+                                    <TextBlock Text="{Binding Path}" Foreground="{DynamicResource Files.Color.FF9E8A7C}" FontSize="10" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" Margin="0,4,0,0" d:Text="工作文档 / 设备协议 / 通信协议.pdf"/>
+                                    <TextBlock Text="文件失联，可在工作台重新定位" Foreground="{DynamicResource Files.Color.FFB84038}" FontSize="10" Margin="0,4,0,0">
+                                        <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Missing}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="↵" Foreground="{DynamicResource Files.Color.FFC49B7F}" FontSize="16" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock x:Name="EmptyMessage" Text="还没有匹配的文件，试试其他关键词" Foreground="{DynamicResource Files.Color.FFAD9B8F}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+            </Grid>
+            <Border Grid.Row="4" BorderBrush="{DynamicResource Files.Color.FFEEE6DC}" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,10,0,0">
+                <DockPanel>
+                    <TextBlock Text="仅查已收纳文件 · 本地搜索" Foreground="{DynamicResource Files.Color.FFA18D7F}" FontSize="10" DockPanel.Dock="Right"/>
+                    <TextBlock Text="↑↓ 选择   Enter 打开   Ctrl+Enter 工作台   Esc 关闭" Foreground="{DynamicResource Files.Color.FF7A655B}" FontSize="10"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

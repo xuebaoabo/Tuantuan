@@ -97,7 +97,7 @@ public sealed class TodoDueTimeStoreTests : IDisposable
 
         store.Initialize();
 
-        Assert.Equal(5L, ReadScalar(path, "PRAGMA user_version;"));
+        Assert.Equal(6L, ReadScalar(path, "PRAGMA user_version;"));
         TodoItem dated = Assert.Single(store.LoadTodos(), todo => todo.Id == "legacy-todo");
         Assert.Equal(new DateOnly(2026, 10, 9), dated.DueDate);
         Assert.Null(dated.DueTime);
@@ -129,7 +129,7 @@ public sealed class TodoDueTimeStoreTests : IDisposable
 
         string currentBackup = _store.RestoreBackup(sourcePath);
 
-        Assert.Equal(5L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
+        Assert.Equal(6L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
         Assert.All(_store.LoadTodos(), todo => Assert.Null(todo.DueTime));
         Assert.Equal("旧备忘正文", Assert.Single(_store.LoadNotes()).Body);
         Assert.Equal("legacy-todo", Assert.Single(_store.LoadReminders()).TodoId);

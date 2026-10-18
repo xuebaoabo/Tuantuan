@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -57,6 +58,7 @@ public partial class App : Application
 
     private static void OnWindowPreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (sender is Files.FilesWindow) return;
         if (e.Handled || e.Key != Key.K || Keyboard.Modifiers != ModifierKeys.Control
             || sender is not Window { IsActive: true } window || Current is not App app
             || Keyboard.FocusedElement is TextBox { Tag: "HotkeyCapture" }) return;
@@ -100,7 +102,7 @@ public partial class App : Application
                     OpenFeature("reminders", false);
                     if (_windowDictionary.GetValueOrDefault("reminders") is RemindersWindow pending) pending.ShowPendingOccurrences();
                     break;
-                case "notes" or "todos" or "reminders" or "settings" or "hotkey-settings" or "skins":
+                case "notes" or "todos" or "reminders" or "settings" or "hotkey-settings" or "skins" or "app-update" or "files" or "file-panel" or "file-search" or "desktop-folders":
                     OpenFeature(commandId);
                     break;
                 default:
@@ -162,8 +164,12 @@ public partial class App : Application
                 exception => _log?.WriteError("ai-usage", exception),
                 () => _pet.IsVisible && !_isExiting && !_isSessionLocked && !_isPowerSuspended);
             _pet.Show();
+            InitializeFileDrop();
+            _ = FileAssistant;
+            StartDesktopFolders();
             UpdateAiUsageSettings();
             _tray = new TrayController(ShowPet, OpenFeature, HidePet, RequestExit);
+            RefreshInstalledStartupPath();
             if (!e.Args.Contains("--home-feature-validation", StringComparer.Ordinal)) InitializeHotkeys();
             _singleInstance.ListenForActivation(() => Dispatcher.BeginInvoke(ShowPet));
             _store.Changed += OnDataChanged;
@@ -191,11 +197,14 @@ public partial class App : Application
     private void OpenFeature(string feature, bool? compactOverride, bool show = true)
     {
         if (_isExiting) return;
+        if (feature is "files" or "file-panel") { OpenFiles(feature == "files"); return; }
+        if (feature == "file-search") { OpenFileSearch(); return; }
+        if (feature == "desktop-folders") { OpenDesktopFolderLauncher(); return; }
         if (feature == "home") { OpenHome(); return; }
         CloseRadialMenu();
         if (feature == "ai-usage") { SetAiUsageVisible(true); return; }
         string requestedFeature = feature;
-        if (feature is "ai-settings" or "speech-settings" or "skins" or "hotkey-settings") feature = "settings";
+        if (feature is "ai-settings" or "speech-settings" or "skins" or "hotkey-settings" or "app-update") feature = "settings";
         feature = ResolveFeatureWindowKey(feature, _settings, compactOverride);
         if (_windowDictionary.TryGetValue(feature, out Window? existing))
         {
@@ -215,7 +224,8 @@ public partial class App : Application
             "todos" => new TodosWindow(_store, OpenReminderForTodo, CelebrateCompletion),
             "reminders" => new RemindersWindow(_store),
             "chat" => new ChatWindow(_store, _aiClient, () => OpenFeature("ai-settings"),
-                _speech ??= new SpeechService(), () => OpenFeature("speech-settings")),
+                _speech ??= new SpeechService(), () => OpenFeature("speech-settings"),
+                fileCommands: new ChatFileCommands(FileAssistant, id => OpenFiles(true, "all", id), OpenDesktopFolderLauncher)),
             "translation" => new TranslationWindow(_store, _aiClient, () => OpenFeature("ai-settings"),
                 _speech ??= new SpeechService(), () => OpenFeature("speech-settings")),
             "settings" => new SettingsWindow(_store, () => _settings, SaveSettings,
@@ -223,7 +233,7 @@ public partial class App : Application
                 _pet?.AnimationStates ?? [], RestoreBackup,
                 _pet?.EmotionSymbols ?? [], symbol => _pet?.PreviewSymbol(symbol), _aiClient, _speech ??= new SpeechService(),
                 appearanceCatalog: _appearanceCatalog, captureActive: SetHotkeyCaptureActive,
-                saveHotkeys: settings => SaveSettingsCore(settings, true)),
+                saveHotkeys: settings => SaveSettingsCore(settings, true), installUpdate: RequestInstallUpdate),
             _ => throw new ArgumentException("未知的功能入口。", nameof(feature))
         };
         if (window is SettingsWindow settingsWindow) settingsWindow.SelectPage(requestedFeature);
@@ -257,6 +267,9 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _isExiting = true;
+        _fileQuickSearchWindow?.Close();
+        StopDesktopFolders();
+        _fileAssistant?.Dispose();
         StopHomeConnection();
         _schedulerGeneration++;
         _localCommandWindow?.Close();
@@ -323,6 +336,7 @@ public partial class App : Application
         foreach ((string label, string key, string geometry, string color) in new[]
         {
             ("我的家", "home", "M2,11 L12,2 L22,11 M5,9 L5,22 L19,22 L19,9 M9,22 L9,14 L15,14 L15,22", "#64B8ED"),
+            ("文件助手", "file-panel", "M2,6 L9,6 L11,9 L22,9 L22,21 L2,21 Z", "#BD743D"),
             ("聊天", "chat", "M5,4 L19,4 Q22,4 22,7 L22,16 Q22,19 19,19 L10,19 L5,23 L5,19 Q2,19 2,16 L2,7 Q2,4 5,4 Z M7,11 L7.1,11 M12,11 L12.1,11 M17,11 L17.1,11", "#64B8ED"),
             ("备忘", "notes", "M5,3 L17,3 Q20,3 20,6 L20,20 L4,20 L4,5 Q4,3 6,3 M8,7 L16,7 M8,11 L16,11 M8,15 L12,15 M16,16 L21,11 M15,17 L16,14", "#5AB6BC"),
             ("待办", "todos", "M8,4 L5,4 Q3,4 3,6 L3,21 L21,21 L21,6 Q21,4 18,4 M8,3 L16,3 L16,7 L8,7 Z M7,12 L10,15 L17,10 M7,18 L15,18", "#68BD96"),
@@ -511,7 +525,7 @@ public partial class App : Application
         if (warnings.Count > 0) _tray?.ShowMessage("部分快捷键未生效", string.Join("\n", warnings) + "\n请在设置 → 快捷键中修改。");
     }
 
-    /// <summary>功能快捷键直接打开简洁视图；AI 消耗快捷键切换收起／展开。</summary>
+    /// <summary>功能快捷键打开对应视图；文件搜索和桌面文件夹列表独立显示，AI 消耗切换收起／展开。</summary>
     internal void OpenShortcutFeature(string feature)
     {
         if (_isExiting || _isSessionLocked || _isPowerSuspended) return;
@@ -666,8 +680,70 @@ public partial class App : Application
 
     #region 恢复与退出
 
+    private void RefreshInstalledStartupPath()
+    {
+        string localDirectory = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        if (!CanRefreshInstalledStartupPath(_store.DataDirectory, AppContext.BaseDirectory, localDirectory)) return;
+        try
+        {
+            using RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true);
+            if (key?.GetValue("Tuantuan") is string && Environment.ProcessPath is { } executable)
+                key.SetValue("Tuantuan", "\"" + executable + "\"");
+        }
+        catch (Exception exception)
+        {
+            _log?.WriteError("startup-path-refresh", exception);
+            _tray?.ShowMessage("开机启动路径未更新", "请在设置中关闭并重新开启“登录 Windows 后启动团团”。");
+        }
+    }
+
+    internal static bool CanRefreshInstalledStartupPath(string dataDirectory, string applicationDirectory, string localDirectory) =>
+        string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(dataDirectory)),
+            Path.GetFullPath(Path.Combine(localDirectory, "Tuantuan")), StringComparison.OrdinalIgnoreCase)
+        && string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(applicationDirectory)),
+            Path.GetFullPath(Path.Combine(localDirectory, "Programs", "Tuantuan")), StringComparison.OrdinalIgnoreCase);
+
+    private void RequestInstallUpdate(string installerPath)
+    {
+        if (_isExiting || _isConfirmingExit || _isRestoring) return;
+        try
+        {
+            if (_homeProcess is { HasExited: false })
+                throw new InvalidOperationException("请先退出家园，再安装更新，以便保存家园内容并释放程序文件。");
+            string fullPath = Path.GetFullPath(installerPath);
+            string cacheDirectory = Path.Combine(_store.DataDirectory, "updates");
+            if (!string.Equals(Path.GetDirectoryName(fullPath), cacheDirectory, StringComparison.OrdinalIgnoreCase)
+                || !string.Equals(Path.GetExtension(fullPath), ".exe", StringComparison.OrdinalIgnoreCase) || !File.Exists(fullPath))
+                throw new InvalidOperationException("更新安装包不在已验证的下载目录中，请重新下载。");
+            CloseRadialMenu();
+            // Close 会触发各编辑器保存草稿；任何一个拒绝关闭时均不能启动安装器。
+            if (!TryCloseFeatureWindows(_windowDictionary.Values.ToArray())) return;
+            using Process? installer = Process.Start(new ProcessStartInfo(fullPath) { UseShellExecute = true });
+            if (installer is null) throw new InvalidOperationException("未能启动更新安装程序，请重试。");
+            Shutdown();
+        }
+        catch (Exception exception) { ShowError(exception, "安装更新"); }
+    }
+
+    /// <summary>逐个保存并关闭编辑器；保存失败取消关闭时，阻止退出或安装更新。</summary>
+    internal static bool TryCloseFeatureWindows(IReadOnlyList<Window> windowList)
+    {
+        foreach (Window window in windowList)
+        {
+            bool hasClosed = false;
+            EventHandler onClosed = (_, _) => hasClosed = true;
+            window.Closed += onClosed;
+            try { window.Close(); }
+            finally { window.Closed -= onClosed; }
+            if (!hasClosed) return false;
+        }
+        return true;
+    }
+
     private void RestoreBackup(string path)
     {
+        if (_fileAssistant?.Tasks.Any(task => !task.IsFinished) == true)
+            throw new InvalidOperationException("文件后台任务仍在运行。请先在文件工作台暂停监控并取消任务，完成后再恢复备份。");
         // 先让所有编辑器保存/拒绝关闭，避免恢复后旧草稿再次覆盖新库。
         foreach (Window window in _windowDictionary.Where(pair => pair.Key != "settings").Select(pair => pair.Value).ToArray())
         {
@@ -680,6 +756,10 @@ public partial class App : Application
         {
             _scheduler?.Dispose();
             _notification?.Close();
+            _fileQuickSearchWindow?.Close();
+            StopDesktopFolders();
+            _fileAssistant?.Dispose();
+            _fileAssistant = null;
             string backup = _store.RestoreBackup(path);
             _settings = _store.GetSetting("desktop", new AppSettings());
             _settings = _settings with
@@ -700,6 +780,8 @@ public partial class App : Application
         finally
         {
             _isRestoring = false;
+            _ = FileAssistant;
+            StartDesktopFolders();
             StartScheduler();
         }
     }
@@ -719,11 +801,7 @@ public partial class App : Application
         }
         finally { _isConfirmingExit = false; }
         if (!hasConfirmed) return;
-        foreach (Window window in _windowDictionary.Values.ToArray())
-        {
-            window.Close();
-            if (_windowDictionary.Values.Contains(window)) return;
-        }
+        if (!TryCloseFeatureWindows(_windowDictionary.Values.ToArray())) return;
         Shutdown();
     }
 

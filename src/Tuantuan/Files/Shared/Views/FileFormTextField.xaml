@@ -1,0 +1,11 @@
+<UserControl x:Class="Tuantuan.Files.Views.FileFormTextField"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="530"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/FileVisuals.xaml"/></UserControl.Resources>
+    <StackPanel>
+        <TextBlock x:Name="LabelText" d:Text="字段名称" FontSize="12" Foreground="{DynamicResource Files.Color.FF7A655B}" Margin="0,2" TextWrapping="Wrap" LineHeight="18" LineStackingStrategy="BlockLineHeight"/>
+        <TextBox x:Name="Input" d:Text="字段内容" MinHeight="34" Padding="11,8" FontSize="13" Background="{DynamicResource Files.Color.FFFFFFFF}" Foreground="{DynamicResource Files.Color.FF2C221E}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="1" Margin="0,3,0,7" VerticalScrollBarVisibility="Hidden"/>
+    </StackPanel>
+</UserControl>

@@ -8,7 +8,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.2.2</Version>
+    <Version>1.0.6</Version>
+    <TuantuanUpdateManifestUrl Condition="'$(TuantuanUpdateManifestUrl)' == ''">http://localhost:18765/latest.json</TuantuanUpdateManifestUrl>
     <AssemblyName>Tuantuan</AssemblyName>
     <RootNamespace>Tuantuan</RootNamespace>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
@@ -16,13 +17,25 @@
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <AssemblyMetadata Include="TuantuanUpdateManifestUrl" Value="$(TuantuanUpdateManifestUrl)" />
+    <PackageReference Include="PdfPig" Version="0.1.16" />
     <ProjectReference Include="..\TactileUI.Wpf\TactileUI.Wpf.csproj" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.10" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
     <InternalsVisibleTo Include="Tuantuan.Tests" />
+    <Content Include="..\..\CHANGELOG.md" Link="CHANGELOG.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
     <Content Include="Resources\Pet\**\*.png;Resources\Pet\**\*.json;Resources\Pet\**\LICENSE;Resources\Pet\**\ASSET_LICENSE.md;Resources\Pet\**\NOTICE.txt;Resources\Sounds\*.wav">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
+    <Resource Include="Resources\Files\Fonts\*.ttf" />
+    <Content Include="Resources\Files\Fonts\*OFL*.txt;Resources\Files\Fonts\README.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
+  <Import Project="..\..\packaging\Tuantuan.Installer.targets" />
 </Project>

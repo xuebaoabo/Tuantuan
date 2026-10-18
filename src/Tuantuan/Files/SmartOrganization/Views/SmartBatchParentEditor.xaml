@@ -1,0 +1,21 @@
+<UserControl x:Class="Tuantuan.Files.Views.SmartBatchParentEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="780"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <Border Style="{StaticResource ToolPage.Card}" Padding="12" Margin="0,0,0,12">
+        <StackPanel>
+            <TextBlock Text="批量调整父级（留空设为顶级）" FontSize="12" FontWeight="Bold" Margin="0,3"/>
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <ComboBox x:Name="ParentChoice" Tag="SmartBatchParent" IsEditable="True" IsTextSearchEnabled="False" SelectedIndex="-1" Margin="0,0,8,0"
+                          ToolTip="选择或输入多级父级路径，留空可统一放到顶级。" d:Text="技术资料 / 雷达项目"/>
+                <Button x:Name="ApplyButton" Grid.Column="1" Tag="SmartApplyBatchParent" Content="应用到已勾选" d:Content="应用到已勾选 3 份"/>
+            </Grid>
+            <TextBlock x:Name="MessageText" Tag="SmartBatchParentMessage" Text="包含其他页的勾选文件，保留各文件的子分类名称。" FontSize="11" Foreground="{DynamicResource Files.Color.FF7A655B}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+        </StackPanel>
+    </Border>
+</UserControl>

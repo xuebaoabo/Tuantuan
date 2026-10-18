@@ -64,6 +64,8 @@ public sealed class HotkeySettingsViewTests(HiddenWpfHost host)
             Click(scenario.View, "恢复默认");
             Assert.Equal("Ctrl+Alt+1", Field(scenario.View, "备忘简洁视图").Text);
             Assert.Equal("Ctrl+Alt+4", Field(scenario.View, "显示／隐藏 AI 用量").Text);
+            Assert.Equal("Ctrl+Alt+F", Field(scenario.View, "文件快速搜索").Text);
+            Assert.Equal("Ctrl+Alt+D", Field(scenario.View, "桌面文件夹").Text);
             Assert.Equal(original, scenario.Settings);
             Assert.Equal(0, scenario.SaveCount);
             Click(scenario.View, "保存设置");
@@ -104,6 +106,96 @@ public sealed class HotkeySettingsViewTests(HiddenWpfHost host)
             Assert.True(scenario.FeedbackList[^1].IsError);
             Assert.Contains("已被其他程序占用", scenario.FeedbackList[^1].Message);
             Assert.Equal("Ctrl+Alt+R", Field(scenario.View, "提醒简洁视图").Text);
+        });
+    }
+
+    [Fact]
+    public void FileSearchShortcut_EditAndClear_PreservesOtherActions()
+    {
+        host.Run(() =>
+        {
+            using var scenario = new Scenario();
+            AppSettings original = scenario.Settings;
+            TextBox searchEditor = Field(scenario.View, "文件快速搜索");
+            Assert.Equal("Ctrl+Alt+F", searchEditor.Text);
+            searchEditor.Text = "alt+ctrl+s";
+
+            Click(scenario.View, "保存设置");
+
+            Assert.Equal(original with { Hotkeys = original.Hotkeys with { FileSearch = "Ctrl+Alt+S" } }, scenario.Settings);
+            Assert.Equal("Ctrl+Alt+S", searchEditor.Text);
+            Button clear = Assert.Single(Descendants(scenario.View).OfType<Button>(), button =>
+                AutomationProperties.GetName(button) == "清除文件快速搜索快捷键");
+            clear.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.Equal("Ctrl+Alt+S", scenario.Settings.Hotkeys.FileSearch);
+            Click(scenario.View, "保存设置");
+            Assert.Equal(original with { Hotkeys = original.Hotkeys with { FileSearch = "" } }, scenario.Settings);
+            Assert.DoesNotContain(scenario.Settings.Hotkeys.ParseBindings(), binding => binding.Action == "file-search");
+        });
+    }
+
+    [Fact]
+    public void FileSearchShortcut_DuplicatesExistingAction_KeepsStoredSettingsAndDraft()
+    {
+        host.Run(() =>
+        {
+            using var scenario = new Scenario();
+            AppSettings original = scenario.Settings;
+            TextBox searchEditor = Field(scenario.View, "文件快速搜索");
+            searchEditor.Text = original.Hotkeys.Todos;
+
+            Click(scenario.View, "保存设置");
+
+            Assert.Equal(original, scenario.Settings);
+            Assert.Equal(0, scenario.SaveCount);
+            Assert.Equal(original.Hotkeys.Todos, searchEditor.Text);
+            Assert.True(scenario.FeedbackList[^1].IsError);
+            Assert.Contains("待办和文件快速搜索", scenario.FeedbackList[^1].Message);
+        });
+    }
+
+    [Fact]
+    public void DesktopFoldersShortcut_EditAndClear_PreservesOtherActions()
+    {
+        host.Run(() =>
+        {
+            using var scenario = new Scenario();
+            AppSettings original = scenario.Settings;
+            TextBox foldersEditor = Field(scenario.View, "桌面文件夹");
+            Assert.Equal("Ctrl+Alt+D", foldersEditor.Text);
+            foldersEditor.Text = "alt+ctrl+g";
+
+            Click(scenario.View, "保存设置");
+
+            Assert.Equal(original with { Hotkeys = original.Hotkeys with { DesktopFolders = "Ctrl+Alt+G" } }, scenario.Settings);
+            Assert.Equal("Ctrl+Alt+G", foldersEditor.Text);
+            Button clear = Assert.Single(Descendants(scenario.View).OfType<Button>(), button =>
+                AutomationProperties.GetName(button) == "清除桌面文件夹快捷键");
+            clear.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.Equal("Ctrl+Alt+G", scenario.Settings.Hotkeys.DesktopFolders);
+            Click(scenario.View, "保存设置");
+            Assert.Equal(original with { Hotkeys = original.Hotkeys with { DesktopFolders = "" } }, scenario.Settings);
+            Assert.DoesNotContain(scenario.Settings.Hotkeys.ParseBindings(), binding => binding.Action == "desktop-folders");
+        });
+    }
+
+    [Fact]
+    public void DesktopFoldersShortcut_DuplicatesFileSearch_KeepsStoredSettingsAndDraft()
+    {
+        host.Run(() =>
+        {
+            using var scenario = new Scenario();
+            AppSettings original = scenario.Settings;
+            TextBox foldersEditor = Field(scenario.View, "桌面文件夹");
+            foldersEditor.Text = "alt+control+f";
+
+            Click(scenario.View, "保存设置");
+
+            Assert.Equal(original, scenario.Settings);
+            Assert.Equal(0, scenario.SaveCount);
+            Assert.Equal("alt+control+f", foldersEditor.Text);
+            Assert.True(scenario.FeedbackList[^1].IsError);
+            Assert.Contains("文件快速搜索和桌面文件夹", scenario.FeedbackList[^1].Message);
         });
     }
 

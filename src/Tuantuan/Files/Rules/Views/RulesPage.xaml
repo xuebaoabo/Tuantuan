@@ -1,0 +1,34 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.RulesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="720"
+             FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" Background="{DynamicResource Files.Color.FFFDFBF7}"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="12">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel MaxWidth="1024">
+            <TextBlock Style="{StaticResource ToolPage.Eyebrow}" Text="A LITTLE ORDER · SMART PIPELINES"/>
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Style="{StaticResource ToolPage.Title}" Text="规则整理流水线"/>
+                    <TextBlock Style="{StaticResource ToolPage.Description}" Text="用清晰的「来源 → 条件 → 目标」打理文件，先预览变更再决定是否执行。"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="CreateRuleButton" Content="＋ 新建整理规则" Margin="0,0,6,0"/>
+                    <Button x:Name="PreviewRulesButton" Content="生成整理预览" Style="{StaticResource Files.Button.Primary}" Background="{DynamicResource Files.Color.FFD97230}" BorderBrush="{DynamicResource Files.Color.FFD97230}"/>
+                </StackPanel>
+            </Grid>
+            <Border Padding="14,13" CornerRadius="{DynamicResource Files.Radius.16}" Background="{DynamicResource Files.Color.FFFAF7F0}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="1" Margin="0,0,0,20">
+                <DockPanel>
+                    <Border Background="{DynamicResource Files.Color.FFDFF0E5}" CornerRadius="{DynamicResource Files.Radius.8}" Padding="8,3" Margin="0,0,10,0" DockPanel.Dock="Left"><TextBlock Text="安全边界保障" FontSize="11" Foreground="{DynamicResource Files.Color.FF2A5740}"/></Border>
+                    <TextBlock Text="默认不覆盖同名文件 · 自动执行需单独授权 · 按优先级从上到下匹配" Style="{StaticResource ToolPage.Description}"/>
+                </DockPanel>
+            </Border>
+            <StackPanel x:Name="RuleCards"/>
+            <Button x:Name="RefreshCountsButton" Content="重新统计命中数量" Style="{StaticResource Files.Button.Quiet}" HorizontalAlignment="Left"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

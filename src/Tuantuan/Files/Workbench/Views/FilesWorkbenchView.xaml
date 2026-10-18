@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:views="clr-namespace:Tuantuan.Files.Views" x:Class="Tuantuan.Files.Views.FilesWorkbenchView" mc:Ignorable="d" d:DesignWidth="1392" d:DesignHeight="780" Background="{DynamicResource Files.Color.FFFDFBF7}" Foreground="{DynamicResource Files.Color.FF2C221E}" FontSize="12" UseLayoutRounding="True" SnapsToDevicePixels="True"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="12">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/FileVisuals.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="NavigationButton" TargetType="Button" BasedOn="{StaticResource Files.Button}">
+                <Setter Property="Height" Value="40"/>
+                <Setter Property="MinHeight" Value="0"/>
+                <Setter Property="Margin" Value="0,0,0,4"/>
+                <Setter Property="Padding" Value="12,7,10,7"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            </Style>
+            <Style x:Key="NavLabel" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Foreground" Value="{DynamicResource Files.Color.FF7A655B}"/>
+                <Setter Property="Margin" Value="10,0,0,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="NavCount" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="Foreground" Value="{DynamicResource Files.Color.FF7A655B}"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <DockPanel x:Name="RootLayout" LastChildFill="True">
+        <Border DockPanel.Dock="Top" Background="{DynamicResource Files.Color.FFFAF6EE}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="0,0,0,1">
+            <Grid x:Name="Titlebar" Height="56" Margin="20,0,16,0" Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="MascotButton" Style="{StaticResource Files.Button.Capsule}" Padding="6,3,11,3" Margin="0,0,12,0">
+                        <StackPanel Orientation="Horizontal">
+                            <views:FileGlyph Kind="mascot" GlyphSize="32" Margin="0,0,7,0"/>
+                            <TextBlock Text="团团 · 文件" FontSize="14" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <Border CornerRadius="{DynamicResource Files.Radius.8}" Background="{DynamicResource Files.Color.FFFFF7F0}" Padding="7,3" Margin="7,0,0,0" VerticalAlignment="Center" Visibility="{DynamicResource Files.DecorationVisibility}">
+                                <TextBlock Text="元气值班中" Foreground="{DynamicResource Files.Color.FFBF5B1D}"/>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="PrivacyButton" Style="{StaticResource Files.Button.Capsule}" Background="{DynamicResource Files.Color.FFF2F8F5}" BorderBrush="{DynamicResource Files.Color.FFDEF0E6}" Padding="11,5">
+                        <StackPanel Orientation="Horizontal">
+                            <views:FileGlyph Kind="shield" GlyphSize="14" Foreground="{DynamicResource Files.Color.FF366E52}"/>
+                            <TextBlock Text="本地优先守护 · 0 云端上传" Margin="5,0,0,0" Foreground="{DynamicResource Files.Color.FF2A5740}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <Border Grid.Column="1" Background="{DynamicResource Files.Color.FFFFFFFF}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="1" CornerRadius="{DynamicResource Files.Radius.20}" Padding="12,2" Margin="14,0" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{DynamicResource Files.DecorationVisibility}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🐾 团团说：" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Files.Color.FFBF5B1D}"/>
+                        <TextBlock x:Name="SpeechText" Text="把零散文件交给我，整理之前先预览～" FontSize="11" MaxWidth="280" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Border>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="ReceiptsButton" Style="{StaticResource Files.Button.Capsule}" Padding="10,4" Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource Files.Color.FFD97230}" Margin="0,0,7,0"/>
+                            <TextBlock x:Name="ReceiptText" Text="文件助手已就绪" FontSize="11" MaxWidth="180" TextTrimming="CharacterEllipsis"/>
+                            <Border CornerRadius="{DynamicResource Files.Radius.10}" Background="{DynamicResource Files.Color.FFF3ECE0}" Padding="5,0" Margin="7,0,0,0">
+                                <TextBlock x:Name="ReceiptCount" Text="0" FontSize="10"/>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="RefreshButton" Style="{StaticResource Files.Button.Quiet}" ToolTip="重新生成整理预览" Padding="6">
+                        <views:FileGlyph Kind="refresh" GlyphSize="16"/>
+                    </Button>
+                    <Border Width="1" Height="22" Background="{DynamicResource Files.Color.FFE6DDD0}" Margin="5,0,7,0"/>
+                    <Button x:Name="MinimizeButton" Style="{StaticResource Files.Button.Quiet}" Width="20" Padding="4" ToolTip="最小化">
+                        <Ellipse Width="12" Height="12" Fill="{DynamicResource Files.Color.FFE6DDD0}"/>
+                    </Button>
+                    <Button x:Name="MaximizeButton" Style="{StaticResource Files.Button.Quiet}" Width="20" Padding="4" ToolTip="最大化 / 还原">
+                        <Ellipse Width="12" Height="12" Fill="{DynamicResource Files.Color.FFE6DDD0}"/>
+                    </Button>
+                    <Button x:Name="CloseButton" Style="{StaticResource Files.Button.Quiet}" Width="20" Padding="4" ToolTip="关闭工作台">
+                        <Ellipse Width="12" Height="12" Fill="{DynamicResource Files.Color.FFE6DDD0}"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition x:Name="InspectorColumn" Width="340"/>
+            </Grid.ColumnDefinitions>
+            <Border Background="{DynamicResource Files.Color.FFFAF6EE}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="0,0,1,0" Padding="14">
+                <DockPanel>
+                    <Border DockPanel.Dock="Bottom" CornerRadius="{DynamicResource Files.Radius.16}" Background="{DynamicResource Files.Color.FFFFFFFF}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="1" Padding="12" Margin="0,12,0,0">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="LocationSummary" DockPanel.Dock="Right" Text="0 个守护目录" FontSize="10" Foreground="{DynamicResource Files.Color.FF7A655B}"/>
+                                <TextBlock Text="● 本地索引就绪" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Files.Color.FF366E52}"/>
+                            </DockPanel>
+                            <Border Height="5" CornerRadius="{DynamicResource Files.Radius.3}" Margin="0,7">
+                                <Border.Background>
+                                    <LinearGradientBrush>
+                                        <GradientStop Color="{DynamicResource Files.ColorValue.FFE88D4F}" Offset="0"/>
+                                        <GradientStop Color="{DynamicResource Files.ColorValue.FF478767}" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <TextBlock x:Name="StatusText" Text="已收纳 0 份文件 · 0 个进行中任务" FontSize="10" Foreground="{DynamicResource Files.Color.FF7A655B}" TextWrapping="Wrap"/>
+                            <TextBlock Text="界面样式" FontSize="10" Foreground="{DynamicResource Files.Color.FF7A655B}" Margin="0,12,0,4"/>
+                            <ComboBox x:Name="AppearanceChoice" SelectedValuePath="Tag" SelectedIndex="0" MinWidth="0" MinHeight="30" FontSize="11" AutomationProperties.Name="文件界面样式">
+                                <ComboBoxItem Tag="classic" Content="经典暖色（当前样式）"/>
+                                <ComboBoxItem Tag="light" Content="极简浅色"/>
+                                <ComboBoxItem Tag="dark" Content="极简深色"/>
+                                <ComboBoxItem Tag="system" Content="跟随系统"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Border>
+                    <ScrollViewer x:Name="NavigationScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="NavigationPanel">
+                            <TextBlock Text="文件收件与视图" Foreground="{DynamicResource Files.Color.FF9C887E}" FontSize="11" FontWeight="SemiBold" Margin="10,0,0,6"/>
+                            <Button x:Name="InboxButton" Tag="inbox" Style="{StaticResource NavigationButton}">
+                                <DockPanel>
+                                    <TextBlock x:Name="InboxCount" DockPanel.Dock="Right" Text="0" Style="{StaticResource NavCount}"/>
+                                    <views:FileGlyph Kind="inbox" Foreground="{DynamicResource Files.Color.FF7A655B}"/>
+                                    <TextBlock Text="待整理" Style="{StaticResource NavLabel}"/>
+                                </DockPanel>
+                            </Button>
+                            <Button x:Name="AllButton" Tag="all" Style="{StaticResource NavigationButton}">
+                                <DockPanel>
+                                    <TextBlock x:Name="AllCount" DockPanel.Dock="Right" Text="0" Style="{StaticResource NavCount}"/>
+                                    <views:FileGlyph Kind="folder" Foreground="{DynamicResource Files.Color.FF7A655B}"/>
+                                    <TextBlock Text="全部文件" Style="{StaticResource NavLabel}"/>
+                                </DockPanel>
+                            </Button>
+                            <Button x:Name="StarredButton" Tag="starred" Style="{StaticResource NavigationButton}">
+                                <DockPanel>
+                                    <TextBlock x:Name="StarredCount" DockPanel.Dock="Right" Text="0" Style="{StaticResource NavCount}"/>
+                                    <views:FileGlyph Kind="star" Foreground="{DynamicResource Files.Color.FF7A655B}"/>
+                                    <TextBlock Text="星标收藏" Style="{StaticResource NavLabel}"/>
+                                </DockPanel>
+                            </Button>
+                            <Button x:Name="RecentButton" Tag="recent" Height="25" Margin="0" Padding="12,2,10,2" Style="{StaticResource NavigationButton}">
+                                <DockPanel>
+                                    <views:FileGlyph Kind="recent" GlyphSize="13" Foreground="{DynamicResource Files.Color.FF7A655B}"/>
+                                    <TextBlock Text="最近使用" FontSize="12" Style="{StaticResource NavLabel}"/>
+                                </DockPanel>
+                            </Button>
+                            <DockPanel Margin="10,0,0,4">
+                                <Button x:Name="AddCollectionButton" DockPanel.Dock="Right" Content="+" Style="{StaticResource Files.Button.Quiet}" Width="22" Height="20" MinHeight="20" Padding="0" FontSize="17"/>
+                                <TextBlock Text="我的收纳集合" FontSize="11" Foreground="{DynamicResource Files.Color.FF9C887E}" FontWeight="SemiBold"/>
+                            </DockPanel>
+                            <StackPanel x:Name="CollectionNodes" d:MinHeight="100"/>
+                            <Button x:Name="DesktopFoldersButton" Tag="desktop-folders" Style="{StaticResource NavigationButton}" Margin="0,10,0,0">
+                                <DockPanel>
+                                    <views:FileGlyph Kind="folder" Foreground="{DynamicResource Files.Color.FF7A655B}"/>
+                                    <TextBlock Text="桌面文件夹" Style="{StaticResource NavLabel}"/>
+                                </DockPanel>
+                            </Button>
+                            <TextBlock Text="整理工具箱" Foreground="{DynamicResource Files.Color.FF9C887E}" FontSize="11" FontWeight="SemiBold" Margin="10,20,0,6"/>
+                            <Button x:Name="RulesButton" Tag="rules" Style="{StaticResource NavigationButton}">
+                                <DockPanel>
+                                    <TextBlock x:Name="RulesCount" DockPanel.Dock="Right" Text="0 规则" Style="{StaticResource NavCount}"/>
+                                    <views:FileGlyph Kind="rules" Foreground="{DynamicResource Files.Color.FF7A655B}"/>
+                                    <TextBlock Text="规则整理" Style="{StaticResource NavLabel}"/>
+                                </DockPanel>
+                            </Button>
+                            <Button x:Name="DuplicatesButton" Tag="duplicates" Style="{StaticResource NavigationButton}">
+                                <DockPanel>
+                                    <TextBlock x:Name="DuplicatesCount" DockPanel.Dock="Right" Text="0 组" Style="{StaticResource NavCount}"/>
+                                    <views:FileGlyph Kind="duplicate" Foreground="{DynamicResource Files.Color.FF7A655B}"/>
+                                    <TextBlock Text="重复检查" Style="{StaticResource NavLabel}"/>
+                                </DockPanel>
+                            </Button>
+                            <Button x:Name="LocationsButton" Tag="locations" Style="{StaticResource NavigationButton}">
+                                <DockPanel>
+                                    <TextBlock x:Name="LocationsCount" DockPanel.Dock="Right" Text="0" Style="{StaticResource NavCount}"/>
+                                    <views:FileGlyph Kind="location" Foreground="{DynamicResource Files.Color.FF7A655B}"/>
+                                    <TextBlock Text="管理位置" Style="{StaticResource NavLabel}"/>
+                                </DockPanel>
+                            </Button>
+                            <Button x:Name="MoreButton" Content="更多 · 记录与设置" Style="{StaticResource Files.Button.Quiet}" Margin="10,12,0,0"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+            <Grid x:Name="Workspace" Grid.Column="1" Margin="24">
+                <views:FilesListPage x:Name="StartPage"/>
+            </Grid>
+            <Border Grid.Column="2" Background="{DynamicResource Files.Color.FFFFFFFF}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="1,0,0,0" Padding="20">
+                <ScrollViewer x:Name="InspectorScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="InspectorPanel"/>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

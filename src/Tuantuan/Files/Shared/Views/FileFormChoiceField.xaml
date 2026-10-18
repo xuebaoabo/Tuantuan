@@ -1,0 +1,11 @@
+<UserControl x:Class="Tuantuan.Files.Views.FileFormChoiceField"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="530"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/FileVisuals.xaml"/></UserControl.Resources>
+    <StackPanel>
+        <TextBlock x:Name="LabelText" d:Text="选择范围" FontSize="12" Foreground="{DynamicResource Files.Color.FF7A655B}" Margin="0,2" TextWrapping="Wrap" LineHeight="18" LineStackingStrategy="BlockLineHeight"/>
+        <ComboBox x:Name="Choice" MinHeight="31" Margin="0,3,7,7" Padding="8,6" MinWidth="90" d:Text="全部已管理文件"/>
+    </StackPanel>
+</UserControl>

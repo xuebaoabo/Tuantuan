@@ -1,0 +1,42 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.LocationCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="480" FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="12">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <Border Style="{StaticResource ToolPage.Card}" Margin="8">
+        <StackPanel>
+            <DockPanel>
+                <Button x:Name="PermissionsButton" Content="编辑权限" Style="{StaticResource Files.Button.Quiet}" DockPanel.Dock="Right"/>
+                <Border Width="40" Height="40" CornerRadius="{DynamicResource Files.Radius.12}" Background="{DynamicResource Files.Color.FFFAF6EE}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="1" Margin="0,0,12,0" DockPanel.Dock="Left"><ContentControl x:Name="FolderIcon" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <StackPanel>
+                    <DockPanel>
+                        <Border x:Name="MonitoringBadge" DockPanel.Dock="Right" Background="{DynamicResource Files.Color.FFF2F8F5}" CornerRadius="{DynamicResource Files.Radius.8}" Padding="8,3" Margin="7,0,0,0"><TextBlock x:Name="MonitoringState" Text="● 实时守护中" FontSize="11" Foreground="{DynamicResource Files.Color.FF366E52}"/></Border>
+                        <TextBlock x:Name="LocationTitle" d:Text="工作文档" FontSize="14" FontWeight="Bold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                    <TextBlock x:Name="LocationPath" d:Text="D:\文档\项目资料" FontFamily="Consolas" TextTrimming="CharacterEllipsis" Style="{StaticResource ToolPage.Description}" FontSize="11"/>
+                </StackPanel>
+            </DockPanel>
+            <UniformGrid Columns="3" Margin="-4,16,-4,0">
+                <Border Background="{DynamicResource Files.Color.FFFDFBF7}" CornerRadius="{DynamicResource Files.Radius.12}" BorderBrush="{DynamicResource Files.Color.FFF3ECE0}" BorderThickness="1" Padding="10" Margin="4,0"><StackPanel><TextBlock Text="已建立索引" FontSize="10" Foreground="{DynamicResource Files.Color.FF7A655B}"/><TextBlock x:Name="IndexedValue" d:Text="28 个文件" FontSize="12" FontWeight="Bold" TextTrimming="CharacterEllipsis"/></StackPanel></Border>
+                <Border Background="{DynamicResource Files.Color.FFFDFBF7}" CornerRadius="{DynamicResource Files.Radius.12}" BorderBrush="{DynamicResource Files.Color.FFF3ECE0}" BorderThickness="1" Padding="10" Margin="4,0"><StackPanel><TextBlock Text="授权整理级别" FontSize="10" Foreground="{DynamicResource Files.Color.FF7A655B}"/><TextBlock x:Name="PermissionValue" d:Text="允许手动整理" FontSize="12" FontWeight="Bold" TextTrimming="CharacterEllipsis"/></StackPanel></Border>
+                <Border Background="{DynamicResource Files.Color.FFFDFBF7}" CornerRadius="{DynamicResource Files.Radius.12}" BorderBrush="{DynamicResource Files.Color.FFF3ECE0}" BorderThickness="1" Padding="10" Margin="4,0"><StackPanel><TextBlock Text="扫描范围策略" FontSize="10" Foreground="{DynamicResource Files.Color.FF7A655B}"/><TextBlock x:Name="ScopeValue" d:Text="包含子文件夹" FontSize="12" FontWeight="Bold" TextTrimming="CharacterEllipsis"/></StackPanel></Border>
+            </UniformGrid>
+            <WrapPanel x:Name="PermissionChips" Margin="0,12,0,0"/>
+            <TextBlock Text="自动排除过滤项" Style="{StaticResource ToolPage.Description}" FontSize="11"/>
+            <WrapPanel x:Name="ExclusionChips"/>
+            <TextBlock x:Name="AutoExclusionValue" Style="{StaticResource ToolPage.Description}" TextWrapping="Wrap" FontSize="11" Visibility="Collapsed"/>
+            <TextBlock x:Name="ErrorValue" Foreground="{DynamicResource Files.Color.FFC45145}" TextWrapping="Wrap" FontSize="11" Visibility="Collapsed"/>
+            <TextBlock x:Name="StatusValue" d:Text="目录索引已就绪" Style="{StaticResource ToolPage.Description}" FontSize="10" Margin="0,8,0,0"/>
+            <Border BorderBrush="{DynamicResource Files.Color.FFF3ECE0}" BorderThickness="0,1,0,0" Margin="0,16,0,0" Padding="0,16,0,0">
+                <DockPanel LastChildFill="False">
+                    <Button x:Name="RemoveButton" Content="移除" DockPanel.Dock="Right" Style="{StaticResource Files.Button.Quiet}" ToolTip="移除此管理位置"/>
+                    <Button x:Name="MonitoringButton" Content="暂停监控" Margin="0,0,6,0"/>
+                    <Button x:Name="ScanButton" Content="立即补扫"/>
+                </DockPanel>
+            </Border>
+        </StackPanel>
+    </Border>
+</UserControl>

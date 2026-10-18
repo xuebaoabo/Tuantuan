@@ -1,0 +1,14 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.Editors.DuplicateScanEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="590"
+             FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" Background="{DynamicResource Files.Color.FFFDFBF7}"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <StackPanel>
+        <TextBlock Text="扫描范围" Style="{StaticResource ToolPage.Description}"/><ComboBox x:Name="ScopeChoice" SelectedIndex="0" Margin="0,3,0,7"></ComboBox>
+        <TextBlock Text="查重会读取所选文件的内容并在本机计算哈希，不扫描未授权的父目录。仅在线文件、失联文件和目录链接不会自动下载或越界读取。" Style="{StaticResource ToolPage.Description}" TextWrapping="Wrap"/>
+    </StackPanel>
+</UserControl>

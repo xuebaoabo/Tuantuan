@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="下载团团桌面助手，查看最新版本与更新记录。">
+  <title>团团 · 下载与更新</title>
+  <link rel="icon" type="image/png" href="/tuantuan.png">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <header class="nav shell">
+    <a class="brand" href="/" aria-label="团团首页"><img src="/tuantuan.png" alt="" width="46" height="46"><strong>团团</strong><span>桌面小伙伴</span></a>
+    <nav aria-label="主导航"><a class="active" href="#download">下载</a><a href="#history">更新记录</a></nav>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="release-label"><span class="status-dot"></span><span id="download-title">最新版本</span><strong id="latest-version">—</strong><span class="release-badge" id="release-badge">读取中</span></div>
+        <h1 id="hero-title">桌边有团团，<br><span>日常有陪伴。</span></h1>
+        <p class="intro">记下灵感，安排待办，不错过重要时刻。</p>
+        <div class="download-actions"><a class="download-button disabled" id="download" aria-disabled="true"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M1 3 9 2v7H1zm10-1 8-1v8h-8zM1 11h8v7l-8-1zm10 0h8v8l-8-1z" fill="currentColor"/></svg><span>下载 Windows 版</span><span class="download-arrow" aria-hidden="true">↓</span></a></div>
+        <p class="release-meta" id="latest-meta">正在获取发布信息…</p>
+        <div class="hero-tags"><span>Windows 11 / x64</span><span>完整安装 · 覆盖升级</span></div>
+      </div>
+      <div class="pet-scene" aria-label="团团仓鼠角色插画">
+        <div class="pet-circle"></div><div class="pet-orbit"></div><span class="spark spark-one" aria-hidden="true">✦</span><span class="spark spark-two" aria-hidden="true">✧</span>
+        <div class="pet-bubble">今天也在你身边 <span aria-hidden="true">♡</span></div>
+        <img class="hero-pet" src="/tuantuan.png" alt="圆滚滚的团团仓鼠，微笑着陪在桌边" width="400" height="353">
+        <div class="floating-note note-left"><span class="note-icon peach" aria-hidden="true">✎</span><div><strong>灵感备忘</strong><span>记住每个好点子</span></div></div>
+        <div class="floating-note note-right"><span class="note-icon sage" aria-hidden="true">✓</span><div><strong>今日待办</strong><span>一件一件，慢慢来</span></div></div>
+      </div>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div class="content-grid">
+      <section class="history panel" id="history" aria-labelledby="history-title">
+        <div class="section-header"><div><span class="section-kicker">WHAT'S NEW</span><h2 id="history-title">团团又进步了一点</h2></div><button id="refresh" class="icon-button" type="button" aria-label="刷新版本" title="刷新版本">↻</button></div>
+        <div id="release-list" class="release-list" aria-live="polite"><p class="empty">正在读取更新记录…</p></div>
+      </section>
+      <aside class="side-column">
+        <section class="in-app-card panel" aria-labelledby="update-title"><div class="in-app-heading"><span class="mini-icon" aria-hidden="true">↑</span><span>应用内升级</span></div><h2 id="update-title">下一次更新，<br>交给团团。</h2><p>打开团团，点击「应用升级」。</p><div class="update-flow"><span>检查</span><i aria-hidden="true">→</i><span>下载</span><i aria-hidden="true">→</i><span>安装</span></div><img src="/tuantuan-note.png" alt="团团抱着一本小册子" width="156" height="138"></section>
+        <details class="verify panel"><summary>安装与校验 <span aria-hidden="true">+</span></summary><div class="verify-body"><p>安装前退出团团和家园。升级保留个人数据。</p><label>最新安装包 SHA-256</label><div class="hash-row"><code id="latest-hash">—</code><button class="text-button" id="copy-hash" disabled>复制</button></div></div></details>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell"><a href="/">团团 <span>· 把陪伴放在桌边</span></a><span>Windows 桌面助手</span></footer>
+</body>
+</html>

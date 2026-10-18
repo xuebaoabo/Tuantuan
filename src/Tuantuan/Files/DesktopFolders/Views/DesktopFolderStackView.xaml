@@ -1,0 +1,254 @@
+<UserControl x:Class="Tuantuan.Files.Views.DesktopFolderStackView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:Tuantuan.Files.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Name="StackView" mc:Ignorable="d" Width="360" Height="410"
+             Background="{x:Null}" Foreground="#2C221E" UseLayoutRounding="True"
+             FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC"
+             d:DesignWidth="360" d:DesignHeight="410" d:Background="#E7E9ED" d:Foreground="#2C221E" d:FontSize="12">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/FileVisuals.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Geometry x:Key="FolderFrontGeometry">M12,229 Q12,210 31,210 L119,210 Q130,210 138,219 L151,233 Q158,242 170,242 L324,242 Q345,242 344,263 L337,356 Q336,380 312,380 L38,380 Q15,380 14,357 Z</Geometry>
+            <LinearGradientBrush x:Key="LightBackBrush" StartPoint="0,0" EndPoint=".75,1">
+                <GradientStop Color="#FFFFF7E8" Offset="0"/>
+                <GradientStop Color="#FFF7DCB2" Offset=".52"/>
+                <GradientStop Color="#FFE7BA7E" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="DarkBackBrush" StartPoint="0,0" EndPoint=".8,1">
+                <GradientStop Color="#FF54473E" Offset="0"/>
+                <GradientStop Color="#FF29221E" Offset=".52"/>
+                <GradientStop Color="#FF151210" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="LightFrontBrush" StartPoint=".12,0" EndPoint=".85,1">
+                <GradientStop Color="#F4FFFDF9" Offset="0"/>
+                <GradientStop Color="#ECFAF1E2" Offset=".36"/>
+                <GradientStop Color="#F2F5E9D6" Offset=".78"/>
+                <GradientStop Color="#F7EFE0C8" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="DarkFrontBrush" StartPoint="0,0" EndPoint=".7,1">
+                <GradientStop Color="#E0423831" Offset="0"/>
+                <GradientStop Color="#EE26201C" Offset=".42"/>
+                <GradientStop Color="#F614110F" Offset="1"/>
+            </LinearGradientBrush>
+            <Style x:Key="StackCardButton" TargetType="Button">
+                <Setter Property="Width" Value="258"/>
+                <Setter Property="Height" Value="225"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="#FF2C221E"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="CardBorder" Background="#FFFFFDF9"
+                                    BorderBrush="#FFE6DDD0" BorderThickness="1" CornerRadius="14">
+                                <Border.Effect><DropShadowEffect BlurRadius="14" ShadowDepth="3" Opacity=".20" Color="#1E1612"/></Border.Effect>
+                                <Grid>
+                                    <Grid.Clip><RectangleGeometry Rect="0,0,256,223" RadiusX="13" RadiusY="13"/></Grid.Clip>
+                                    <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" Margin="0,44,0,0"/>
+                                    <Grid x:Name="DocumentLines" Margin="18,60,18,40">
+                                        <StackPanel x:Name="DocumentRules" Visibility="Collapsed">
+                                            <Border Height="5" Width="92" Background="{Binding CoverBrush, FallbackValue=#FF3B76DF}" Opacity=".28" CornerRadius="2.5" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+                                            <Border Height="4" Background="#FFE6DDD0" CornerRadius="2" Margin="0,0,14,9"/>
+                                            <Border Height="4" Background="#FFEEE6DC" CornerRadius="2" Margin="0,0,28,9"/>
+                                            <Border Height="4" Background="#FFE6DDD0" CornerRadius="2" Margin="0,0,6,9"/>
+                                            <Border Height="4" Background="#FFEEE6DC" CornerRadius="2" Margin="0,0,46,9"/>
+                                            <Border Height="4" Background="#FFEEE6DC" CornerRadius="2" Margin="0,0,72,0"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="BodyText" Text="{Binding BodyLines}" Foreground="#FF5C4940" FontSize="11"
+                                                   TextWrapping="Wrap" MaxHeight="110" VerticalAlignment="Top"/>
+                                    </Grid>
+                                    <Border Height="44" VerticalAlignment="Top" Background="{Binding CoverBrush, FallbackValue=#FF3B76DF}"
+                                            BorderBrush="#38FFFFFF" BorderThickness="0,1,0,0">
+                                        <Grid Margin="14,0,12,0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Name}" Foreground="{Binding HeaderBrush, FallbackValue=White}" FontSize="11.5" FontWeight="SemiBold"
+                                                       VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+                                            <Border Grid.Column="1" Background="#2EFFFFFF" BorderBrush="#45FFFFFF" BorderThickness="0.8"
+                                                    CornerRadius="6" Padding="7,2" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding KindLabel}" Foreground="White" FontSize="8.5" FontWeight="Bold"
+                                                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                    <Border Height="32" VerticalAlignment="Bottom" Background="#FFF4F0E9" BorderBrush="#FFE8E0D5" BorderThickness="0,1,0,0" Padding="14,0">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <TextBlock Text="单击直接打开" Foreground="#FF9C887E" FontSize="9.5" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Detail}" Foreground="#FF5C4940" FontSize="9.5" FontWeight="SemiBold"
+                                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <DataTrigger Binding="{Binding HasThumbnail}" Value="True"><Setter TargetName="DocumentLines" Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                <DataTrigger Binding="{Binding BodyLines}" Value=""><Setter TargetName="DocumentRules" Property="Visibility" Value="Visible"/></DataTrigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="CardBorder" Property="BorderBrush" Value="#FFBF5B1D"/><Setter TargetName="CardBorder" Property="BorderThickness" Value="2"/></Trigger>
+                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="CardBorder" Property="Opacity" Value=".88"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <DataTemplate x:Key="StackFileCard">
+                <Button Style="{StaticResource StackCardButton}" Command="{Binding OpenCommand}" ToolTip="{Binding Path}">
+                    <Button.ContextMenu>
+                        <views:FileContextMenu ShowSelectionActions="False"
+                                               Opened="OnContextMenuOpened" Closed="OnContextMenuClosed"
+                                               DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"/>
+                    </Button.ContextMenu>
+                </Button>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <!-- No transparent full-size hit surface: the empty space above a closed folder remains click-through. -->
+    <Canvas x:Name="FolderCanvas" Width="360" Height="410">
+        <Canvas.Style>
+            <Style TargetType="Canvas">
+                <Setter Property="Background" Value="{x:Null}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsExpanded, ElementName=StackView}" Value="True">
+                        <Setter Property="Background" Value="Transparent"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Canvas.Style>
+        <Canvas.RenderTransform><SkewTransform x:Name="FolderLean" CenterX="180" CenterY="380"/></Canvas.RenderTransform>
+        <Path x:Name="BackPlate" Data="M16,223 L16,190 Q16,171 35,171 L153,171 Q166,171 175,160 L184,149 Q191,141 203,141 L315,141 Q341,141 341,166 L341,355 Q341,379 316,379 L40,379 Q16,379 16,355 Z"
+              StrokeThickness="1.1" Cursor="Hand">
+            <Path.Style>
+                <Style TargetType="Path">
+                    <Setter Property="Fill" Value="{StaticResource LightBackBrush}"/>
+                    <Setter Property="Stroke" Value="#D8FFFFFF"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsDark, ElementName=StackView}" Value="True">
+                            <Setter Property="Fill" Value="{StaticResource DarkBackBrush}"/>
+                            <Setter Property="Stroke" Value="#997E6E62"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Path.Style>
+            <Path.Effect><DropShadowEffect BlurRadius="20" ShadowDepth="8" Opacity=".21" Color="#1E1612"/></Path.Effect>
+        </Path>
+        <ItemsControl x:Name="FileCards" Width="360" Height="410" Background="{x:Null}"
+                      ItemsSource="{Binding Cards, ElementName=StackView}" d:ItemsSource="{x:Static views:DesktopFolderStackView.DesignCards}"
+                      ItemTemplate="{StaticResource StackFileCard}" AlternationCount="4">
+            <!-- Preserve the full fan above the pocket, but trim the lower corners inside its curved base. -->
+            <ItemsControl.Clip><PathGeometry Figures="M0,0 H360 V332 H337 L335,356 Q334,377 312,377 H39 Q18,377 17,356 L16,332 H0 Z"/></ItemsControl.Clip>
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><Canvas Background="{x:Null}"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemContainerStyle>
+                <Style TargetType="ContentPresenter">
+                    <Setter Property="Canvas.Left" Value="43"/>
+                    <Setter Property="Canvas.Top" Value="226"/>
+                    <Setter Property="RenderTransformOrigin" Value=".5,1"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value><TransformGroup><RotateTransform Angle="-3"/><TranslateTransform/></TransformGroup></Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="1"><Setter Property="Canvas.Left" Value="46"/><Setter Property="Canvas.Top" Value="229"/></Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="2"><Setter Property="Canvas.Left" Value="49"/><Setter Property="Canvas.Top" Value="232"/></Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="3"><Setter Property="Canvas.Left" Value="52"/><Setter Property="Canvas.Top" Value="235"/></Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ItemsControl.ItemContainerStyle>
+        </ItemsControl>
+        <Button x:Name="FrontButton" Width="360" Height="410" Padding="0" BorderThickness="0"
+                Background="{x:Null}" Cursor="Hand" ToolTip="悬停展开文件卡片，双击查看全部文件"
+                FocusVisualStyle="{x:Null}" AutomationProperties.Name="双击打开桌面文件夹，悬停展开卡片">
+            <Button.Template>
+                <ControlTemplate TargetType="Button"><ContentPresenter/></ControlTemplate>
+            </Button.Template>
+            <Canvas x:Name="FrontSurface" Width="360" Height="410" Background="{x:Null}">
+                <Canvas.RenderTransform><ScaleTransform x:Name="FrontPitch" CenterX="180" CenterY="380"/></Canvas.RenderTransform>
+                <Grid Width="360" Height="410" Clip="{StaticResource FolderFrontGeometry}" IsHitTestVisible="False">
+                    <Rectangle>
+                        <Rectangle.Style>
+                            <Style TargetType="Rectangle">
+                                <Setter Property="Fill" Value="#FFFAF4EA"/>
+                                <Style.Triggers><DataTrigger Binding="{Binding IsDark, ElementName=StackView}" Value="True"><Setter Property="Fill" Value="#FF181412"/></DataTrigger></Style.Triggers>
+                            </Style>
+                        </Rectangle.Style>
+                    </Rectangle>
+                    <!-- Samples only this folder's cards; this is not an operating-system backdrop effect. -->
+                    <Rectangle Width="360" Height="410" Opacity=".42">
+                        <Rectangle.Fill><VisualBrush Visual="{Binding ElementName=FileCards}" Viewbox="0,0,360,410" ViewboxUnits="Absolute" Stretch="Fill"/></Rectangle.Fill>
+                        <Rectangle.Effect><BlurEffect Radius="26" KernelType="Gaussian"/></Rectangle.Effect>
+                    </Rectangle>
+                </Grid>
+                <Path x:Name="FrontPlate" Data="{StaticResource FolderFrontGeometry}" StrokeThickness="1.2">
+                    <Path.Style>
+                        <Style TargetType="Path">
+                            <Setter Property="Fill" Value="{StaticResource LightFrontBrush}"/>
+                            <Setter Property="Stroke" Value="#EEFFFFFF"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsDark, ElementName=StackView}" Value="True">
+                                    <Setter Property="Fill" Value="{StaticResource DarkFrontBrush}"/>
+                                    <Setter Property="Stroke" Value="#998A7B70"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Path.Style>
+                </Path>
+                <Path Data="M17,357 Q19,375 39,375 L312,375 Q332,375 333,356" Stroke="#58FFFFFF" StrokeThickness="1" IsHitTestVisible="False"/>
+                <Border Canvas.Left="37" Canvas.Top="232" Width="38" Height="4" CornerRadius="2" Background="#48D9822B" IsHitTestVisible="False"/>
+                <StackPanel Canvas.Left="37" Canvas.Top="318" Width="226" IsHitTestVisible="False">
+                    <TextBlock x:Name="FolderNameText" Text="{Binding FolderName, ElementName=StackView}" d:Text="工作文档"
+                               FontSize="18" FontWeight="Bold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#FF2C221E"/><Style.Triggers><DataTrigger Binding="{Binding IsDark, ElementName=StackView}" Value="True"><Setter Property="Foreground" Value="#FFF5F0E8"/></DataTrigger></Style.Triggers></Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="{Binding Summary, ElementName=StackView}" d:Text="4 个文件 · 悬停展开" FontSize="10.5" FontWeight="Medium" Margin="0,5,0,0" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#FF7A655B"/><Style.Triggers><DataTrigger Binding="{Binding IsDark, ElementName=StackView}" Value="True"><Setter Property="Foreground" Value="#FFB8ABA1"/></DataTrigger></Style.Triggers></Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Canvas>
+        </Button>
+        <Canvas Width="360" Height="410" Background="{x:Null}" RenderTransform="{Binding RenderTransform, ElementName=FrontSurface}">
+            <Button x:Name="MenuButton" Canvas.Left="276" Canvas.Top="315" Width="44" Height="44" Padding="0"
+                    Cursor="Hand" ToolTip="文件夹操作" AutomationProperties.Name="桌面文件夹操作" FocusVisualStyle="{x:Null}">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="#E8FFFDF9"/><Setter Property="BorderBrush" Value="#D8E6DDD0"/>
+                        <Setter Property="Foreground" Value="#FF5C4940"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="MenuSurface" CornerRadius="14" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+                                        <Border.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="2" Color="#2C221E" Opacity=".14"/></Border.Effect>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Ellipse Width="4" Height="4" Fill="{TemplateBinding Foreground}" Margin="0,0,3,0"/>
+                                            <Ellipse Width="4" Height="4" Fill="{TemplateBinding Foreground}" Margin="0,0,3,0"/>
+                                            <Ellipse Width="4" Height="4" Fill="{TemplateBinding Foreground}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="MenuSurface" Property="Opacity" Value=".84"/></Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="MenuSurface" Property="BorderBrush" Value="#FFBF5B1D"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsDark, ElementName=StackView}" Value="True">
+                                <Setter Property="Background" Value="#C02E2722"/><Setter Property="BorderBrush" Value="#669C887E"/><Setter Property="Foreground" Value="#FFF0E9E1"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </Canvas>
+    </Canvas>
+</UserControl>

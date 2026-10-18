@@ -1,0 +1,22 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" x:Class="Tuantuan.Files.Views.FileBatchMetadataView" x:ClassModifier="public" mc:Ignorable="d" d:DesignWidth="530" d:DesignHeight="500"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/FileVisuals.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="FieldLabel" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,5,0,5"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="{DynamicResource Files.Color.FF7A655B}"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <StackPanel>
+        <TextBlock Text="变更方式" Style="{StaticResource FieldLabel}"/>
+        <ComboBox x:Name="Mode"/>
+        <TextBlock Text="标签或集合名称" Style="{StaticResource FieldLabel}"/>
+        <TextBox x:Name="Value"/>
+    </StackPanel>
+</UserControl>

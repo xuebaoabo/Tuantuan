@@ -1,0 +1,33 @@
+<UserControl x:Class="Tuantuan.Files.Views.SmartOrganizationOptionsContent"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="590"
+             FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" Background="{DynamicResource Files.Color.FFFDFBF7}"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <StackPanel>
+        <TextBlock x:Name="ScopeText" d:Text="当前勾选的 3 份文件 · 3 份文件" FontSize="15" FontWeight="Bold" Margin="0,3"/>
+        <TextBlock Text="根据文件名、类型和可读取正文自动建议分类，无需预先配置规则。生成建议后可逐项修改、排除，再确认执行。" Style="{StaticResource ToolPage.Description}" TextWrapping="Wrap"/>
+        <TextBlock Text="整理方式" Style="{StaticResource ToolPage.Description}"/>
+        <ComboBox x:Name="ModeChoice" Tag="SmartMode" SelectedIndex="0" Margin="0,3,7,7">
+            <ComboBoxItem Content="仅调整团团内分类 · 原文件不动"/>
+            <ComboBoxItem Content="同时移动原文件到分类文件夹"/>
+        </ComboBox>
+        <CheckBox x:Name="ReadContentCheck" Tag="SmartReadContent" Content="读取支持格式的正文（仅本次、本机分析）" IsChecked="True" Margin="0,7"/>
+        <TextBlock Text="文件不会上传。扫描件、加密文件及不支持的格式会注明，并依据文件名和类型给出建议。" Style="{StaticResource ToolPage.Description}" FontSize="11" TextWrapping="Wrap"/>
+        <StackPanel x:Name="MoveTargetArea" Tag="SmartMoveTarget" Visibility="Collapsed" d:Visibility="Visible">
+            <TextBlock Text="原文件将移动到：目标目录 / 父级分类 / 当前分类 / 文件名" FontSize="12" Foreground="{DynamicResource Files.Color.FFBF5B1D}" TextWrapping="Wrap" Margin="0,3"/>
+            <TextBlock Text="选择整理后的存放目录" Style="{StaticResource ToolPage.Description}"/>
+            <TextBox x:Name="TargetDirectoryInput" Tag="SmartTargetDirectory" Margin="0,3,0,7" d:Text="D:\整理后的文件"/>
+            <Button x:Name="BrowseTargetButton" Content="选择目标目录" HorizontalAlignment="Left" Margin="0,0,6,6"/>
+            <TextBlock Text="同名冲突" Style="{StaticResource ToolPage.Description}"/>
+            <ComboBox x:Name="ConflictChoice" SelectedIndex="0" Margin="0,3,7,7">
+                <ComboBoxItem Content="同名文件跳过，不覆盖"/>
+                <ComboBoxItem Content="追加序号，保留已有文件"/>
+            </ComboBox>
+            <TextBlock Text="确认分类后，还会展示原位置和实际目标路径供你核对。" Style="{StaticResource ToolPage.Description}" FontSize="11" TextWrapping="Wrap"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

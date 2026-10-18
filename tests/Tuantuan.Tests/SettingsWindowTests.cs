@@ -136,6 +136,10 @@ public sealed class SettingsWindowTests(HiddenWpfHost host)
                 window.SelectPage("hotkey-settings");
                 Assert.Equal(6, tabs.SelectedIndex);
                 Assert.IsType<HotkeySettingsView>(((TabItem)tabs.SelectedItem).Content);
+                window.SelectPage("app-update");
+                Assert.Equal(4, tabs.SelectedIndex);
+                Assert.Single(Descendants((TabItem)tabs.SelectedItem).OfType<AppUpdateView>());
+                Assert.NotNull(FindButton((TabItem)tabs.SelectedItem, "检查更新"));
                 Assert.Equal(0, context.SaveCount);
                 Assert.Empty(context.SoundList);
                 Assert.Equal(IntPtr.Zero, new WindowInteropHelper(window).Handle);

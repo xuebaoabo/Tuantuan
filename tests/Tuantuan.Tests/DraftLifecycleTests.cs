@@ -62,6 +62,49 @@ public sealed class HiddenWpfHost : IDisposable
 public sealed class DraftLifecycleTests(HiddenWpfHost host)
 {
     [Fact]
+    public void TryCloseFeatureWindows_PendingTodoDraft_SavesBeforeAllowingUpdate()
+    {
+        RunWithIsolatedStore(store =>
+        {
+            var editor = new TodosWindow(store);
+            ClickButton(editor, "＋ 新建");
+            SetText(editor, "待办标题", "升级前尚未正式保存的草稿");
+
+            Assert.True(App.TryCloseFeatureWindows([editor]));
+
+            Assert.Empty(store.LoadTodos());
+            TodoItem draft = Assert.Single(store.GetSetting("TodoEditorDrafts", new Dictionary<string, TodoItem>()).Values);
+            Assert.Equal("升级前尚未正式保存的草稿", draft.Title);
+        });
+    }
+
+    [Fact]
+    public void TryCloseFeatureWindows_DraftCannotBeSaved_RejectsUpdateAndAllowsRetry()
+    {
+        RunWithIsolatedStore(store =>
+        {
+            var editor = new TodosWindow(store);
+            ClickButton(editor, "＋ 新建");
+            SetText(editor, "待办标题", "保存失败时不能丢失的草稿");
+            var followingWindow = new Window();
+            bool hasClosedFollowingWindow = false;
+            followingWindow.Closed += (_, _) => hasClosedFollowingWindow = true;
+            File.SetAttributes(store.DatabasePath, FileAttributes.ReadOnly);
+            try
+            {
+                Assert.False(App.TryCloseFeatureWindows([editor, followingWindow]));
+                Assert.False(hasClosedFollowingWindow);
+                Assert.Empty(store.GetSetting("TodoEditorDrafts", new Dictionary<string, TodoItem>()));
+            }
+            finally { File.SetAttributes(store.DatabasePath, FileAttributes.Normal); }
+
+            Assert.True(App.TryCloseFeatureWindows([editor, followingWindow]));
+            Assert.True(hasClosedFollowingWindow);
+            Assert.Equal("保存失败时不能丢失的草稿", Assert.Single(store.GetSetting("TodoEditorDrafts", new Dictionary<string, TodoItem>()).Values).Title);
+        });
+    }
+
+    [Fact]
     public void CardWindow_NoOperation_HidesStatusButActionFailureRemainsVisible()
     {
         host.Run(() =>

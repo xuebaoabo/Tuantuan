@@ -185,6 +185,80 @@ public sealed class CardContentResizeTests(HiddenWpfHost host)
         });
     }
 
+    /// <summary>版本记录和更新说明可纵向滚动，长地址与更新按钮在最小窗口仍可完整访问。</summary>
+    [Fact]
+    public void SettingsWindow_SystemUpdates_WithLongContent_KeepsAddressAndActionsReachable()
+    {
+        RunWithStore(store =>
+        {
+            store.SetSetting(AppUpdateView.SettingsKey, new AppUpdateSettings
+            {
+                ManifestUrl = "http://192.168.1.10:8080/tuantuan/releases/windows-x64/stable/latest.json"
+            });
+            using var client = new AiClient();
+            var window = new SettingsWindow(store, () => new AppSettings(), _ => { }, _ => Task.FromResult(""), _ => { },
+                ["idle"], _ => { }, ["heart"], _ => { }, client, getWindowsVoices: () => [], installUpdate: _ => { });
+            try
+            {
+                TabControl tabs = Assert.Single(Descendants(window).OfType<TabControl>());
+                tabs.SelectedIndex = 4;
+                TabItem systemPage = Assert.IsType<TabItem>(tabs.SelectedItem);
+                ScrollViewer viewport = Assert.Single(Descendants(systemPage).OfType<ScrollViewer>());
+                Expander releaseNotes = Assert.Single(Descendants(systemPage).OfType<Expander>(), expander => Equals(expander.Header, "版本记录"));
+                releaseNotes.IsExpanded = true;
+                Expander updateSource = Assert.Single(Descendants(systemPage).OfType<Expander>(), expander => AutomationProperties.GetName(expander) == "更新来源");
+                Assert.Equal("高级设置", updateSource.Header);
+                Assert.False(updateSource.IsExpanded);
+                updateSource.IsExpanded = true;
+                AppUpdateView updateView = ReadField<AppUpdateView>(window, "_updateView");
+                TextBox address = FindTextBox(systemPage, "更新信息地址");
+                TextBlock details = ReadField<TextBlock>(updateView, "_releaseDetails");
+                details.Text = "新版本 · 1.0.1\n2026-10-14\n\n改进桌宠设置与窗口布局。\n修复若干问题并完善更新体验。\n更新后保留原有备忘、待办、提醒和应用设置。";
+                details.Visibility = Visibility.Visible;
+                ReadField<TextBlock>(updateView, "_message").Text = "发现新版本，可下载后安装。现有数据和设置会保留。";
+                Button download = FindButton(systemPage, "下载更新");
+                Button install = FindButton(systemPage, "安装更新并退出");
+                download.Visibility = Visibility.Visible;
+                using var layout = new DetachedLayout(window);
+                foreach ((double width, double height, string previewName) in new[]
+                    {
+                        (window.MinWidth, window.MinHeight, "system-updates-minimum.png"),
+                        (600d, 640d, "system-updates.png"), (600d, 850d, "system-updates-expanded.png")
+                    })
+                {
+                    layout.Resize(width, height);
+                    Assert.True(viewport.ExtentHeight > viewport.ViewportHeight);
+                    Assert.True(viewport.ExtentWidth <= viewport.ViewportWidth + 1);
+                    foreach (FrameworkElement control in new FrameworkElement[]
+                        { address, FindButton(systemPage, "保存更新地址"), FindButton(systemPage, "检查更新"), download })
+                    {
+                        control.BringIntoView();
+                        layout.Update();
+                        AssertWithin(control, viewport);
+                        if (control == address && width == window.MinWidth)
+                            layout.SavePreview("system-updates-minimum-address.png");
+                    }
+                    download.Visibility = Visibility.Collapsed;
+                    install.Visibility = Visibility.Visible;
+                    layout.Update();
+                    install.BringIntoView();
+                    layout.Update();
+                    AssertWithin(install, viewport);
+                    install.Visibility = Visibility.Collapsed;
+                    download.Visibility = Visibility.Visible;
+                    layout.Update();
+                    viewport.ScrollToBottom();
+                    layout.Update();
+                    window.SelectPage("app-update");
+                    layout.Update();
+                    Assert.Equal(0, viewport.VerticalOffset);
+                    layout.SavePreview(previewName);
+                }
+            }
+            finally { window.Close(); }
+        });
+    }
+
     private static Grid ReadBody(CardWindow window) =>
         (Grid)typeof(CardWindow).GetProperty("Body", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(window)!;
 

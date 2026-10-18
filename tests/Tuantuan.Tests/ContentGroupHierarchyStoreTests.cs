@@ -187,7 +187,7 @@ public sealed class ContentGroupHierarchyStoreTests : IDisposable
         store.Initialize();
         store.Initialize();
 
-        Assert.Equal(5L, ReadScalar(path, "PRAGMA user_version;"));
+        Assert.Equal(6L, ReadScalar(path, "PRAGMA user_version;"));
         Assert.Equal(originalNoteArray, store.LoadNotes());
         Assert.Equal(originalTodoArray, store.LoadTodos());
         Assert.Equal(originalReminderArray, store.LoadReminders());
@@ -251,7 +251,7 @@ public sealed class ContentGroupHierarchyStoreTests : IDisposable
 
         Assert.Equal(sourceByteArray, File.ReadAllBytes(sourcePath));
         Assert.Equal(4L, ReadScalar(sourcePath, "PRAGMA user_version;"));
-        Assert.Equal(5L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
+        Assert.Equal(6L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
         Assert.Equal("notes-group", Assert.Single(_store.LoadNotes()).GroupId);
         Assert.All(_store.LoadTodos(), todo => Assert.Equal("todos-group", todo.GroupId));
         Assert.Empty(Directory.GetFiles(_testDirectory, ".restore-*.db"));

@@ -134,7 +134,7 @@ public sealed class DialogTests(HiddenWpfHost host)
             var dialog = new CompanionDialog(null, "恢复完成", message, "知道了", null);
             var shell = Assert.IsType<Grid>(dialog.Content);
             Assert.Equal("ResizableCardRoot", shell.Name);
-            Assert.IsType<Border>(shell.Children[0]);
+            Assert.IsType<Border>(Assert.IsType<CompanionDialogLayout>(shell.Children[0]).Content);
             dialog.Content = null;
             shell.Resources = dialog.Resources;
             shell.Measure(new Size(dialog.Width, double.PositiveInfinity));

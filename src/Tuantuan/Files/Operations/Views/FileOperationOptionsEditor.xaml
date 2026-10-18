@@ -1,0 +1,15 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.Editors.FileOperationOptionsEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="590"
+             FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" Background="{DynamicResource Files.Color.FFFDFBF7}"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <StackPanel>
+        <TextBlock x:Name="ScopeDescription" d:Text="范围：明确选择的 3 份文件&#10;动作：复制" TextWrapping="Wrap" Margin="0,3"/>
+        <TextBlock Text="遇到同名文件" Style="{StaticResource ToolPage.Description}"/><ComboBox x:Name="ConflictChoice" SelectedIndex="0" Margin="0,3,0,7"><ComboBoxItem Content="跳过（不覆盖）"/><ComboBoxItem Content="追加序号，保留两份"/></ComboBox>
+        <TextBlock x:Name="RecycleNotice" Text="文件仅移入系统回收站；无法回收时停止，不执行永久删除。关联事项仍保留，文件将标记失联。" Foreground="{DynamicResource Files.Color.FFC45145}" TextWrapping="Wrap" FontSize="12" Visibility="Collapsed"/>
+    </StackPanel>
+</UserControl>

@@ -3,6 +3,7 @@
     <Project Path="src/TactileUI.Wpf/TactileUI.Wpf.csproj" />
     <Project Path="src/TactileUI.Gallery/TactileUI.Gallery.csproj" />
     <Project Path="src/Tuantuan/Tuantuan.csproj" />
+    <Project Path="src/Tuantuan.UpdateSite/Tuantuan.UpdateSite.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Tuantuan.Tests/Tuantuan.Tests.csproj" />

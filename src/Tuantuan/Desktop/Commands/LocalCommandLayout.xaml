@@ -1,0 +1,21 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:tactile="clr-namespace:TactileUI.Wpf;assembly=TactileUI.Wpf" x:Class="Tuantuan.Desktop.LocalCommandLayout" x:ClassModifier="public" mc:Ignorable="d" d:DesignWidth="380" d:DesignHeight="250" d:Background="#FEFDFC" d:Foreground="#48545C" d:FontFamily="Microsoft YaHei UI, Segoe UI" d:FontSize="12" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <d:ResourceDictionary Source="/Tuantuan;component/Resources/Styles.xaml"/>
+                <ResourceDictionary Source="/Tuantuan;component/Desktop/Settings/SettingsLayoutStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,8" Background="Transparent">
+            <Button x:Name="CloseButton" DockPanel.Dock="Right" Content="关闭" Padding="10,4"/>
+            <TextBlock x:Name="Heading" Text="搜索已有功能与操作" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold"/>
+        </DockPanel>
+        <tactile:CommandPalette x:Name="Palette" Grid.Row="1" d:Visibility="Visible"/>
+    </Grid>
+</UserControl>

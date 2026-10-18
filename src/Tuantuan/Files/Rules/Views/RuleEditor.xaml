@@ -1,0 +1,24 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.Editors.RuleEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="590"
+             FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" Background="{DynamicResource Files.Color.FFFDFBF7}"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <StackPanel>
+        <TextBlock Text="规则名称" Style="{StaticResource ToolPage.Description}"/><TextBox x:Name="NameInput" Text="" Margin="0,3,0,7"/>
+        <TextBlock Text="来源目录（留空为全部已管理文件；自动执行必须指定目录）" Style="{StaticResource ToolPage.Description}"/><TextBox x:Name="SourceInput" Text="" Margin="0,3,0,7"/>
+        <Button x:Name="BrowseSourceButton" Content="选择来源目录" HorizontalAlignment="Left" Margin="0,3,0,7"/>
+        <TextBlock Text="条件组合" Style="{StaticResource ToolPage.Description}"/><ComboBox x:Name="MatchChoice" SelectedIndex="0" Margin="0,3,0,7"><ComboBoxItem Content="全部满足"/><ComboBoxItem Content="任一满足"/></ComboBox>
+        <TextBlock Text="匹配条件" FontSize="14" FontWeight="Bold" Margin="0,3"/>
+        <StackPanel x:Name="ConditionsPanel"/>
+        <Button x:Name="AddConditionButton" Content="＋ 添加条件" HorizontalAlignment="Left" Margin="0,3,0,7"/>
+        <TextBlock Text="执行动作（可组合一个磁盘动作与集合 / 标签）" FontSize="14" FontWeight="Bold" Margin="0,3"/>
+        <StackPanel x:Name="ActionsPanel"/>
+        <Button x:Name="AddActionButton" Content="＋ 添加动作" HorizontalAlignment="Left" Margin="0,3,0,7"/>
+        <CheckBox x:Name="EnabledCheck" Content="启用规则" IsChecked="True" Margin="0,7"/>
+        <TextBlock Text="新增与修改后的规则默认回到建议模式。自动执行需重新核对并授权来源、目标、条件和动作。" Style="{StaticResource ToolPage.Description}" TextWrapping="Wrap"/>
+    </StackPanel>
+</UserControl>

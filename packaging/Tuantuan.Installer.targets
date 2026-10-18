@@ -1,0 +1,59 @@
+<Project>
+  <Target Name="ValidateTuantuanInstallerPublishDirectory"
+          Condition="'$(TuantuanCreateInstaller)' == 'true' and '$(MSBuildProjectName)' == 'Tuantuan' and '$(DesignTimeBuild)' != 'true'">
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(Version)', '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$'))"
+           Text="团团安装包需要三段正式版本号，例如 1.0.2。" />
+    <PropertyGroup>
+      <_TuantuanWorkspaceRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..'))</_TuantuanWorkspaceRoot>
+      <_TuantuanExpectedPublishDirectory>$([System.IO.Path]::GetFullPath('$(_TuantuanWorkspaceRoot)\artifacts\visual-studio-publish\app\'))</_TuantuanExpectedPublishDirectory>
+      <_TuantuanActualPublishDirectory>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(PublishDir)\'))))</_TuantuanActualPublishDirectory>
+    </PropertyGroup>
+    <Error Condition="'$(_TuantuanActualPublishDirectory)' != '$(_TuantuanExpectedPublishDirectory)'"
+           Text="安装包发布目录必须保持为 artifacts\visual-studio-publish\app。请关闭并重新打开 VS 发布页，使用 TuantuanInstaller 配置。实际目录：$(_TuantuanActualPublishDirectory)" />
+    <Error Condition="Exists('$(_TuantuanWorkspaceRoot)\artifacts\releases\$(Version)')"
+           Text="版本 $(Version) 已有安装包，拒绝覆盖。请先递增 Tuantuan.csproj 版本号并添加 CHANGELOG.md 版本记录。" />
+  </Target>
+  <Target Name="PrepareTuantuanInstallerPublishDirectory"
+          BeforeTargets="PrepareForPublish"
+          DependsOnTargets="ValidateTuantuanInstallerPublishDirectory"
+          Condition="'$(TuantuanCreateInstaller)' == 'true' and '$(MSBuildProjectName)' == 'Tuantuan' and '$(DesignTimeBuild)' != 'true'">
+    <!-- Only this checked, absolute staging directory is cleared; each installer gets fresh publish files. -->
+    <RemoveDir Directories="$(_TuantuanExpectedPublishDirectory)" />
+  </Target>
+  <Target Name="ExcludeTuantuanInstallerDebugSymbols"
+          AfterTargets="ComputeFilesToPublish"
+          Condition="'$(TuantuanCreateInstaller)' == 'true' and '$(MSBuildProjectName)' == 'Tuantuan' and '$(DesignTimeBuild)' != 'true'">
+    <!-- Referenced projects keep their normal debug symbols; installers only copy runtime files. -->
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="CreateTuantuanInstaller"
+          AfterTargets="Publish"
+          Condition="'$(TuantuanCreateInstaller)' == 'true' and '$(MSBuildProjectName)' == 'Tuantuan' and '$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(Configuration)' != 'Release' or '$(RuntimeIdentifier)' != 'win-x64' or '$(SelfContained)' != 'true'"
+           Text="团团完整安装包需要 Release、win-x64、自包含发布；请使用 TuantuanInstaller 发布配置。" />
+    <Error Condition="'$(PublishProtocol)' == 'ClickOnce'"
+           Text="团团完整安装包使用文件夹发布和 Inno Setup，不支持 ClickOnce。" />
+    <PropertyGroup>
+      <_TuantuanWorkspaceRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..'))</_TuantuanWorkspaceRoot>
+      <!-- Avoid a nested dotnet publish/build while Visual Studio still owns this build. -->
+      <_TuantuanPublishedAppDirectory>$(_TuantuanActualPublishDirectory).</_TuantuanPublishedAppDirectory>
+      <_TuantuanWindowsPowerShellDirectory>$(SystemRoot)\System32\WindowsPowerShell\v1.0</_TuantuanWindowsPowerShellDirectory>
+    </PropertyGroup>
+    <Message Importance="High" Text="正在生成团团完整安装包（含家园和 .NET 运行时）。本步骤跳过测试；发布前请在测试资源管理器中运行全部测试。" />
+    <!-- Windows PowerShell must not load incompatible PowerShell 7 modules inherited from a parent shell. -->
+    <Exec Command="&quot;$(_TuantuanWindowsPowerShellDirectory)\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(_TuantuanWorkspaceRoot)\scripts\Publish.ps1&quot; -PublishedAppDirectory &quot;$(_TuantuanPublishedAppDirectory)&quot; -SkipTests"
+          EnvironmentVariables="PSModulePath=$(_TuantuanWindowsPowerShellDirectory)\Modules"
+          WorkingDirectory="$(_TuantuanWorkspaceRoot)" />
+    <PropertyGroup>
+      <_TuantuanInstallerOutputDirectory>$(_TuantuanActualPublishDirectory)安装包</_TuantuanInstallerOutputDirectory>
+      <_TuantuanInstallerFile>$(_TuantuanWorkspaceRoot)\artifacts\releases\$(Version)\Tuantuan-$(Version)-Setup.exe</_TuantuanInstallerFile>
+    </PropertyGroup>
+    <!-- VS Navigate opens PublishDir. Expose the finished installer there after packaging is complete. -->
+    <MakeDir Directories="$(_TuantuanInstallerOutputDirectory)" />
+    <Copy SourceFiles="$(_TuantuanInstallerFile)" DestinationFolder="$(_TuantuanInstallerOutputDirectory)" />
+    <Message Importance="High" Text="安装包已生成。点击发布页“导航”，打开“安装包”文件夹：$(_TuantuanInstallerOutputDirectory)\Tuantuan-$(Version)-Setup.exe" />
+    <Message Importance="High" Text="完整安装包和更新清单：$(_TuantuanWorkspaceRoot)\artifacts\releases\$(Version)" />
+  </Target>
+</Project>

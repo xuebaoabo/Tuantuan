@@ -1,0 +1,24 @@
+<local:FeatureView x:Class="Tuantuan.Features.ColorPaletteView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:Tuantuan.Features" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="170" d:Background="#F7FAFC" d:Foreground="#48545C" d:FontFamily="Microsoft YaHei UI, Segoe UI" d:FontSize="12" d:HorizontalContentAlignment="Stretch" d:VerticalContentAlignment="Stretch">
+    <local:FeatureView.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries><d:ResourceDictionary Source="/Tuantuan;component/Resources/Styles.xaml"/></ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </local:FeatureView.Resources>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="134"/><RowDefinition Height="12"/><RowDefinition Height="24"/></Grid.RowDefinitions>
+        <ContentControl x:Name="SaturationHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <d:ContentControl.Content>
+                <Grid Background="#5DB9F3">
+                    <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="White" Offset="0"/><GradientStop Color="#00FFFFFF" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+                    <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00000000" Offset="0"/><GradientStop Color="Black" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+                    <Ellipse Width="12" Height="12" Stroke="White" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+            </d:ContentControl.Content>
+        </ContentControl>
+        <ContentControl x:Name="HueHost" Grid.Row="2" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <d:ContentControl.Content>
+                <Border CornerRadius="4"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="Red" Offset="0"/><GradientStop Color="Yellow" Offset="0.17"/><GradientStop Color="Lime" Offset="0.33"/><GradientStop Color="Cyan" Offset="0.5"/><GradientStop Color="Blue" Offset="0.67"/><GradientStop Color="Magenta" Offset="0.83"/><GradientStop Color="Red" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+            </d:ContentControl.Content>
+        </ContentControl>
+    </Grid>
+</local:FeatureView>

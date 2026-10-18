@@ -1,0 +1,14 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:Tuantuan.Desktop" x:Class="Tuantuan.Desktop.SpeechSettingsWindowLayout" x:ClassModifier="public" mc:Ignorable="d" d:DesignWidth="540" d:DesignHeight="550" d:Background="#F5F4EF" d:Foreground="#35443D" d:FontFamily="Microsoft YaHei UI, Segoe UI" d:FontSize="12" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <d:ResourceDictionary Source="/Tuantuan;component/Resources/Styles.xaml"/>
+                <d:ResourceDictionary Source="/Tuantuan;component/Resources/SettingsStyles.xaml"/>
+                <ResourceDictionary Source="/Tuantuan;component/Desktop/Settings/SettingsLayoutStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <ContentControl x:Name="EditorHost">
+        <local:SpeechSettingsLayout/>
+    </ContentControl>
+</UserControl>

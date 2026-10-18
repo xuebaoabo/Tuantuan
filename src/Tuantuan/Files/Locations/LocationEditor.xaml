@@ -1,0 +1,23 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.Editors.LocationEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="590"
+             FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" Background="{DynamicResource Files.Color.FFFDFBF7}"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <StackPanel>
+        <TextBlock Text="目录路径" Style="{StaticResource ToolPage.Description}"/><TextBox x:Name="PathInput" Text="" Margin="0,3,0,7"/>
+        <CheckBox x:Name="MetadataCheck" Content="索引文件名、路径、大小和时间" IsChecked="False" Margin="0,7"/>
+        <CheckBox x:Name="ChildrenCheck" Content="包含子目录（不越过目录链接）" IsChecked="False" Margin="0,7"/>
+        <CheckBox x:Name="MonitorCheck" Content="监控后续变化" IsChecked="False" Margin="0,7"/>
+        <CheckBox x:Name="InboxCheck" Content="后续新增文件进入待整理（首扫历史文件不进入）" IsChecked="False" Margin="0,7"/>
+        <CheckBox x:Name="ContentCheck" Content="允许本地读取正文以供搜索与规则判断" IsChecked="False" Margin="0,7"/>
+        <CheckBox x:Name="ManualCheck" Content="允许预览确认后的手动移动、复制、改名和回收" IsChecked="False" Margin="0,7"/>
+        <CheckBox x:Name="AutomaticCheck" Content="允许已另行授权的规则自动整理此目录" IsChecked="False" Margin="0,7"/>
+        <TextBlock Text="不索引的模式（分号分隔）" Style="{StaticResource ToolPage.Description}"/><TextBox x:Name="ExcludedInput" Text="" Margin="0,3,0,7"/>
+        <TextBlock Text="可索引但不自动整理的模式（分号分隔）" Style="{StaticResource ToolPage.Description}"/><TextBox x:Name="AutoExcludedInput" Text="" Margin="0,3,0,7"/>
+        <TextBlock Text="正文与自动整理是独立授权。系统、应用及团团自身路径仍受默认保护。移除目录或关闭授权后停止派发相关任务。" Style="{StaticResource ToolPage.Description}" TextWrapping="Wrap"/>
+    </StackPanel>
+</UserControl>

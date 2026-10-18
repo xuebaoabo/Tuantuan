@@ -1,0 +1,29 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.HistoryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="720"
+             FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" Background="{DynamicResource Files.Color.FFFDFBF7}"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="12">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+            <StackPanel Margin="0,0,0,18">
+                <TextBlock x:Name="Heading" Style="{StaticResource ToolPage.Title}" Text="操作记录"/>
+                <TextBlock Style="{StaticResource ToolPage.Description}" Text="每次整理都有迹可循，文件的去向一目了然。"/>
+            </StackPanel>
+            <TextBox x:Name="SearchInput" ToolTip="搜索原路径、目标路径或错误原因" Margin="0,3,0,7" d:Text="设备协议"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <Button x:Name="PreviousButton" Content="上一页记录" Margin="0,0,6,0"/>
+                <TextBlock x:Name="PageLabel" Text="第 1 页 · 每页 200 条日志" Style="{StaticResource ToolPage.Description}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <Button x:Name="NextButton" Content="下一页记录"/>
+            </StackPanel>
+            <StackPanel x:Name="RecycleNotice" Visibility="Collapsed">
+                <TextBlock Text="系统回收站负责恢复回收的文件。恢复后可补扫或重新定位原身份。移入回收站不等于磁盘空间已经释放。" Style="{StaticResource ToolPage.Description}" TextWrapping="Wrap"/>
+                <Button x:Name="OpenRecycleButton" Content="打开系统回收站" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+            </StackPanel>
+            <StackPanel x:Name="RecordCards"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -279,7 +279,8 @@ public sealed class SpeechSettingsWindowTests(HiddenWpfHost host)
                 frame.UpdateLayout();
 
                 Grid body = Assert.IsType<Grid>(window.Editor.Content);
-                DockPanel layout = Assert.IsType<DockPanel>(Assert.Single(body.Children.Cast<UIElement>()));
+                SpeechSettingsLayout editorView = Assert.IsType<SpeechSettingsLayout>(Assert.Single(body.Children.Cast<UIElement>()));
+                DockPanel layout = Assert.IsType<DockPanel>(editorView.Content);
                 ScrollViewer scroll = Assert.Single(layout.Children.OfType<ScrollViewer>());
                 ScrollContentPresenter viewport = Assert.IsType<ScrollContentPresenter>(scroll.Template.FindName("PART_ScrollContentPresenter", scroll));
                 Rect viewportBounds = viewport.TransformToAncestor(scroll).TransformBounds(new Rect(viewport.RenderSize));

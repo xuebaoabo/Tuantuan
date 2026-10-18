@@ -1,0 +1,77 @@
+{
+  "source": "https://github.com/google/fonts",
+  "retrieved": "2026-10-15",
+  "transformation": "fontTools 4.67.0 varLib.instancer; static wght instances; full original glyph coverage; no subsetting",
+  "fonts": [
+    {
+      "filename": "PlusJakartaSans-Medium.ttf",
+      "weight": 500,
+      "family": "Plus Jakarta Sans",
+      "style": "Medium",
+      "glyphs": 1188,
+      "characters": 721,
+      "bytes": 96600,
+      "sha256": "b57f57c8a66edf7aecf9ff820731d1b17cf316732dfba41d001c34c87ff492ce"
+    },
+    {
+      "filename": "PlusJakartaSans-SemiBold.ttf",
+      "weight": 600,
+      "family": "Plus Jakarta Sans",
+      "style": "SemiBold",
+      "glyphs": 1188,
+      "characters": 721,
+      "bytes": 96596,
+      "sha256": "295fad3e9c809e0e7b49da0bfe900762188b91128a25d144966363911d65b794"
+    },
+    {
+      "filename": "PlusJakartaSans-Bold.ttf",
+      "weight": 700,
+      "family": "Plus Jakarta Sans",
+      "style": "Bold",
+      "glyphs": 1188,
+      "characters": 721,
+      "bytes": 96468,
+      "sha256": "ec91d7241d4580fdf5c1f606549114cb903d2e088d2e5564a16afd84a8842307"
+    },
+    {
+      "filename": "NotoSansSC-Regular.ttf",
+      "weight": 400,
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "glyphs": 31036,
+      "characters": 30890,
+      "bytes": 10595876,
+      "sha256": "26305be85f5378dc7d53f3dfa6c852a7e46621b226423400c1821aca9fc01c41"
+    },
+    {
+      "filename": "NotoSansSC-Medium.ttf",
+      "weight": 500,
+      "family": "Noto Sans SC",
+      "style": "Medium",
+      "glyphs": 31036,
+      "characters": 30890,
+      "bytes": 10589080,
+      "sha256": "4f51884f1f441e767c55e6dcf028e10a8888174d9bcf52c59edd7495d640cf7d"
+    },
+    {
+      "filename": "NotoSansSC-SemiBold.ttf",
+      "weight": 600,
+      "family": "Noto Sans SC",
+      "style": "SemiBold",
+      "glyphs": 31036,
+      "characters": 30890,
+      "bytes": 10585568,
+      "sha256": "23e2641a959af0f133b2d0f755b7ecff829d6f3dce6920ea491c48163ff818f1"
+    },
+    {
+      "filename": "NotoSansSC-Bold.ttf",
+      "weight": 700,
+      "family": "Noto Sans SC",
+      "style": "Bold",
+      "glyphs": 31036,
+      "characters": 30890,
+      "bytes": 10585400,
+      "sha256": "8c347cbab488be9cda57350887e4d0d6d0f4ffd533aa5d6a3bfdae249b5da880"
+    }
+  ]
+}

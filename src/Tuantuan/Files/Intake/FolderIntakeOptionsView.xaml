@@ -1,0 +1,22 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" x:Class="Tuantuan.Files.Views.FolderIntakeOptionsView" x:ClassModifier="public" mc:Ignorable="d" d:DesignWidth="530" d:DesignHeight="500"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/FileVisuals.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="FieldLabel" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,5,0,5"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="{DynamicResource Files.Color.FF7A655B}"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <StackPanel>
+        <TextBlock x:Name="SelectedPaths" Style="{StaticResource FieldLabel}"/>
+        <CheckBox x:Name="IncludeSubdirectories" Content="包含子文件夹中的文件" IsChecked="True" Margin="0,7"/>
+        <CheckBox x:Name="ClassifyByFolder" Content="按文件夹自动归入对应收纳集合" IsChecked="True" Margin="0,7"/>
+        <TextBlock Text="引用收纳，原件留在原位置；本次收纳不启用目录监控。" Style="{StaticResource FieldLabel}"/>
+    </StackPanel>
+</UserControl>

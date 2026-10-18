@@ -1,0 +1,35 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.RuleCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="940" FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="12">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <Border Style="{StaticResource ToolPage.Card}">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,16">
+                <StackPanel x:Name="ActionButtons" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"/>
+                <Border Width="40" Height="40" CornerRadius="{DynamicResource Files.Radius.12}" Background="{DynamicResource Files.Color.FFFCEBD8}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="1" Margin="0,0,12,0" DockPanel.Dock="Left"><ContentControl x:Name="RuleIcon" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <StackPanel VerticalAlignment="Center">
+                    <DockPanel>
+                        <Border x:Name="HitBadge" DockPanel.Dock="Right" CornerRadius="{DynamicResource Files.Radius.8}" Background="{DynamicResource Files.Color.FFFAF7F0}" Padding="8,3" Margin="8,0,0,0"><TextBlock x:Name="HitCount" Text="正在计算" d:Text="命中 12 份" FontSize="11" Foreground="{DynamicResource Files.Color.FF7A655B}"/></Border>
+                        <TextBlock x:Name="RuleTitle" d:Text="自动整理报销资料" FontSize="14" FontWeight="Bold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Files.Color.FF2C221E}"/>
+                    </DockPanel>
+                    <TextBlock x:Name="ConflictDescription" Text="冲突默认跳过 · 不覆盖同名文件" Style="{StaticResource ToolPage.Description}" FontSize="11"/>
+                    <TextBlock x:Name="DisabledNotice" Text="已停用" FontSize="11" Foreground="{DynamicResource Files.Color.FF7A655B}" Visibility="Collapsed"/>
+                </StackPanel>
+            </DockPanel>
+            <Border Padding="13" Background="{DynamicResource Files.Color.FFFDFBF7}" BorderBrush="{DynamicResource Files.Color.FFF3ECE0}" BorderThickness="1" CornerRadius="{DynamicResource Files.Radius.12}">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width=".45*"/><ColumnDefinition Width="3*"/><ColumnDefinition Width=".45*"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+                    <Border Padding="10,8" Background="{DynamicResource Files.Color.FFFFFFFF}" CornerRadius="{DynamicResource Files.Radius.8}" BorderBrush="{DynamicResource Files.Color.FFF3ECE0}" BorderThickness="1"><StackPanel><TextBlock Text="监控来源目录" FontSize="10" Foreground="{DynamicResource Files.Color.FF7A655B}"/><TextBlock x:Name="SourceValue" Text="全部已管理文件" TextTrimming="CharacterEllipsis" FontSize="11"/></StackPanel></Border>
+                    <TextBlock Grid.Column="1" Text="→" Foreground="{DynamicResource Files.Color.FFBF5B1D}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Grid.Column="2" Padding="10,8" Background="{DynamicResource Files.Color.FFFFFFFF}" CornerRadius="{DynamicResource Files.Radius.8}" BorderBrush="{DynamicResource Files.Color.FFF3ECE0}" BorderThickness="1"><StackPanel><TextBlock x:Name="ConditionLabel" Text="当满足匹配条件" FontSize="10" Foreground="{DynamicResource Files.Color.FF7A655B}"/><TextBlock x:Name="ConditionValue" d:Text="名称包含「报销」" TextTrimming="CharacterEllipsis" FontSize="11"/></StackPanel></Border>
+                    <TextBlock Grid.Column="3" Text="→" Foreground="{DynamicResource Files.Color.FFBF5B1D}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Grid.Column="4" Padding="10,8" Background="{DynamicResource Files.Color.FFFFF7F0}" CornerRadius="{DynamicResource Files.Radius.8}" BorderBrush="{DynamicResource Files.Color.FFFAD3B0}" BorderThickness="1"><StackPanel><TextBlock Text="归档至目标位置" FontSize="10" Foreground="{DynamicResource Files.Color.FFBF5B1D}"/><TextBlock x:Name="TargetValue" d:Text="加入「待报销」" TextTrimming="CharacterEllipsis" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource Files.Color.FFBF5B1D}"/></StackPanel></Border>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </Border>
+</UserControl>

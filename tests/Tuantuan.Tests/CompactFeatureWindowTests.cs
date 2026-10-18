@@ -21,7 +21,7 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
     [InlineData("notes", "备忘")]
     [InlineData("todos", "待办")]
     [InlineData("reminders", "提醒")]
-    public void Constructor_EmptyStore_ShowsOnlyCompactListAndExpand(string feature, string title)
+    public void Constructor_EmptyStore_ShowsSmallCardWithFullPageActionInMenu(string feature, string title)
     {
         RunWithStore(store =>
         {
@@ -29,21 +29,160 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
             var window = new CompactFeatureWindow(store, feature, () => expansionCount++);
             try
             {
-                Assert.Equal(feature == "reminders" ? 300 : 420, window.Width);
-                Assert.Equal(300, window.Height);
-                Assert.Equal(feature == "reminders" ? 260 : 380, window.MinWidth);
-                Assert.Equal(200, window.MinHeight);
+                Assert.Equal(300, window.Width);
+                Assert.InRange(window.Height, 56, 100);
+                Assert.Equal(260, window.MinWidth);
+                Assert.True(window.MinHeight <= window.Height);
+                Assert.False(window.ShowInTaskbar);
                 Assert.Empty(Descendants(window).OfType<TextBox>());
                 Assert.Empty(Descendants(window).OfType<DatePicker>());
                 AssertGroupTree(window, feature);
+                Assert.All(Descendants(window).OfType<ContentGroupBar>(), groups => Assert.Equal(Visibility.Collapsed, groups.Visibility));
+                FindNamedButton(window, $"收起{title}卡片");
                 Assert.Contains(Descendants(window).OfType<TextBlock>(), text => text.Text == $"还没有{title}。");
                 Assert.Equal(Visibility.Collapsed, Assert.Single(Descendants(window).OfType<Image>(), image => image.Name == "CardPetDecoration").Visibility);
-                Button expand = Assert.Single(Descendants(window).OfType<Button>(), button => Equals(button.Content, "展开"));
-                expand.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.DoesNotContain(Descendants(window).OfType<Button>(), button => Equals(button.Content, "展开"));
+                AssertSummary(window, 0, title);
+                MenuItem expand = FindFullPageMenu(window, title);
+                expand.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
                 Assert.Equal(1, expansionCount);
                 Assert.Empty(store.LoadNotes());
                 Assert.Empty(store.LoadTodos());
                 Assert.Empty(store.LoadReminders());
+                Assert.Equal(IntPtr.Zero, new WindowInteropHelper(window).Handle);
+            }
+            finally { window.Close(); }
+        });
+    }
+
+    [Theory]
+    [InlineData("notes", "备忘")]
+    [InlineData("todos", "待办")]
+    [InlineData("reminders", "提醒")]
+    public void CompactList_CollapseRefreshAndExpand_KeepsAllRecordsAndUpdatesSummary(string feature, string title)
+    {
+        RunWithStore(store =>
+        {
+            for (int index = 1; index <= 5; index++) SavePreviewRecord(store, feature, $"内容 {index}");
+            int editorExpansionCount = 0;
+            var window = new CompactFeatureWindow(store, feature, () => editorExpansionCount++);
+            try
+            {
+                Assert.Equal(5, RecordTitles(window, feature).Count);
+                double expandedHeight = window.Height;
+                Assert.InRange(expandedHeight, 100, 280);
+                AssertSummary(window, 5, title);
+
+                FindNamedButton(window, $"收起{title}卡片").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(5, RecordTitles(window, feature).Count);
+                double collapsedHeight = window.Height;
+                Assert.True(collapsedHeight < expandedHeight);
+                Assert.Equal(Visibility.Collapsed, Assert.Single(Descendants(window).OfType<ScrollViewer>()).Visibility);
+                Assert.Equal(0, editorExpansionCount);
+
+                SavePreviewRecord(store, feature, "收起时新增");
+                DrainPendingRefresh();
+                Assert.Equal(6, RecordTitles(window, feature).Count);
+                Assert.Contains("收起时新增", RecordTitles(window, feature));
+                Assert.Equal(collapsedHeight, window.Height);
+                AssertSummary(window, 6, title);
+
+                FindNamedButton(window, $"展开{title}卡片").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(6, RecordTitles(window, feature).Count);
+                Assert.True(window.Height > collapsedHeight);
+                Assert.Equal(Visibility.Visible, Assert.Single(Descendants(window).OfType<ScrollViewer>()).Visibility);
+
+                SavePreviewRecord(store, feature, "展开时新增");
+                DrainPendingRefresh();
+                Assert.Equal(7, RecordTitles(window, feature).Count);
+                Assert.Contains("展开时新增", RecordTitles(window, feature));
+                AssertSummary(window, 7, title);
+                Assert.Equal(0, editorExpansionCount);
+                Assert.False(window.ShowInTaskbar);
+            }
+            finally { window.Close(); }
+        });
+    }
+
+    [Theory]
+    [InlineData("notes")]
+    [InlineData("todos")]
+    public void GroupToggle_SelectThenHide_PreservesFilterAndRestoresCompactWidth(string feature)
+    {
+        RunWithStore(store =>
+        {
+            ContentGroupKind kind = feature == "notes" ? ContentGroupKind.Notes : ContentGroupKind.Todos;
+            ContentGroup selected = store.CreateGroup(kind, "当前分组");
+            ContentGroup other = store.CreateGroup(kind, "另一分组");
+            SaveGroupRecord(store, feature, "当前分组内容", selected.Id);
+            SaveGroupRecord(store, feature, "其他分组内容", other.Id);
+            var window = new CompactFeatureWindow(store, feature, () => { });
+            try
+            {
+                ContentGroupBar groups = Assert.Single(Descendants(window).OfType<ContentGroupBar>());
+                Assert.Equal(Visibility.Collapsed, groups.Visibility);
+                double compactWidth = window.Width;
+                FindNamedButton(window, "展开分组").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(Visibility.Visible, groups.Visibility);
+                Assert.True(window.Width > compactWidth);
+                groups.SelectGroup(selected.Id);
+                Assert.Equal("当前分组内容", Assert.Single(RecordTitles(window, feature)));
+
+                FindNamedButton(window, "收起分组").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(Visibility.Collapsed, groups.Visibility);
+                Assert.Equal(compactWidth, window.Width);
+                Assert.Equal("当前分组内容", Assert.Single(RecordTitles(window, feature)));
+                SaveGroupRecord(store, feature, "当前分组新增", selected.Id);
+                DrainPendingRefresh();
+                Assert.Equal(2, RecordTitles(window, feature).Count);
+                Assert.DoesNotContain("其他分组内容", RecordTitles(window, feature));
+
+                FindNamedButton(window, "展开分组").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(Visibility.Visible, groups.Visibility);
+                Assert.Equal(selected.Id, groups.NewItemGroupId);
+                Assert.False(groups.MatchesGroup(other.Id));
+
+                string title = FeatureTitle(feature);
+                FindNamedButton(window, $"收起{title}卡片").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(Visibility.Collapsed, groups.Visibility);
+                Assert.Equal(compactWidth, window.Width);
+                Assert.Equal(2, RecordTitles(window, feature).Count);
+                Assert.Equal(selected.Id, groups.NewItemGroupId);
+                FindNamedButton(window, $"展开{title}卡片").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(2, RecordTitles(window, feature).Count);
+            }
+            finally { window.Close(); }
+        });
+    }
+
+    [Fact]
+    public void Todos_ResizeThenRefreshAndCollapse_PreservesUserSizeWhenExpanded()
+    {
+        RunWithStore(store =>
+        {
+            var todo = new TodoItem { Title = "保留我的卡片尺寸" };
+            store.SaveTodo(todo);
+            var window = new CompactFeatureWindow(store, "todos", () => { });
+            try
+            {
+                CardResizeBehavior.Attach(window).BeginResize();
+                window.Width = 400;
+                window.Height = 340;
+                SelectStatus(window, todo.Title, TodoStatus.InProgress);
+                DrainPendingRefresh();
+                Assert.Equal(400, window.Width);
+                Assert.Equal(340, window.Height);
+
+                FindNamedButton(window, "收起待办卡片").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                double collapsedHeight = window.Height;
+                Assert.True(collapsedHeight < 340);
+                SavePreviewRecord(store, "todos", "收起时收到的新待办");
+                DrainPendingRefresh();
+                Assert.Equal(collapsedHeight, window.Height);
+                FindNamedButton(window, "展开待办卡片").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(2, RecordTitles(window, "todos").Count);
+                Assert.Equal(400, window.Width);
+                Assert.Equal(340, window.Height);
                 Assert.Equal(IntPtr.Zero, new WindowInteropHelper(window).Handle);
             }
             finally { window.Close(); }
@@ -109,7 +248,7 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
                 Assert.False(Assert.Single(store.LoadReminders()).IsEnabled);
                 Assert.Equal(1, celebrationCount);
                 Assert.Contains(Descendants(window).OfType<TextBlock>(), text => text.Text == "01.02 14:35:12");
-                Assert.Equal("已完成 ▾", FindStatusButton(window, todo.Title).Content);
+                AssertSelectedStatus(window, todo.Title, TodoStatus.Completed);
 
                 CheckBox undoComplete = Assert.Single(Descendants(window).OfType<CheckBox>());
                 undoComplete.IsChecked = false;
@@ -157,7 +296,7 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
             var window = new CompactFeatureWindow(store, "todos", () => { }, () => celebrationCount++);
             try
             {
-                Assert.Equal("未开始 ▾", FindStatusButton(window, todo.Title).Content);
+                AssertSelectedStatus(window, todo.Title, TodoStatus.NotStarted);
                 SelectStatus(window, todo.Title, TodoStatus.InProgress);
                 DrainPendingRefresh();
                 TodoItem ongoing = Assert.Single(store.LoadTodos());
@@ -167,14 +306,14 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
                 Assert.Equal(todo.Details, ongoing.Details);
                 Assert.Equal(todo.Priority, ongoing.Priority);
                 Assert.True(Assert.Single(store.LoadReminders()).IsEnabled);
-                Assert.Equal("进行中 ▾", FindStatusButton(window, todo.Title).Content);
+                AssertSelectedStatus(window, todo.Title, TodoStatus.InProgress);
                 Assert.Equal(0, celebrationCount);
 
                 SelectStatus(window, todo.Title, TodoStatus.NotStarted);
                 DrainPendingRefresh();
                 Assert.Equal(TodoStatus.NotStarted, Assert.Single(store.LoadTodos()).Status);
                 Assert.True(Assert.Single(store.LoadReminders()).IsEnabled);
-                Assert.Equal("未开始 ▾", FindStatusButton(window, todo.Title).Content);
+                AssertSelectedStatus(window, todo.Title, TodoStatus.NotStarted);
 
                 SelectStatus(window, todo.Title, TodoStatus.Completed);
                 DrainPendingRefresh();
@@ -182,7 +321,7 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
                 Assert.Equal(TodoStatus.Completed, completed.Status);
                 Assert.False(completed.IsInProgress);
                 Assert.False(Assert.Single(store.LoadReminders()).IsEnabled);
-                Assert.Equal("已完成 ▾", FindStatusButton(window, todo.Title).Content);
+                AssertSelectedStatus(window, todo.Title, TodoStatus.Completed);
                 Assert.Equal(1, celebrationCount);
 
                 SelectStatus(window, todo.Title, TodoStatus.InProgress);
@@ -198,7 +337,7 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
                 try
                 {
                     Assert.Equal(TodoStatus.InProgress, Assert.Single(reopenedStore.LoadTodos()).Status);
-                    Assert.Equal("进行中 ▾", FindStatusButton(reopened, todo.Title).Content);
+                    AssertSelectedStatus(reopened, todo.Title, TodoStatus.InProgress);
                     Assert.False(Assert.Single(reopenedStore.LoadReminders()).IsEnabled);
                     Assert.Equal(IntPtr.Zero, new WindowInteropHelper(reopened).Handle);
                 }
@@ -221,17 +360,18 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
             var window = new CompactFeatureWindow(store, "todos", () => { });
             try
             {
-                Button statusButton = FindStatusButton(window, todo.Title);
-                ContextMenu menu = Assert.IsType<ContextMenu>(statusButton.ContextMenu);
+                Button titleButton = FindRecordButton(window, "todos", todo.Title);
+                ContextMenu menu = Assert.IsType<ContextMenu>(titleButton.ContextMenu);
                 menu.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));
-                MenuItem selected = Assert.Single(menu.Items.Cast<MenuItem>(), item => Equals(item.Tag, TodoStatus.InProgress));
+                MenuItem statusMenu = FindStatusMenu(window, todo.Title);
+                MenuItem selected = Assert.Single(statusMenu.Items.Cast<MenuItem>(), item => Equals(item.Tag, TodoStatus.InProgress));
                 Assert.True(selected.IsChecked);
                 Assert.False(selected.IsEnabled);
-                Assert.Equal(new[] { "未开始", "进行中", "已完成" }, menu.Items.Cast<MenuItem>().Select(item => item.Header));
+                Assert.Equal(new[] { "未开始", "进行中", "已完成" }, statusMenu.Items.Cast<MenuItem>().Select(item => item.Header));
                 menu.RaiseEvent(new RoutedEventArgs(ContextMenu.ClosedEvent));
                 DrainPendingRefresh();
                 Assert.Equal(original, Assert.Single(store.LoadTodos()));
-                Assert.Equal("进行中 ▾", statusButton.Content);
+                AssertSelectedStatus(window, todo.Title, TodoStatus.InProgress);
                 Assert.Equal(0, changes);
                 Assert.False(menu.IsOpen);
                 Assert.Equal(IntPtr.Zero, new WindowInteropHelper(window).Handle);
@@ -241,7 +381,7 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
     }
 
     [Fact]
-    public void Todos_DeletedBeforeStatusSelection_DoesNotResurrectOrReplaceLabelWithRequestedStatus()
+    public void Todos_DeletedBeforeStatusSelection_DoesNotResurrectOrChangeSelectedStatus()
     {
         RunWithStore(store =>
         {
@@ -251,17 +391,17 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
             var window = new CompactFeatureWindow(store, "todos", () => { }, () => celebrationCount++);
             try
             {
-                Button originalButton = FindStatusButton(window, todo.Title);
+                MenuItem originalMenu = FindStatusMenu(window, todo.Title);
                 store.DeleteTodo(todo.Id);
-                MenuItem completed = Assert.Single(originalButton.ContextMenu.Items.Cast<MenuItem>(), item => Equals(item.Tag, TodoStatus.Completed));
+                MenuItem completed = Assert.Single(originalMenu.Items.Cast<MenuItem>(), item => Equals(item.Tag, TodoStatus.Completed));
                 completed.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
                 Assert.Empty(store.LoadTodos());
-                Assert.Equal("进行中 ▾", originalButton.Content);
+                Assert.Equal(TodoStatus.InProgress, Assert.Single(originalMenu.Items.Cast<MenuItem>(), item => item.IsChecked).Tag);
                 Assert.Equal(0, celebrationCount);
                 Assert.Contains(Descendants(window).OfType<TextBlock>(), text => text.Text.Contains("更新待办状态失败", StringComparison.Ordinal));
                 DrainPendingRefresh();
                 Assert.Empty(store.LoadTodos());
-                Assert.DoesNotContain(Descendants(window).OfType<Button>(), button => AutomationProperties.GetName(button) == "待办状态：" + todo.Title);
+                Assert.Empty(RecordTitles(window, "todos"));
             }
             finally { window.Close(); }
         });
@@ -385,7 +525,7 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
                     Assert.Equal(3, store.LoadTodos().Count);
                 }
                 Button row = FindRecordButton(window, feature, "保留所有内容");
-                MenuItem move = Assert.Single(row.ContextMenu.Items.Cast<MenuItem>());
+                MenuItem move = Assert.Single(row.ContextMenu.Items.OfType<MenuItem>(), item => Equals(item.Header, "移动到分组"));
                 Assert.DoesNotContain(move.Items.Cast<MenuItem>(), item => Equals(item.Tag, deleted.Id));
             }
             finally { window.Close(); }
@@ -473,7 +613,7 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
     [InlineData("todos", "dark")]
     [InlineData("reminders", "light")]
     [InlineData("reminders", "dark")]
-    public void CompactLists_ThemesAndMinimumSize_RenderWithScrollingAndNoEditorClutter(string feature, string skinId)
+    public void CompactLists_ThemesAndMinimumSize_RenderAllRecordsCollapsedHeaderAndGroupLayouts(string feature, string skinId)
     {
         RunWithStore(store =>
         {
@@ -497,14 +637,85 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
             {
                 if (feature is "notes" or "todos")
                     Assert.Single(Descendants(window).OfType<ContentGroupBar>()).SelectGroup(feature == "notes" ? noteRoot.Id : todoRoot.Id);
-                RenderPreview(window, $"{feature}-{skinId}.png");
+                Assert.Equal(8, RecordTitles(window, feature).Count);
+                RenderPreview(window, $"{feature}-{skinId}.png", shouldScroll: true);
+                string title = FeatureTitle(feature);
+                double expandedHeight = window.Height;
+                FindNamedButton(window, $"收起{title}卡片").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.True(window.Height < expandedHeight);
+                RenderPreview(window, $"{feature}-{skinId}-collapsed.png", shouldScroll: false, isCollapsed: true);
+                FindNamedButton(window, $"展开{title}卡片").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(8, RecordTitles(window, feature).Count);
+                RenderPreview(window, $"{feature}-{skinId}-expanded.png", shouldScroll: true);
+                if (feature is "notes" or "todos")
+                {
+                    FindNamedButton(window, "展开分组").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    RenderPreview(window, $"{feature}-{skinId}-groups.png", shouldScroll: true);
+                    FindNamedButton(window, "收起分组").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                }
                 window.Width = window.MinWidth;
                 window.Height = window.MinHeight;
-                RenderPreview(window, $"{feature}-{skinId}-minimum.png");
+                RenderPreview(window, $"{feature}-{skinId}-minimum.png", shouldScroll: true);
                 Assert.Empty(Descendants(window).OfType<TextBox>());
                 AssertGroupTree(window, feature);
                 Assert.False(window.IsVisible);
                 Assert.Equal(IntPtr.Zero, new WindowInteropHelper(window).Handle);
+            }
+            finally
+            {
+                window.Close();
+                SystemSkin.Apply(Application.Current, "light");
+            }
+        });
+    }
+
+    [Theory]
+    [InlineData("light")]
+    [InlineData("dark")]
+    public void Todos_TwoDesktopRecords_ShowSingleLineContentAndActionsInMenus(string skinId)
+    {
+        RunWithStore(store =>
+        {
+            var pending = new TodoItem { Title = "出重构方案", DueDate = new DateOnly(2036, 10, 14) };
+            var completed = new TodoItem { Title = "接入04b雷达", DueDate = new DateOnly(2036, 10, 8), IsCompleted = true };
+            store.SaveTodo(pending);
+            store.SaveTodo(completed);
+            int editorExpansionCount = 0;
+            SystemSkin.Apply(Application.Current, skinId);
+            var window = new CompactFeatureWindow(store, "todos", () => editorExpansionCount++);
+            try
+            {
+                Assert.InRange(window.Height, 80, 140);
+                AssertSummary(window, 2, "待办");
+                Assert.Equal(2, RecordTitles(window, "todos").Count);
+                Assert.Equal(2, Descendants(window).OfType<CheckBox>().Count());
+                Assert.DoesNotContain(Descendants(window).OfType<TextBlock>(), text => text.Text is "2 条待办" or "未开始" or "已完成" or "无到期日");
+                Assert.DoesNotContain(Descendants(window).OfType<Button>(), button =>
+                    AutomationProperties.GetName(button).StartsWith("待办状态：", StringComparison.Ordinal)
+                    || Equals(button.Content, "展开")
+                    || AutomationProperties.GetName(button).StartsWith("搜索功能与操作", StringComparison.Ordinal)
+                    || AutomationProperties.GetName(button) is "关闭卡片" or "固定在最前");
+                ContextMenu more = Assert.IsType<ContextMenu>(FindNamedButton(window, "更多操作").ContextMenu);
+                Assert.Contains(more.Items.OfType<MenuItem>(), item => Equals(item.Header, "搜索功能与操作"));
+                Assert.Contains(more.Items.OfType<MenuItem>(), item => Equals(item.Header, "关闭卡片"));
+                Assert.Contains(more.Items.OfType<MenuItem>(), item => Equals(item.Header, "固定在最前") && item.IsCheckable);
+                FindFullPageMenu(window, "待办").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                FindRecordButton(window, "todos", pending.Title).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(2, editorExpansionCount);
+                AssertSelectedStatus(window, completed.Title, TodoStatus.Completed);
+                RenderPreview(window, $"todos-{skinId}-desktop-two-records.png", shouldScroll: false);
+
+                SelectStatus(window, pending.Title, TodoStatus.InProgress);
+                DrainPendingRefresh();
+                Assert.Equal(TodoStatus.InProgress, store.LoadTodos().Single(todo => todo.Id == pending.Id).Status);
+                AssertSelectedStatus(window, pending.Title, TodoStatus.InProgress);
+                Assert.Equal(2, RecordTitles(window, "todos").Count);
+
+                store.SaveTodo(pending with { DueDate = null });
+                DrainPendingRefresh();
+                Assert.DoesNotContain(Descendants(window).OfType<TextBlock>(), text => text.Text is "10.14" or "无到期日");
+                Assert.False(window.IsVisible);
+                Assert.False(window.ShowInTaskbar);
             }
             finally
             {
@@ -531,11 +742,40 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
         else store.SaveTodo(new TodoItem { Title = title, Details = "保留说明", IsInProgress = true, Priority = 2, GroupId = groupId });
     }
 
+    private static void SavePreviewRecord(DataStore store, string feature, string title)
+    {
+        if (feature == "reminders") store.SaveReminder(new Reminder { Title = title, DueUtc = DateTimeOffset.UtcNow.AddDays(1) });
+        else SaveGroupRecord(store, feature, title, null);
+    }
+
     private static string? ReadGroupId(DataStore store, string feature, string title) => feature == "notes"
         ? store.LoadNotes().Single(note => note.Title == title).GroupId
         : store.LoadTodos().Single(todo => todo.Title == title).GroupId;
 
-    private static string RecordPrefix(string feature) => feature == "notes" ? "展开备忘：" : "展开待办：";
+    private static string FeatureTitle(string feature) => feature switch
+    {
+        "notes" => "备忘", "todos" => "待办", "reminders" => "提醒",
+        _ => throw new ArgumentException("未识别的简洁卡片。", nameof(feature))
+    };
+
+    private static string RecordPrefix(string feature) => $"展开{FeatureTitle(feature)}：";
+
+    private static Button FindNamedButton(DependencyObject parent, string name) =>
+        Assert.Single(Descendants(parent).OfType<Button>(), button => AutomationProperties.GetName(button) == name);
+
+    private static void AssertSummary(DependencyObject parent, int count, string title)
+    {
+        TextBlock summary = Assert.Single(Descendants(parent).OfType<TextBlock>(), text => AutomationProperties.GetName(text) == "卡片摘要");
+        Assert.Equal(count.ToString(System.Globalization.CultureInfo.InvariantCulture), summary.Text);
+        Assert.Equal($"{count} 条{title}", summary.ToolTip);
+    }
+
+    private static MenuItem FindFullPageMenu(DependencyObject parent, string title)
+    {
+        ContextMenu menu = Assert.IsType<ContextMenu>(FindNamedButton(parent, "更多操作").ContextMenu);
+        return Assert.Single(menu.Items.OfType<MenuItem>(), item =>
+            Equals(item.Header, "打开完整页面") && AutomationProperties.GetName(item) == $"展开{title}完整页面");
+    }
 
     private static IReadOnlyList<string> RecordTitles(DependencyObject parent, string feature) => Descendants(parent).OfType<Button>()
         .Select(AutomationProperties.GetName).Where(name => name.StartsWith(RecordPrefix(feature), StringComparison.Ordinal))
@@ -547,7 +787,7 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
     private static void MoveFromRow(DependencyObject parent, string feature, string title, string? destination)
     {
         ContextMenu context = FindRecordButton(parent, feature, title).ContextMenu;
-        MenuItem move = Assert.Single(context.Items.Cast<MenuItem>());
+        MenuItem move = Assert.Single(context.Items.OfType<MenuItem>(), item => Equals(item.Header, "移动到分组"));
         MenuItem choice = Assert.Single(MenuItems(move), item => item.IsCheckable && Equals(item.Tag, destination));
         choice.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
     }
@@ -561,13 +801,22 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
         }
     }
 
-    private static Button FindStatusButton(DependencyObject parent, string title) =>
-        Assert.Single(Descendants(parent).OfType<Button>(), button => AutomationProperties.GetName(button) == "待办状态：" + title);
+    private static MenuItem FindStatusMenu(DependencyObject parent, string title)
+    {
+        ContextMenu menu = Assert.IsType<ContextMenu>(FindRecordButton(parent, "todos", title).ContextMenu);
+        return Assert.Single(menu.Items.OfType<MenuItem>(), item => Equals(item.Header, "待办状态"));
+    }
+
+    private static void AssertSelectedStatus(DependencyObject parent, string title, TodoStatus status)
+    {
+        MenuItem selected = Assert.Single(FindStatusMenu(parent, title).Items.Cast<MenuItem>(), item => item.IsChecked);
+        Assert.Equal(status, selected.Tag);
+        Assert.False(selected.IsEnabled);
+    }
 
     private static void SelectStatus(DependencyObject parent, string title, TodoStatus status)
     {
-        ContextMenu menu = Assert.IsType<ContextMenu>(FindStatusButton(parent, title).ContextMenu);
-        MenuItem choice = Assert.Single(menu.Items.Cast<MenuItem>(), item => Equals(item.Tag, status));
+        MenuItem choice = Assert.Single(FindStatusMenu(parent, title).Items.Cast<MenuItem>(), item => Equals(item.Tag, status));
         choice.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
     }
     private static void DrainPendingRefresh()
@@ -607,7 +856,7 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
         }
     }
 
-    private static void RenderPreview(CompactFeatureWindow window, string filename)
+    private static void RenderPreview(CompactFeatureWindow window, string filename, bool shouldScroll, bool isCollapsed = false)
     {
         FrameworkElement content = Assert.IsAssignableFrom<FrameworkElement>(window.Content);
         window.Content = null;
@@ -632,24 +881,28 @@ public sealed class CompactFeatureWindowTests(HiddenWpfHost host)
             output.Arrange(new Rect(output.DesiredSize));
             output.UpdateLayout();
             ScrollViewer scroll = Assert.Single(Descendants(content).OfType<ScrollViewer>());
-            Assert.True(scroll.ActualWidth > 0);
-            Assert.True(scroll.ActualHeight > 0);
-            Assert.True(scroll.ExtentHeight > scroll.ViewportHeight);
-            Assert.True(scroll.ExtentWidth <= scroll.ViewportWidth + 1);
+            Assert.Equal(isCollapsed ? Visibility.Collapsed : Visibility.Visible, scroll.Visibility);
+            if (!isCollapsed)
+            {
+                Assert.True(scroll.ActualWidth > 0);
+                Assert.True(scroll.ActualHeight > 0);
+                if (shouldScroll) Assert.True(scroll.ExtentHeight > scroll.ViewportHeight);
+                else Assert.True(scroll.ExtentHeight <= scroll.ViewportHeight + 1);
+                Assert.True(scroll.ExtentWidth <= scroll.ViewportWidth + 1);
+            }
             Assert.Equal(Visibility.Collapsed, Assert.Single(Descendants(content).OfType<Image>(), image => image.Name == "CardPetDecoration").Visibility);
-            Button expand = Assert.Single(Descendants(content).OfType<Button>(), button => Equals(button.Content, "展开"));
-            Rect expandBounds = expand.TransformToAncestor(frame).TransformBounds(new Rect(expand.RenderSize));
-            Assert.True(new Rect(frame.RenderSize).Contains(expandBounds));
+            Button more = FindNamedButton(content, "更多操作");
+            Rect moreBounds = more.TransformToAncestor(frame).TransformBounds(new Rect(more.RenderSize));
+            Assert.True(new Rect(frame.RenderSize).Contains(moreBounds));
             ContentGroupBar? groups = Descendants(content).OfType<ContentGroupBar>().SingleOrDefault();
-            if (groups is not null)
+            if (groups is { Visibility: Visibility.Visible })
             {
                 Rect groupBounds = groups.TransformToAncestor(frame).TransformBounds(new Rect(groups.RenderSize));
                 Rect listBounds = scroll.TransformToAncestor(frame).TransformBounds(new Rect(scroll.RenderSize));
-                Assert.Equal(112, groupBounds.Width);
-                Assert.InRange(listBounds.Left - groupBounds.Right, 7.5, 8.5);
-                Assert.True(groupBounds.Top < listBounds.Top);
+                Assert.True(groupBounds.Width > 0);
+                Assert.True(listBounds.Left > groupBounds.Right);
+                Assert.InRange(Math.Abs(groupBounds.Top - listBounds.Top), 0, 0.5);
                 Assert.InRange(Math.Abs(groupBounds.Bottom - listBounds.Bottom), 0, 0.5);
-                Assert.True(expandBounds.Left >= groupBounds.Right + 7.5);
                 TreeView tree = Assert.Single(Descendants(groups).OfType<TreeView>());
                 Assert.True(tree.ActualHeight > 0 && tree.ActualWidth > 0);
             }

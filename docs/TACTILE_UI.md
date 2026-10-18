@@ -151,11 +151,11 @@ dotnet run --project samples/TactileUI.PackageSample -c Release --no-restore
 | 位置 | 实际接入 |
 |---|---|
 | `Resources/Styles.xaml`、`SettingsStyles.xaml` | 原新建/保存/确认/稍后等按钮继承显式库模板；设置开关用原 IsChecked 与保存逻辑。原状态/错误信息保留。 |
-| `Features/CardWindow.cs` | 功能卡片 SurfaceCard 样式玻璃、原尺寸/缩放/原生窗口逻辑、头部搜索入口；筛选工厂返回 LiquidSelector，仍接原 SelectionChanged。 |
-| `Features/NotesWindow.cs` | 真备忘摘要弱跟随光；原右侧编辑区短展开/收回，同一个正文控件和分组树，保留保存失败处理、草稿、滚动与焦点。返回延迟焦点仅在窗口仍活跃时执行。 |
+| `Features/Shared/Cards/CardWindow.cs` | 功能卡片 SurfaceCard 样式玻璃、原尺寸/缩放/原生窗口逻辑、头部搜索入口；筛选工厂返回 LiquidSelector，仍接原 SelectionChanged。 |
+| `Features/Notes/NotesWindow.cs` | 真备忘摘要弱跟随光；原右侧编辑区短展开/收回，同一个正文控件和分组树，保留保存失败处理、草稿、滚动与焦点。返回延迟焦点仅在窗口仍活跃时执行。 |
 | 待办/提醒筛选与通知 | 共享选择块对应原真实过滤；三态待办、稍后/确认仍调用原数据操作，没有动画完成回调触发业务。 |
-| `Desktop/SystemSkin.cs` | 将组件 token 映射为当前浅深色与功能强调色，编辑区保持足够实底。 |
-| `App.xaml.cs`、`Desktop/LocalCommandWindow.cs` | 局部 Ctrl+K；10 项真实命令：打开/新建备忘、待办、提醒，未确认提醒、设置、快捷键设置、皮肤设置。仅调用已有入口，不做 AI/外部执行。 |
+| `Desktop/Appearance/SystemSkin.cs` | 将组件 token 映射为当前浅深色与功能强调色，编辑区保持足够实底。 |
+| `App.xaml.cs`、`Desktop/Commands/LocalCommandWindow.cs` | 局部 Ctrl+K；10 项真实命令：打开/新建备忘、待办、提醒，未确认提醒、设置、快捷键设置、皮肤设置。仅调用已有入口，不做 AI/外部执行。 |
 | 原“播放短动作”设置 | 同步控制库动效；运行中关闭立即取消新增活动过渡并落到当前状态。 |
 
 保留角色素材、角色状态、轮盘、托盘、所有独立卡片、声音与既有数据行为。没有加入新的聊天/翻译/Agent 功能。现存聊天、翻译等源码不删除；库和 Gallery 均不引用这些业务程序集。长业务列表原组织方式未重构，也未宣称增加分页/虚拟化。FusionFilter、LiquidSelector、Dock 仅用于少量导航项，不应当作大数据列表。

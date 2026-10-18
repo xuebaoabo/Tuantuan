@@ -1,0 +1,58 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" x:Class="Tuantuan.Desktop.HotkeySettingsLayout" x:ClassModifier="public" mc:Ignorable="d" d:DesignWidth="540" d:DesignHeight="550" d:Background="#F5F4EF" d:Foreground="#35443D" d:FontFamily="Microsoft YaHei UI, Segoe UI" d:FontSize="12" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <d:ResourceDictionary Source="/Tuantuan;component/Resources/Styles.xaml"/>
+                <d:ResourceDictionary Source="/Tuantuan;component/Resources/SettingsStyles.xaml"/>
+                <ResourceDictionary Source="/Tuantuan;component/Desktop/Settings/SettingsLayoutStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <DockPanel>
+        <WrapPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+            <Button x:Name="SaveButton" Content="保存设置" Style="{DynamicResource SettingsPrimaryButton}" Margin="0,0,8,0"/>
+            <Button x:Name="CancelButton" Content="取消更改" Style="{DynamicResource SettingsSecondaryButton}" Margin="0,0,8,0"/>
+            <Button x:Name="RestoreButton" Content="恢复默认" Style="{DynamicResource SettingsSecondaryButton}"/>
+        </WrapPanel>
+        <ScrollViewer x:Name="Viewport" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel HorizontalAlignment="Left" Width="{Binding ViewportWidth, ElementName=Viewport}">
+                <TextBlock Text="全局快捷键" Style="{StaticResource SettingsPageHeading}"/>
+                <TextBlock Text="点击输入框后按组合键。清除即停用，保存后生效。" TextWrapping="Wrap" FontSize="12" Margin="0,0,0,12" Foreground="{DynamicResource MutedBrush}"/>
+                <Border Style="{StaticResource SettingsSectionBorder}">
+                    <StackPanel>
+                        <TextBlock Text="备忘简洁视图" Style="{StaticResource SettingsFieldLabel}"/>
+                        <DockPanel LastChildFill="True" Margin="0,0,0,7">
+                            <Button x:Name="NotesClear" DockPanel.Dock="Right" Content="清除" Margin="8,0,0,0" Style="{DynamicResource SettingsSecondaryButton}" AutomationProperties.Name="清除备忘简洁视图快捷键"/>
+                            <TextBox x:Name="NotesEditor" IsReadOnly="True" IsReadOnlyCaretVisible="False" InputMethod.IsInputMethodEnabled="False" Tag="HotkeyCapture" AutomationProperties.Name="备忘简洁视图快捷键" ToolTip="点击后按含 Ctrl、Alt 或 Win 的组合键；Tab 切换输入框，Esc 撤销本次录入。"/>
+                        </DockPanel>
+                        <TextBlock Text="待办简洁视图" Style="{StaticResource SettingsFieldLabel}"/>
+                        <DockPanel LastChildFill="True" Margin="0,0,0,7">
+                            <Button x:Name="TodosClear" DockPanel.Dock="Right" Content="清除" Margin="8,0,0,0" Style="{DynamicResource SettingsSecondaryButton}" AutomationProperties.Name="清除待办简洁视图快捷键"/>
+                            <TextBox x:Name="TodosEditor" IsReadOnly="True" IsReadOnlyCaretVisible="False" InputMethod.IsInputMethodEnabled="False" Tag="HotkeyCapture" AutomationProperties.Name="待办简洁视图快捷键" ToolTip="点击后按含 Ctrl、Alt 或 Win 的组合键；Tab 切换输入框，Esc 撤销本次录入。"/>
+                        </DockPanel>
+                        <TextBlock Text="提醒简洁视图" Style="{StaticResource SettingsFieldLabel}"/>
+                        <DockPanel LastChildFill="True" Margin="0,0,0,7">
+                            <Button x:Name="RemindersClear" DockPanel.Dock="Right" Content="清除" Margin="8,0,0,0" Style="{DynamicResource SettingsSecondaryButton}" AutomationProperties.Name="清除提醒简洁视图快捷键"/>
+                            <TextBox x:Name="RemindersEditor" IsReadOnly="True" IsReadOnlyCaretVisible="False" InputMethod.IsInputMethodEnabled="False" Tag="HotkeyCapture" AutomationProperties.Name="提醒简洁视图快捷键" ToolTip="点击后按含 Ctrl、Alt 或 Win 的组合键；Tab 切换输入框，Esc 撤销本次录入。"/>
+                        </DockPanel>
+                        <TextBlock Text="显示／隐藏 AI 用量" Style="{StaticResource SettingsFieldLabel}"/>
+                        <DockPanel LastChildFill="True" Margin="0,0,0,7">
+                            <Button x:Name="AiUsageClear" DockPanel.Dock="Right" Content="清除" Margin="8,0,0,0" Style="{DynamicResource SettingsSecondaryButton}" AutomationProperties.Name="清除显示／隐藏 AI 用量快捷键"/>
+                            <TextBox x:Name="AiUsageEditor" IsReadOnly="True" IsReadOnlyCaretVisible="False" InputMethod.IsInputMethodEnabled="False" Tag="HotkeyCapture" AutomationProperties.Name="显示／隐藏 AI 用量快捷键" ToolTip="点击后按含 Ctrl、Alt 或 Win 的组合键；Tab 切换输入框，Esc 撤销本次录入。"/>
+                        </DockPanel>
+                        <TextBlock Text="文件快速搜索" Style="{StaticResource SettingsFieldLabel}"/>
+                        <DockPanel LastChildFill="True" Margin="0,0,0,7">
+                            <Button x:Name="FileSearchClear" DockPanel.Dock="Right" Content="清除" Margin="8,0,0,0" Style="{DynamicResource SettingsSecondaryButton}" AutomationProperties.Name="清除文件快速搜索快捷键"/>
+                            <TextBox x:Name="FileSearchEditor" d:Text="Ctrl+Alt+F" IsReadOnly="True" IsReadOnlyCaretVisible="False" InputMethod.IsInputMethodEnabled="False" Tag="HotkeyCapture" AutomationProperties.Name="文件快速搜索快捷键" ToolTip="点击后按含 Ctrl、Alt 或 Win 的组合键；Tab 切换输入框，Esc 撤销本次录入。"/>
+                        </DockPanel>
+                        <TextBlock Text="桌面文件夹" Style="{StaticResource SettingsFieldLabel}"/>
+                        <DockPanel LastChildFill="True" Margin="0,0,0,7">
+                            <Button x:Name="DesktopFoldersClear" DockPanel.Dock="Right" Content="清除" Margin="8,0,0,0" Style="{DynamicResource SettingsSecondaryButton}" AutomationProperties.Name="清除桌面文件夹快捷键"/>
+                            <TextBox x:Name="DesktopFoldersEditor" d:Text="Ctrl+Alt+D" IsReadOnly="True" IsReadOnlyCaretVisible="False" InputMethod.IsInputMethodEnabled="False" Tag="HotkeyCapture" AutomationProperties.Name="桌面文件夹快捷键" ToolTip="弹出桌面文件夹列表，选择后打开卡片页。点击后按组合键；Tab 切换输入框，Esc 撤销本次录入。"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

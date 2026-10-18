@@ -1,0 +1,124 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" x:Class="Tuantuan.Desktop.SpeechSettingsLayout" x:ClassModifier="public" mc:Ignorable="d" d:DesignWidth="540" d:DesignHeight="550" d:Background="#F5F4EF" d:Foreground="#35443D" d:FontFamily="Microsoft YaHei UI, Segoe UI" d:FontSize="12" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <d:ResourceDictionary Source="/Tuantuan;component/Resources/Styles.xaml"/>
+                <d:ResourceDictionary Source="/Tuantuan;component/Resources/SettingsStyles.xaml"/>
+                <ResourceDictionary Source="/Tuantuan;component/Desktop/Settings/SettingsLayoutStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="WindowsVoiceSelection">
+                <TextBlock Text="{Binding Value}" ToolTip="{Binding Value}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+            </DataTemplate>
+            <DataTemplate x:Key="WindowsVoiceOption">
+                <TextBlock Text="{Binding Value}" ToolTip="{Binding Value}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxWidth="420"/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0" LastChildFill="False">
+            <Button x:Name="SaveButton" DockPanel.Dock="Right" Content="保存设置" Style="{DynamicResource SettingsPrimaryButton}"/>
+            <Button x:Name="PreviewButton" Content="试听" Style="{DynamicResource SettingsSecondaryButton}" ToolTip="用当前配置朗读一段示例文字，无需先保存。"/>
+        </DockPanel>
+        <ScrollViewer x:Name="Viewport" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="Form" HorizontalAlignment="Left" Width="{Binding ViewportWidth, ElementName=Viewport}">
+                <TextBlock Text="语音" Style="{StaticResource SettingsPageHeading}"/>
+                <Border Style="{StaticResource SettingsSectionBorder}">
+                    <StackPanel>
+                        <TextBlock Text="语音服务" Style="{StaticResource SettingsFieldLabel}"/>
+                        <ComboBox x:Name="Provider" SelectedValuePath="Key" DisplayMemberPath="Value"/>
+                        <CheckBox x:Name="AutoPlayChatReplies" Content="自动朗读聊天回复" Style="{DynamicResource SettingsSwitch}" MinHeight="34" Margin="0,6,0,0" ToolTip="新回复完成后自动朗读。云端模式会将回复发送到所选服务；单次最多 4096 字符。"/>
+                        <CheckBox x:Name="AutoPlayTranslations" Content="自动朗读译文" Style="{DynamicResource SettingsSwitch}" MinHeight="34" ToolTip="新译文完成后自动朗读，不补播历史译文。云端模式会将译文发送到所选服务。"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SettingsSectionBorder}">
+                    <StackPanel>
+                        <TextBlock Text="声音设置" Style="{StaticResource SettingsSectionHeading}"/>
+                        <StackPanel x:Name="ProviderForm">
+                            <StackPanel>
+                                <TextBlock Text="语音 API 基础地址" Style="{StaticResource SettingsFieldLabel}"/>
+                                <TextBox x:Name="BaseUrl" AutomationProperties.Name="语音 API 基础地址"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Azure 资源区域" Style="{StaticResource SettingsFieldLabel}"/>
+                                <TextBox x:Name="AzureRegion" AutomationProperties.Name="Azure 区域"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="资源 ID" Style="{StaticResource SettingsFieldLabel}"/>
+                                <TextBox x:Name="ResourceId" AutomationProperties.Name="语音资源 ID"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="服务区域" Style="{StaticResource SettingsFieldLabel}"/>
+                                <TextBox x:Name="CloudRegion" AutomationProperties.Name="云端区域"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="模型名称" Style="{StaticResource SettingsFieldLabel}"/>
+                                <TextBox x:Name="Model" AutomationProperties.Name="语音模型名称"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="合成方式" Style="{StaticResource SettingsFieldLabel}"/>
+                                <ComboBox x:Name="CosyVoiceMode" AutomationProperties.Name="合成方式"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="音色名称" Style="{StaticResource SettingsFieldLabel}"/>
+                                <TextBox x:Name="Voice" AutomationProperties.Name="音色名称"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="语言" Style="{StaticResource SettingsFieldLabel}"/>
+                                <ComboBox x:Name="TencentLanguage" AutomationProperties.Name="语言"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="语言" Style="{StaticResource SettingsFieldLabel}"/>
+                                <TextBox x:Name="CloudLanguage" AutomationProperties.Name="语言"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="SecretId" Style="{StaticResource SettingsFieldLabel}"/>
+                                <TextBox x:Name="SecretId" AutomationProperties.Name="SecretId"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="语音 API Key" Style="{StaticResource SettingsFieldLabel}"/>
+                                <PasswordBox x:Name="ApiKey" AutomationProperties.Name="语音 API Key" Padding="8" MinHeight="32"/>
+                            </StackPanel>
+                            <CheckBox x:Name="ClearKey" Content="清除已保存密钥" Margin="0,7,0,0"/>
+                            <StackPanel>
+                                <TextBlock Text="系统音色" Style="{StaticResource SettingsFieldLabel}"/>
+                                <DockPanel x:Name="WindowsVoiceRow">
+                                    <Button x:Name="RefreshWindowsVoicesButton" DockPanel.Dock="Right" Content="刷新" Style="{DynamicResource SettingsSecondaryButton}" Margin="8,0,0,0" ToolTip="刷新系统音色"/>
+                                    <ComboBox x:Name="WindowsVoice" SelectedValuePath="Key" d:Background="#F5F4EF" d:Foreground="#35443D" d:FontFamily="Microsoft YaHei UI, Segoe UI" d:FontSize="12" HorizontalContentAlignment="Stretch" AutomationProperties.Name="Windows 系统音色"/>
+                                </DockPanel>
+                            </StackPanel>
+                            <TextBlock x:Name="WindowsVoiceStatus" TextWrapping="Wrap" Margin="0,7,0,0" FontSize="11"/>
+                            <StackPanel>
+                                <TextBlock Text="语速" Style="{StaticResource SettingsFieldLabel}"/>
+                                <TextBox x:Name="WindowsRate" AutomationProperties.Name="Windows 语速（-10–10）"/>
+                            </StackPanel>
+                            <StackPanel x:Name="ReferenceForm">
+                                <StackPanel>
+                                    <TextBlock Text="参考 WAV 文件路径" Style="{StaticResource SettingsFieldLabel}"/>
+                                    <TextBox x:Name="PromptAudio" AutomationProperties.Name="参考 WAV 文件路径"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="参考音频对应文字" Style="{StaticResource SettingsFieldLabel}"/>
+                                    <TextBox x:Name="PromptText" AutomationProperties.Name="参考音频对应文字" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" Height="64" MaxLength="4096"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="采样率（Hz）" Style="{StaticResource SettingsFieldLabel}"/>
+                                <ComboBox x:Name="SampleRate" AutomationProperties.Name="采样率（Hz）"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel x:Name="SpeedForm">
+                            <TextBlock x:Name="SpeedLabel" Text="语速" Style="{StaticResource SettingsFieldLabel}"/>
+                            <TextBox x:Name="Speed" AutomationProperties.Name="语速（0.25–4）"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Expander Header="高级设置" Style="{DynamicResource SettingsExpander}" Margin="0,6,0,0">
+                    <StackPanel Margin="0,0,0,8">
+                        <TextBlock Text="超时（秒）" Style="{StaticResource SettingsFieldLabel}"/>
+                        <TextBox x:Name="Timeout" AutomationProperties.Name="语音超时（秒）" ToolTip="语音合成总超时，范围 10–600 秒，默认 120 秒。"/>
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

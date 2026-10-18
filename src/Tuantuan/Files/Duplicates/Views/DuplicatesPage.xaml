@@ -1,0 +1,36 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.DuplicatesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="720"
+             FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" Background="{DynamicResource Files.Color.FFFDFBF7}"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="12">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+            <TextBlock Style="{StaticResource ToolPage.Eyebrow}" Text="LESS, BUT SAFER · SHA-256 VERIFIED"/>
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Style="{StaticResource ToolPage.Title}" Text="重复文件检查"/>
+                    <TextBlock Style="{StaticResource ToolPage.Description}" Text="校验文件真实内容，保留哪一份由你决定。"/>
+                </StackPanel>
+                <Button x:Name="ScanButton" Grid.Column="1" Content="选择范围并校验" VerticalAlignment="Center"/>
+            </Grid>
+            <DockPanel LastChildFill="False" Margin="0,0,0,18">
+                <Button x:Name="RecycleSelectedButton" Content="请先标记待回收副本" DockPanel.Dock="Right" Style="{StaticResource Files.Button.Primary}" Background="{DynamicResource Files.Color.FFD6574E}"/>
+                <Button x:Name="RecommendButton" Content="按建议选择保留副本" Margin="0,0,6,0"/>
+                <Button x:Name="KeepAllButton" Content="全部保留" Style="{StaticResource Files.Button.Quiet}"/>
+            </DockPanel>
+            <UniformGrid Columns="3" Margin="-5,0,-5,14">
+                <Border Style="{StaticResource ToolPage.Card}" Padding="16" Margin="5,0"><DockPanel><Border DockPanel.Dock="Right" Width="40" Height="40" CornerRadius="{DynamicResource Files.Radius.12}" Margin="10,0,0,0" Background="{DynamicResource Files.Color.FFFAF6EE}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="1"><ContentControl x:Name="GroupsIcon" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel><TextBlock Text="内容一致的重复组" Style="{StaticResource ToolPage.Description}"/><TextBlock x:Name="GroupsValue" Text="0 组 · 0 份" d:Text="2 组 · 5 份" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Files.Color.FF2C221E}"/></StackPanel></DockPanel></Border>
+                <Border Style="{StaticResource ToolPage.Card}" Padding="16" Margin="5,0"><DockPanel><Border DockPanel.Dock="Right" Width="40" Height="40" CornerRadius="{DynamicResource Files.Radius.12}" Margin="10,0,0,0" Background="{DynamicResource Files.Color.FFFAF6EE}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="1"><ContentControl x:Name="BytesIcon" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel><TextBlock Text="标记待回收的副本大小" Style="{StaticResource ToolPage.Description}"/><TextBlock x:Name="SelectedBytesValue" Text="0 B" d:Text="3.20 MB" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Files.Color.FFBF5B1D}"/></StackPanel></DockPanel></Border>
+                <Border Style="{StaticResource ToolPage.Card}" Padding="16" Margin="5,0"><DockPanel><Border DockPanel.Dock="Right" Width="40" Height="40" CornerRadius="{DynamicResource Files.Radius.12}" Margin="10,0,0,0" Background="{DynamicResource Files.Color.FFFAF6EE}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}" BorderThickness="1"><ContentControl x:Name="SafetyIcon" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel><TextBlock Text="安全回收机制" Style="{StaticResource ToolPage.Description}"/><TextBlock Text="仅移入系统回收站" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource Files.Color.FF366E52}"/></StackPanel></DockPanel></Border>
+            </UniformGrid>
+            <TextBlock x:Name="ScanState" Text="尚未完成扫描或存在未检查文件，当前仅展示已校验的部分。" Style="{StaticResource ToolPage.Description}" Margin="0,0,0,14"/>
+            <Button x:Name="ScanErrorsButton" Content="查看未检查原因" Visibility="Collapsed" Style="{StaticResource Files.Button.Quiet}" Foreground="{DynamicResource Files.Color.FFD6574E}" HorizontalAlignment="Left"/>
+            <StackPanel x:Name="GroupCards"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

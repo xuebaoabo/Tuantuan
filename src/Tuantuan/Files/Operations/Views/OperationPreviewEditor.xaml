@@ -1,0 +1,16 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.Editors.OperationPreviewEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="760"
+             FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" Background="{DynamicResource Files.Color.FFFDFBF7}"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <StackPanel>
+        <TextBlock x:Name="ScopeValue" d:Text="当前文件范围的规则预览" FontSize="15" FontWeight="Bold" Margin="0,3"/>
+        <TextBlock Text="逐项核对原位置、目标与动作。执行前会重新验证文件和权限；选中表示执行，取消勾选表示排除。" Style="{StaticResource ToolPage.Description}" TextWrapping="Wrap"/>
+        <StackPanel x:Name="StepCards"/>
+        <TextBlock x:Name="EmptyNotice" Text="没有适用于这个范围的规则动作。可以在规则整理中配置来源、条件和目标。" TextWrapping="Wrap" Visibility="Collapsed"/>
+    </StackPanel>
+</UserControl>

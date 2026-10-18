@@ -1,4 +1,41 @@
-# Tuantuan 0.2.2 翻译回车发送候选包
+# 团团 1.0.2 · Visual Studio 完整安装包与应用内升级
+
+2026-10-14。使用 `TuantuanInstaller` 文件夹发布配置生成完整 Inno Setup 安装包，包含家园、运行资源和 .NET 运行时；支持首次安装与覆盖升级，停用原 ClickOnce 发布配置。托盘新增应用升级入口，本地版内置 `http://localhost:18765/latest.json`，普通用户无需填写更新地址。
+
+- [Windows x64 安装包](../artifacts/releases/1.0.2/Tuantuan-1.0.2-Setup.exe)，150,609,152 字节。
+- [更新清单](../artifacts/releases/1.0.2/latest.json)、[SHA-256](../artifacts/releases/1.0.2/SHA256SUMS.txt)、[完整操作说明](UPDATES.md)。
+- [本地更新网站源代码](../sites/tuantuan-updates/README.md)：团团角色风格，提供真实下载与版本记录，自动发现新的完整发布包。
+
+安装包 SHA-256：`b034bbb839554658439fae01368447d0fc5fc1ab12903b380ebd3f3558fb3263`。已实际执行与 VS 共用的发布配置并完成安装包生成；没有操作 Visual Studio 界面或安装到日常电脑环境。该发布入口不重复构建测试，清单记录 `testsRun=false`。发布前独立运行完整回归，修正了高级来源折叠后的测试导航；最终相关 138 项回归与网站 6 项 HTTP 测试通过，结果位于 `artifacts/test-results/release-1.0.2/`。
+
+已使用生产 `AppUpdateService` 从 1.0.1 检查到 1.0.2，并从本地网站完整下载、复验安装包；清单、下载文件和发布源 SHA-256 一致。以 1.0.2 检查不再提示更新，未执行安装器。[联调报告](../artifacts/update-site-smoke/report.json)。
+
+## 团团 1.0.1 · 可选择安装目录（历史）
+
+2026-10-14。安装向导开放“选择目标位置”，可安装到其他有写入权限的目录；后续升级默认沿用上次安装位置，个人数据继续使用原目录。
+
+- [Windows x64 安装包](../artifacts/releases/1.0.1/Tuantuan-1.0.1-Setup.exe)
+- [更新清单](../artifacts/releases/1.0.1/latest.json)、[SHA-256](../artifacts/releases/1.0.1/SHA256SUMS.txt)、[版本记录](../CHANGELOG.md)
+
+按用户要求，本次只构建和打包，未运行自动测试、安装验证或下载联调，由用户自行验证。未在日常电脑环境执行安装。1.0.0 历史包继续保留。
+
+## 团团 1.0.0 · 首个正式安装版（历史）
+
+2026-10-14。正式安装版本从 1.0.0 开始，开发阶段的 0.x 便携包记录保留在下方。
+
+- [Windows x64 安装包](../artifacts/releases/1.0.0/Tuantuan-1.0.0-Setup.exe)：自包含运行时，包含现有“我的家”程序与许可。
+- [版本记录](../CHANGELOG.md)、[使用说明](RUNNING.md)、[发布与更新网站配置](UPDATES.md)。
+- [网站更新清单](../artifacts/releases/1.0.0/latest.json)、[SHA-256](../artifacts/releases/1.0.0/SHA256SUMS.txt)、[发布文件清单](../artifacts/releases/1.0.0/release-manifest.json)。
+
+设置 → 系统新增版本记录及联网更新；支持自建 HTTPS 网站、本机或局域网私有 IP 的 HTTP 网站。地址默认留空，用户手动检查、下载、验证并启动安装；未来网站尚未部署，本次没有上传或启用更新源。
+
+安装在当前用户 Programs 目录，保留既有团团与家园数据；固定安装身份支持覆盖升级和同版修复，阻止降级。安装前须正常退出团团与家园，不强制结束进程。按用户选择，本次只制作安装包，不安装到日常电脑环境。
+
+安装器已在独立 AppId 和 artifacts 目录完成安装、同版修复、升级、拒绝降级、运行互斥与卸载保留数据的 7 项验证；[隔离报告](../artifacts/installer-tests/20261014-091924-f5273a03/result.json)。最终完整发布回归 **1,228/1,228 通过，0 失败、0 跳过**，[测试报告](../artifacts/releases/1.0.0/release-tests.trx)随安装包保存。应用更新协议与 UI 使用模拟服务验证，未来实际网站尚待部署后联调。三维家园程序沿用 2026-10-09 已有集成构建，本轮未重新构建 Unity 或操作真实世界存档。
+
+实际安装包为 150,592,244 字节，SHA-256：`b53c0c36334430a0590732574de7499b3848739d052a30ac82e858271506fa25`。已用临时 localhost 网站提供这份真实安装包及 latest.json，以 0.9.0 为检查基准，通过真实更新服务发现 1.0.0、完整下载、安装前复验和独立哈希比对；[联调报告](../artifacts/update-feed-validation/validation-result.json)。临时服务已关闭，没有执行安装器。
+
+## 0.2.2 翻译回车发送候选包（历史）
 
 > 当前源码已继续加入聊天确认创建提醒 / 待办 / 备忘，以及桌宠单击表情、双击轮盘、手形指针和展开动画。按用户要求本轮不打包，直接在 Visual Studio 运行；下方 0.2.2 便携包不包含这些最新改动。验证见 [TESTING](TESTING.md)。
 

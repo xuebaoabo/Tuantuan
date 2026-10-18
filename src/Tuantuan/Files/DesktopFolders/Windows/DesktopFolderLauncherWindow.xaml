@@ -1,0 +1,111 @@
+<Window x:Class="Tuantuan.Files.DesktopFolderLauncherWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:Tuantuan.Files.Views"
+        mc:Ignorable="d" Title="团团 · 桌面文件夹" Width="520" Height="540"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False" Topmost="True" ShowActivated="True"
+        Foreground="{DynamicResource Files.Color.FF2C221E}" FontSize="13" UseLayoutRounding="True"
+        FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC"
+        d:DesignWidth="520" d:DesignHeight="540" d:Background="#FDFBF7" d:Foreground="#2C221E"
+        d:DataContext="{d:DesignInstance Type=views:DesktopFolderLauncherDesignData, IsDesignTimeCreatable=True}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/FileVisuals.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="FolderLauncher.Row" TargetType="ListBoxItem">
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="Padding" Value="12,13"/>
+                <Setter Property="Margin" Value="0,3,3,3"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource Files.FocusRing}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                            <Border x:Name="Surface" CornerRadius="{DynamicResource Files.Radius.12}"
+                                    Background="{DynamicResource Files.Color.FFFFFFFF}" BorderThickness="1"
+                                    BorderBrush="{DynamicResource Files.Color.FFEEE6DC}" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Stretch"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Surface" Property="Background" Value="{DynamicResource Files.Color.FFFAF6EE}"/>
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Surface" Property="Background" Value="{DynamicResource Files.Color.FFFFF3E8}"/>
+                                    <Setter TargetName="Surface" Property="BorderBrush" Value="{DynamicResource Files.Color.FFF4C49F}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Border Margin="12" Background="{DynamicResource Files.Color.FFFDFBF7}" BorderBrush="{DynamicResource Files.Color.FFE6DDD0}"
+            BorderThickness="1" CornerRadius="{DynamicResource Files.Radius.22}">
+        <Border.Effect><DropShadowEffect Color="#5E3820" BlurRadius="18" ShadowDepth="3" Opacity="{DynamicResource Files.Shadow.0.13}"/></Border.Effect>
+        <Grid Margin="22,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DockPanel x:Name="TitleBar" LastChildFill="True" Background="Transparent" Margin="0,0,0,16">
+                <Button x:Name="CloseButton" DockPanel.Dock="Right" Content="×" Width="30" Height="30" FontSize="20"
+                        ToolTip="关闭（Esc）" AutomationProperties.Name="关闭桌面文件夹列表" Style="{StaticResource Files.Button.Quiet}"/>
+                <StackPanel>
+                    <TextBlock Text="桌面文件夹" FontSize="20" FontWeight="SemiBold"/>
+                    <TextBlock Text="点击文件夹，直接打开卡片页" Foreground="{DynamicResource Files.Color.FF8C786A}" FontSize="11" Margin="0,5,0,0"/>
+                </StackPanel>
+            </DockPanel>
+            <Grid Grid.Row="1">
+                <TextBox x:Name="SearchBox" Height="44" Padding="40,9,12,9" MaxLength="256"
+                         AutomationProperties.Name="搜索已加入桌面的文件夹" d:Text=""/>
+                <views:FileGlyph Kind="search" GlyphSize="17" Foreground="{DynamicResource Files.Color.FFBF5B1D}"
+                                 Margin="13,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                <TextBlock x:Name="SearchPlaceholder" Text="搜索文件夹名称或分类路径…" Foreground="{DynamicResource Files.Color.FFAD9B8F}"
+                           Margin="40,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            </Grid>
+            <TextBlock x:Name="StatusText" Grid.Row="2" Text="已加入桌面的文件夹" Foreground="{DynamicResource Files.Color.FF8C786A}"
+                       FontSize="11" Margin="2,12,2,8" TextWrapping="Wrap" d:Text="3 个桌面文件夹"/>
+            <Grid Grid.Row="3">
+                <ListBox x:Name="FolderList" Background="Transparent" BorderThickness="0" Padding="0" SelectionMode="Single"
+                         ItemContainerStyle="{StaticResource FolderLauncher.Row}" d:ItemsSource="{Binding Folders}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Border Width="36" Height="38" Background="{DynamicResource Files.Color.FFFFF3E8}" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                    <views:FileGlyph Kind="folder" GlyphSize="22" Foreground="{DynamicResource Files.Color.FFBF5B1D}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                    <TextBlock Text="{Binding LogicalPath}" Foreground="{DynamicResource Files.Color.FF9E8A7C}" FontSize="10"
+                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding LogicalPath}" Margin="0,4,0,0"/>
+                                    <TextBlock Text="{Binding Summary}" Foreground="{DynamicResource Files.Color.FFBF5B1D}" FontSize="10" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="›" Foreground="{DynamicResource Files.Color.FFC49B7F}" FontSize="24" VerticalAlignment="Center" Margin="12,0,2,0"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <StackPanel x:Name="EmptyPanel" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+                    <views:FileGlyph Kind="folder" GlyphSize="36" Foreground="{DynamicResource Files.Color.FFC49B7F}" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="EmptyText" Text="还没有桌面文件夹" Foreground="{DynamicResource Files.Color.FF8C786A}" Margin="0,14,0,14" TextWrapping="Wrap" TextAlignment="Center"/>
+                    <Button x:Name="EmptySettingsButton" Content="选择桌面文件夹" Style="{StaticResource Files.Button.Primary}" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+            <Border Grid.Row="4" BorderBrush="{DynamicResource Files.Color.FFEEE6DC}" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,10,0,0">
+                <DockPanel LastChildFill="True">
+                    <Button x:Name="SettingsButton" DockPanel.Dock="Right" Content="管理桌面文件夹" Style="{StaticResource Files.Button.Quiet}" Padding="8,6" FontSize="11"/>
+                    <TextBlock Text="↑↓ 选择   Enter 打开   Esc 关闭" Foreground="{DynamicResource Files.Color.FFA18D7F}" FontSize="10" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

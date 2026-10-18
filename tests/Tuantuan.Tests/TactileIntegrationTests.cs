@@ -171,7 +171,7 @@ public sealed class TactileIntegrationTests(HiddenWpfHost host)
             Assert.True(command.Command.CanExecute(command.Parameter));
             command.Command.Execute(command.Parameter);
         }
-        Assert.Equal(new[] { "notes", "new-note", "todos", "new-todo", "reminders", "new-reminder", "pending-reminders", "settings", "hotkey-settings", "skins" }, dispatchList);
+        Assert.Equal(new[] { "files", "file-search", "file-panel", "notes", "new-note", "todos", "new-todo", "reminders", "new-reminder", "pending-reminders", "settings", "app-update", "hotkey-settings", "skins" }, dispatchList);
         Assert.Equal(dispatchList.Count, dispatchList.Distinct(StringComparer.Ordinal).Count());
     }
 

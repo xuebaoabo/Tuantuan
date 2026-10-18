@@ -45,7 +45,7 @@ public sealed class TodoStatusStoreTests : IDisposable
         Assert.Equal(todo.DueDate, saved.DueDate);
         Assert.Equal(todo.DueTime, saved.DueTime);
         Assert.Equal(todo.Priority, saved.Priority);
-        Assert.Equal(5L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
+        Assert.Equal(6L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
         Assert.Equal(1L, ReadScalar(_store.DatabasePath, "SELECT COUNT(*) FROM pragma_table_info('Todos') WHERE name='IsInProgress' AND [notnull]=1 AND dflt_value='0';"));
     }
 
@@ -223,7 +223,7 @@ public sealed class TodoStatusStoreTests : IDisposable
         store.Initialize();
         store.Initialize();
 
-        Assert.Equal(5L, ReadScalar(path, "PRAGMA user_version;"));
+        Assert.Equal(6L, ReadScalar(path, "PRAGMA user_version;"));
         Assert.Equal(1L, ReadScalar(path, "SELECT COUNT(*) FROM pragma_table_info('Todos') WHERE name='DueTime';"));
         Assert.Equal(1L, ReadScalar(path, "SELECT COUNT(*) FROM pragma_table_info('Todos') WHERE name='IsInProgress';"));
         Assert.All(store.LoadTodos(), todo => Assert.False(todo.IsInProgress));
@@ -272,7 +272,7 @@ public sealed class TodoStatusStoreTests : IDisposable
 
         Assert.Equal(sourceByteArray, File.ReadAllBytes(sourcePath));
         Assert.Equal((long)version, ReadScalar(sourcePath, "PRAGMA user_version;"));
-        Assert.Equal(5L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
+        Assert.Equal(6L, ReadScalar(_store.DatabasePath, "PRAGMA user_version;"));
         Assert.All(_store.LoadTodos(), todo => Assert.False(todo.IsInProgress));
         Assert.Equal(1L, ReadScalar(currentBackup, "SELECT IsInProgress FROM Todos;"));
         Assert.Empty(Directory.GetFiles(_testDirectory, ".restore-*.db"));

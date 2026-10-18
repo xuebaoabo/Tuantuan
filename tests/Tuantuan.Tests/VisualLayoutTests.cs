@@ -502,7 +502,15 @@ public sealed class VisualLayoutTests(HiddenWpfHost host)
         bitmap.Render(output);
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(bitmap));
-        using (FileStream stream = File.Create(Path.Combine(directory, filename))) encoder.Save(stream);
+        string screenshotPath = Path.Combine(directory, filename);
+        string pendingPath = screenshotPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            // 图片预览器可能仍映射上一版 PNG；先写完整新图，再替换目录项，避免截断已映射文件。
+            using (FileStream stream = File.Create(pendingPath)) encoder.Save(stream);
+            File.Move(pendingPath, screenshotPath, overwrite: true);
+        }
+        finally { if (File.Exists(pendingPath)) File.Delete(pendingPath); }
         report.AppendLine($"{filename}：{window.Width.ToString(CultureInfo.InvariantCulture)} × {window.Height.ToString(CultureInfo.InvariantCulture)} DIP；PNG 附带离屏标识。");
         frame.Child = null;
         window.Content = content;

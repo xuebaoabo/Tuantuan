@@ -1,0 +1,19 @@
+<UserControl x:Class="Tuantuan.Files.ToolPages.Editors.RuleActionEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="590"
+             FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" Background="{DynamicResource Files.Color.FFFDFBF7}"
+             d:Background="#FDFBF7" d:Foreground="#2C221E" d:FontFamily="/Tuantuan;component/Resources/Files/Fonts/#Plus Jakarta Sans, /Tuantuan;component/Resources/Files/Fonts/#Noto Sans SC" d:FontSize="14">
+    <UserControl.Resources><ResourceDictionary Source="/Tuantuan;component/Files/Shared/Styles/ToolPageStyles.xaml"/></UserControl.Resources>
+    <StackPanel>
+        <TextBlock Text="动作" Style="{StaticResource ToolPage.Description}"/><ComboBox x:Name="KindChoice" SelectedIndex="0" Margin="0,3,0,7"><ComboBoxItem Content="移动到目录"/><ComboBoxItem Content="复制到目录"/><ComboBoxItem Content="加入集合"/><ComboBoxItem Content="添加标签"/></ComboBox>
+        <TextBlock Text="移动 / 复制目标目录" Style="{StaticResource ToolPage.Description}"/><TextBox x:Name="TargetInput" Text="" Margin="0,3,0,7"/>
+        <Button x:Name="BrowseTargetButton" Content="选择目标目录" HorizontalAlignment="Left" Margin="0,3,0,7"/>
+        <TextBlock Text="目标子目录" Style="{StaticResource ToolPage.Description}"/><ComboBox x:Name="SubdirectoryChoice" SelectedIndex="0" Margin="0,3,0,7"><ComboBoxItem Content="不添加"/><ComboBoxItem Content="按文件类型"/><ComboBoxItem Content="按修改年月"/></ComboBox>
+        <TextBlock Text="同名冲突" Style="{StaticResource ToolPage.Description}"/><ComboBox x:Name="ConflictChoice" SelectedIndex="0" Margin="0,3,0,7"><ComboBoxItem Content="跳过"/><ComboBoxItem Content="追加序号保留两份"/></ComboBox>
+        <TextBlock Text="目标集合" Style="{StaticResource ToolPage.Description}"/><ComboBox x:Name="CollectionChoice" SelectedIndex="0" Margin="0,3,0,7"></ComboBox>
+        <TextBlock Text="目标标签" Style="{StaticResource ToolPage.Description}"/><ComboBox x:Name="TagChoice" SelectedIndex="0" Margin="0,3,0,7"></ComboBox>
+    </StackPanel>
+</UserControl>

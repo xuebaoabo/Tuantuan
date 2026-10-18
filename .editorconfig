@@ -10,6 +10,10 @@ indent_size = 4
 [*.{json,yml}]
 indent_size = 2
 
+# Windows PowerShell 5.1 needs a BOM to read Chinese release scripts as UTF-8.
+[scripts/{Publish,Install-PackagingTools,Test-Installer}.ps1]
+charset = utf-8-bom
+
 [*.cs]
 dotnet_sort_system_directives_first = true
 csharp_style_namespace_declarations = file_scoped:warning
