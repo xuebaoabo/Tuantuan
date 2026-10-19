@@ -56,12 +56,14 @@ public partial class App
             start.Environment["TUANTUAN_HOME_TOKEN"] = token;
             start.Environment["TUANTUAN_HOME_HOST_PID"] = Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture);
             string? testDirectory = GetArgument(args, "--home-world-dir");
+            if (AppDataDirectory.IsDevelopment) testDirectory ??= Path.Combine(_store.DataDirectory, "home");
             _homeExitAfterValidation = testDirectory != null && args.Contains("--home-feature-validation", StringComparer.Ordinal);
             if (testDirectory != null)
             {
                 string ordinaryData = Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Tuantuan"));
                 if (string.Equals(Path.TrimEndingDirectorySeparator(_store.DataDirectory), ordinaryData, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidOperationException("隔离联调必须同时使用 --data-dir 指定测试数据库。");
+                Directory.CreateDirectory(Path.GetFullPath(testDirectory));
                 start.ArgumentList.Add("--home-test-dir"); start.ArgumentList.Add(Path.GetFullPath(testDirectory));
                 start.ArgumentList.Add("-logFile"); start.ArgumentList.Add(Path.Combine(Path.GetFullPath(testDirectory), "player.log"));
                 if (args.Contains("--home-feature-validation", StringComparer.Ordinal)) start.ArgumentList.Add("--home-feature-validation");

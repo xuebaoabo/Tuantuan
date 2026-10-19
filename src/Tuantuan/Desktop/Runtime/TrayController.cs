@@ -13,16 +13,23 @@ internal sealed class TrayController : IDisposable
     public TrayController(Action showPet, Action<string> openFeature, Action hidePet, Action exit)
     {
         _normalIcon = CreatePetIcon();
-        _menu = new Forms.ContextMenuStrip { Font = new Font("Microsoft YaHei UI", 9) };
-        _menu.Items.Add("显示团团", null, (_, _) => showPet());
-        foreach ((string label, string key) in new[] { ("我的家", "home"), ("文件助手", "files"), ("文件轻面板", "file-panel"), ("桌面文件夹", "desktop-folders"), ("备忘", "notes"), ("待办", "todos"), ("提醒", "reminders"), ("聊天", "chat"), ("翻译", "translation"), ("AI 消耗", "ai-usage"), ("快捷键设置", "hotkey-settings"), ("设置", "settings"), ("应用升级", "app-update") })
-            _menu.Items.Add(label, null, (_, _) => openFeature(key));
-        _menu.Items.Add(new Forms.ToolStripSeparator());
-        _menu.Items.Add("隐藏桌宠（提醒继续）", null, (_, _) => hidePet());
-        _menu.Items.Add("退出", null, (_, _) => exit());
+        _menu = CreateMenu(showPet, openFeature, hidePet, exit);
         _icon = new Forms.NotifyIcon { Icon = _normalIcon, Text = "团团 · 离线桌宠", ContextMenuStrip = _menu, Visible = true };
         _icon.DoubleClick += (_, _) => showPet();
         _icon.BalloonTipClicked += (_, _) => openFeature("reminders");
+    }
+
+    /// <summary>只创建菜单，不注册托盘图标；入口均为当前开放的桌面功能。</summary>
+    internal static Forms.ContextMenuStrip CreateMenu(Action showPet, Action<string> openFeature, Action hidePet, Action requestExit)
+    {
+        var menu = new Forms.ContextMenuStrip { Font = new Font("Microsoft YaHei UI", 9) };
+        menu.Items.Add("显示团团", null, (_, _) => showPet());
+        foreach ((string label, string key) in new[] { ("文件助手", "files"), ("文件轻面板", "file-panel"), ("桌面文件夹", "desktop-folders"), ("备忘", "notes"), ("待办", "todos"), ("提醒", "reminders"), ("聊天", "chat"), ("翻译", "translation"), ("AI 消耗", "ai-usage"), ("快捷键设置", "hotkey-settings"), ("设置", "settings"), ("应用升级", "app-update") })
+            menu.Items.Add(label, null, (_, _) => openFeature(key));
+        menu.Items.Add(new Forms.ToolStripSeparator());
+        menu.Items.Add("隐藏桌宠（提醒继续）", null, (_, _) => hidePet());
+        menu.Items.Add("退出", null, (_, _) => requestExit());
+        return menu;
     }
 
     public void UpdatePending(int count)

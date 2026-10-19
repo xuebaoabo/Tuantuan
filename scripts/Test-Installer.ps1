@@ -20,6 +20,8 @@ $completed = $false
 $startupBefore = $null
 $productionBefore = $null
 $hasCapturedUserState = $false
+$minimumWindowsVersion = ''
+$windowsVersionPolicyList = [Collections.Generic.List[object]]::new()
 
 function Assert-TestPath([string]$Path) {
     $resolvedPath = [IO.Path]::GetFullPath($Path)
@@ -92,6 +94,23 @@ try {
     if (!(Get-Content -LiteralPath $installerSource -Raw).Contains('#define ProductId "' + $testAppId + '"')) {
         throw '安装脚本缺少规定的独立 TestMode AppId，拒绝运行。'
     }
+    $minimumVersionMatch = [regex]::Match((Get-Content -LiteralPath $installerSource -Raw), '(?m)^MinVersion=(\d+\.\d+\.\d+)\r?$')
+    if (!$minimumVersionMatch.Success) { throw '安装脚本缺少可验证的最低系统版本。' }
+    $minimumWindowsVersion = $minimumVersionMatch.Groups[1].Value
+    # These are declared version-policy checks, not Windows 10 runtime emulation.
+    foreach ($case in @(
+        @{ Version = '10.0.19045.6456'; Expected = $true },
+        @{ Version = '10.0.19045.0'; Expected = $true },
+        @{ Version = '10.0.22000.0'; Expected = $true },
+        @{ Version = '10.0.26200.0'; Expected = $true },
+        @{ Version = '10.0.19044.0'; Expected = $false },
+        @{ Version = '6.1.7601.0'; Expected = $false }
+    )) {
+        $isAllowed = [version]$case.Version -ge [version]$minimumWindowsVersion
+        $passed = $isAllowed -eq $case.Expected
+        $windowsVersionPolicyList.Add([pscustomobject]@{ Version = $case.Version; Expected = $case.Expected; Allowed = $isAllowed; Passed = $passed })
+        if (!$passed) { throw "安装门槛对 Windows $($case.Version) 的判断不符合兼容范围。" }
+    }
     if ($CompilerPath.Length -eq 0) { $CompilerPath = Join-Path $workspaceRoot 'artifacts\tools\inno-6.7.3\ISCC.exe' }
     $CompilerPath = [IO.Path]::GetFullPath($CompilerPath)
     if (!(Test-Path -LiteralPath $CompilerPath -PathType Leaf)) { throw '未找到 Inno Setup 编译器。' }
@@ -118,8 +137,21 @@ try {
     Set-Content -LiteralPath (Join-Path $installDirectory 'payload-version.txt') -Value 'repair-needed' -Encoding utf8
     Invoke-InstallerStep '02-repair-1.0.0' $versionOne $true
     Assert-InstalledVersion '1.0.0'
+    $legacyDocumentArray = @('TactileUI.Wpf.xml', 'Resources\Files\Fonts\README.md', 'Home\Tuantuan.Home_BackUpThisFolder_ButDontShipItWithYourGame\symbols.txt', 'Home\Tuantuan.Home.exe', 'Home\Tuantuan.Home_Data\globalgamemanagers', 'licenses\Home\LICENSE')
+    foreach ($relative in $legacyDocumentArray) {
+        $legacyPath = Assert-TestPath (Join-Path $installDirectory $relative)
+        New-Item -ItemType Directory -Path (Split-Path -Parent $legacyPath) -Force | Out-Null
+        Set-Content -LiteralPath $legacyPath -Value 'legacy development artifact' -Encoding utf8
+    }
     Invoke-InstallerStep '03-upgrade-1.0.1' $versionTwo $true
     Assert-InstalledVersion '1.0.1'
+    foreach ($relative in $legacyDocumentArray) {
+        if (Test-Path -LiteralPath (Assert-TestPath (Join-Path $installDirectory $relative))) {
+            throw "升级后仍保留旧开发资料：$relative"
+        }
+    }
+    if ((Test-Path -LiteralPath (Join-Path $installDirectory 'Home')) -or (Test-Path -LiteralPath (Join-Path $installDirectory 'licenses\Home'))) { throw '升级后仍有已下线的家园运行目录。' }
+    if ((Get-Content -LiteralPath $dataMarkerPath -Raw).Trim() -cne $dataMarker) { throw '升级清理影响了个人数据。' }
     Invoke-InstallerStep '04-reject-downgrade' $versionOne $false
     Assert-InstalledVersion '1.0.1'
     $runningMutex = [Threading.Mutex]::new($false, 'Local\Tuantuan.Setup.Test.Running')
@@ -157,6 +189,7 @@ try {
         Completed = $completed; Created = [DateTimeOffset]::Now.ToString('O'); TestAppId = $testAppId
         RunDirectory = $runDirectory; InstallDirectory = $installDirectory; DataDirectory = $dataDirectory
         RealUserDataUsed = $false; Steps = @($stepList.ToArray()); Failure = $failure
+        MinimumWindowsVersion = $minimumWindowsVersion; WindowsVersionPolicy = @($windowsVersionPolicyList.ToArray())
     }
     $reportPath = Join-Path $runDirectory 'result.json'
     $report | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $reportPath -Encoding utf8

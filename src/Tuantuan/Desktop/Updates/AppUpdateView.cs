@@ -53,10 +53,10 @@ internal sealed class AppUpdateView : SettingsEditor
         _service = service ?? new AppUpdateService(currentVersion, cacheDirectory: Path.Combine(store.DataDirectory, "updates"));
         _manifestUrl.Text = store.GetSetting(SettingsKey, new AppUpdateSettings()).ManifestUrl;
         _manifestUrl.TextWrapping = TextWrapping.Wrap;
-        _manifestUrl.ToolTip = "本机更新网站例如 http://localhost:18765/latest.json。支持 HTTPS；局域网 HTTP 请使用私有 IP。";
+        _manifestUrl.ToolTip = "仅在软件提供方给出更新地址时填写。留空也可以直接运行新版安装包升级。";
 
         layout.Version.Text = $"当前版本 · {currentVersion}";
-        layout.SourceExpander.IsExpanded = string.IsNullOrWhiteSpace(_manifestUrl.Text);
+        layout.SourceExpander.IsExpanded = false;
         _save.Click += (_, _) => SaveUpdateSettings();
         _check.Click += async (_, _) => await CheckForUpdateAsync();
         _download.Click += async (_, _) => await DownloadUpdateAsync();
@@ -67,7 +67,7 @@ internal sealed class AppUpdateView : SettingsEditor
             ClearAvailableUpdate();
             ShowUpdateStatus("地址已修改，保存后可在下次继续使用。");
         };
-        ShowUpdateStatus(string.IsNullOrWhiteSpace(_manifestUrl.Text) ? "更新检查已停用，可在高级设置中重新设置更新来源。" : "点击“检查更新”获取可用版本。");
+        ShowUpdateStatus(string.IsNullOrWhiteSpace(_manifestUrl.Text) ? "可从软件提供方获取新版安装包，退出团团后安装，现有数据会保留。" : "点击“检查更新”获取可用版本。");
         UpdateControls();
     }
 

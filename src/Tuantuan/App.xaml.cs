@@ -118,9 +118,7 @@ public partial class App : Application
         DispatcherUnhandledException += ReportUnhandledException;
         try
         {
-            string dataDirectory = GetArgument(e.Args, "--data-dir")
-                ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Tuantuan");
-            dataDirectory = Path.GetFullPath(dataDirectory);
+            string dataDirectory = AppDataDirectory.Resolve(GetArgument(e.Args, "--data-dir"));
             ValidateHomeTestArguments(e.Args, dataDirectory);
             _singleInstance = new SingleInstance(dataDirectory);
             if (!_singleInstance.IsPrimary)
@@ -144,7 +142,7 @@ public partial class App : Application
             };
             SystemSkin.Apply(this, _settings.SystemSkinId);
             _sound = new SoundService();
-            _pet = new PetWindow(_settings, ToggleRadial, SavePetPosition, CreatePetMenu(), _appearanceCatalog);
+            _pet = new PetWindow(_settings, ToggleRadial, SavePetPosition, CreatePetMenu(OpenFeature, HidePet, RequestExit), _appearanceCatalog);
             if (e.Args.Contains("--measure-startup", StringComparer.Ordinal))
             {
                 bool hasRecordedStartup = false;
@@ -200,7 +198,11 @@ public partial class App : Application
         if (feature is "files" or "file-panel") { OpenFiles(feature == "files"); return; }
         if (feature == "file-search") { OpenFileSearch(); return; }
         if (feature == "desktop-folders") { OpenDesktopFolderLauncher(); return; }
-        if (feature == "home") { OpenHome(); return; }
+        if (feature == "home")
+        {
+            CompanionDialog.ShowInfo(FindDialogOwner(), "功能暂未开放", "当前版本暂不提供家园功能。");
+            return;
+        }
         CloseRadialMenu();
         if (feature == "ai-usage") { SetAiUsageVisible(true); return; }
         string requestedFeature = feature;
@@ -330,12 +332,12 @@ public partial class App : Application
         UpdateAiUsageVisibility();
     }
 
-    private ContextMenu CreatePetMenu()
+    /// <summary>创建桌面功能菜单；家园尚未开放，不提供启动入口。</summary>
+    internal static ContextMenu CreatePetMenu(Action<string> openFeature, Action hidePet, Action requestExit)
     {
         var menu = new ContextMenu { MinWidth = 148, Padding = new Thickness(4), FontSize = 12 };
         foreach ((string label, string key, string geometry, string color) in new[]
         {
-            ("我的家", "home", "M2,11 L12,2 L22,11 M5,9 L5,22 L19,22 L19,9 M9,22 L9,14 L15,14 L15,22", "#64B8ED"),
             ("文件助手", "file-panel", "M2,6 L9,6 L11,9 L22,9 L22,21 L2,21 Z", "#BD743D"),
             ("聊天", "chat", "M5,4 L19,4 Q22,4 22,7 L22,16 Q22,19 19,19 L10,19 L5,23 L5,19 Q2,19 2,16 L2,7 Q2,4 5,4 Z M7,11 L7.1,11 M12,11 L12.1,11 M17,11 L17.1,11", "#64B8ED"),
             ("备忘", "notes", "M5,3 L17,3 Q20,3 20,6 L20,20 L4,20 L4,5 Q4,3 6,3 M8,7 L16,7 M8,11 L16,11 M8,15 L12,15 M16,16 L21,11 M15,17 L16,14", "#5AB6BC"),
@@ -348,15 +350,15 @@ public partial class App : Application
         })
         {
             var item = new MenuItem { Header = label, Icon = CreateMenuGlyph(geometry, color) };
-            item.Click += (_, _) => OpenFeature(key);
+            item.Click += (_, _) => openFeature(key);
             menu.Items.Add(item);
         }
         menu.Items.Add(new Separator());
         var hide = new MenuItem { Header = "隐藏到托盘", Icon = CreateMenuGlyph("M1,10 Q10,0 19,10 Q10,20 1,10 M4,3 L16,17", "#8B99A0") };
-        hide.Click += (_, _) => HidePet();
+        hide.Click += (_, _) => hidePet();
         menu.Items.Add(hide);
         var exit = new MenuItem { Header = "退出", Icon = CreateMenuGlyph("M10,1 L10,10 M5,4 A8,8 0 1 0 15,4", "#8B99A0") };
-        exit.Click += (_, _) => RequestExit();
+        exit.Click += (_, _) => requestExit();
         menu.Items.Add(exit);
         return menu;
     }

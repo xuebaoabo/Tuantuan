@@ -8,8 +8,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.0.6</Version>
-    <TuantuanUpdateManifestUrl Condition="'$(TuantuanUpdateManifestUrl)' == ''">http://localhost:18765/latest.json</TuantuanUpdateManifestUrl>
+    <Version>1.0.7</Version>
     <AssemblyName>Tuantuan</AssemblyName>
     <RootNamespace>Tuantuan</RootNamespace>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
@@ -17,6 +16,10 @@
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <None Update="Properties\Tuantuan.development" Link="Tuantuan.development">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </None>
     <AssemblyMetadata Include="TuantuanUpdateManifestUrl" Value="$(TuantuanUpdateManifestUrl)" />
     <PackageReference Include="PdfPig" Version="0.1.16" />
     <ProjectReference Include="..\TactileUI.Wpf\TactileUI.Wpf.csproj" />
@@ -32,7 +35,7 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
     <Resource Include="Resources\Files\Fonts\*.ttf" />
-    <Content Include="Resources\Files\Fonts\*OFL*.txt;Resources\Files\Fonts\README.md">
+    <Content Include="Resources\Files\Fonts\*OFL*.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>

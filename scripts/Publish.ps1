@@ -2,10 +2,9 @@
 param(
     [string]$Version,
     [string]$InnoCompiler,
-    [string]$HomeDirectory,
-    [string]$HomeLicenseDirectory,
     [string]$PublishedAppDirectory,
-    [switch]$SkipTests
+    [switch]$SkipTests,
+    [switch]$Repackage
 )
 $ErrorActionPreference = 'Stop'
 $workspaceRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -16,6 +15,11 @@ if ($Version -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$' -or $Version
     throw '请先在 Tuantuan.csproj 中设置相同的三段正式版本号，例如 1.0.1。'
 }
 if (@($Version.Split('.') | Where-Object { [long]$_ -gt 65535 }).Count) { throw '版本号每段不能超过 65535。' }
+$installationGuidePath = Join-Path $workspaceRoot 'docs\user\INSTALL_UPDATE.md'
+$installationGuide = Get-Content -LiteralPath $installationGuidePath -Raw -Encoding UTF8
+if ($installationGuide -match '(?i)(Visual Studio|Tuantuan\.slnx|\.csproj|artifacts[/\\]|scripts[/\\]|localhost|发布网站|部署|AppId)') {
+    throw '面向用户的安装和更新说明中包含开发或部署内容。'
+}
 $changelogPath = Join-Path $workspaceRoot 'CHANGELOG.md'
 $changelog = Get-Content -LiteralPath $changelogPath -Raw -Encoding UTF8
 $releaseMatch = [regex]::Match($changelog, '(?ms)^## ' + [regex]::Escape($Version) + ' · (\d{4}-\d{2}-\d{2})\r?\n(.*?)(?=^## |\z)')
@@ -34,17 +38,8 @@ if (!$InnoCompiler) {
 if (!$InnoCompiler -or !(Test-Path -LiteralPath $InnoCompiler -PathType Leaf)) {
     throw '缺少 Inno Setup。先运行 scripts\Install-PackagingTools.ps1，或使用 -InnoCompiler 指定 ISCC.exe。'
 }
-$homeRoot = Join-Path (Split-Path -Parent $workspaceRoot) 'TuantuanHome'
-if (!$HomeDirectory) { $HomeDirectory = Join-Path $homeRoot 'artifacts\integration\package\Home' }
-if (!$HomeLicenseDirectory) { $HomeLicenseDirectory = Join-Path $homeRoot 'artifacts\delivery\Tuantuan-Home-Integrated-0.2.0-20261009\Licenses\BlueFatFish' }
-foreach ($relative in @('Tuantuan.Home.exe', 'UnityPlayer.dll', 'Tuantuan.Home_Data\globalgamemanagers')) {
-    if (!(Test-Path -LiteralPath (Join-Path $HomeDirectory $relative) -PathType Leaf)) { throw "缺少家园运行依赖 $relative。请通过 -HomeDirectory 指定完整家园运行目录。" }
-}
-foreach ($name in @('LICENSE', 'ASSET_LICENSE.md', 'NOTICE.txt', 'THIRD_PARTY_3D_NOTICE.txt')) {
-    if (!(Test-Path -LiteralPath (Join-Path $HomeLicenseDirectory $name) -PathType Leaf)) { throw "缺少家园许可证 $name。" }
-}
 $releaseDirectory = Join-Path $workspaceRoot "artifacts\releases\$Version"
-if (Test-Path -LiteralPath $releaseDirectory) { throw "版本 $Version 已有发布目录，拒绝覆盖。后续修改请递增版本号。" }
+if ((Test-Path -LiteralPath $releaseDirectory) -and !$Repackage) { throw "版本 $Version 已有安装包。如仅调整打包或说明，请使用 -Repackage 保留版本号并备份旧包；正式内容升级时再递增版本号。" }
 if ($PublishedAppDirectory) {
     $PublishedAppDirectory = [IO.Path]::GetFullPath($PublishedAppDirectory).TrimEnd([IO.Path]::DirectorySeparatorChar)
     $visualStudioPublishRoot = [IO.Path]::GetFullPath((Join-Path $workspaceRoot 'artifacts\visual-studio-publish')) + [IO.Path]::DirectorySeparatorChar
@@ -80,21 +75,48 @@ try {
         & dotnet publish src\Tuantuan\Tuantuan.csproj -c Release -r win-x64 --self-contained true --no-restore -o $publishDirectory -p:UseSharedCompilation=false -p:PublishSingleFile=false -p:PublishTrimmed=false -p:DebugType=None -p:DebugSymbols=false
         if ($LASTEXITCODE -ne 0) { throw '发布失败。' }
     }
-    Copy-Item -LiteralPath (Join-Path $workspaceRoot 'docs\RUNNING.md') -Destination (Join-Path $publishDirectory '使用说明.md')
-    Copy-Item -LiteralPath (Join-Path $workspaceRoot 'docs\THIRD-PARTY.md') -Destination (Join-Path $publishDirectory '第三方说明.md')
+    Copy-Item -LiteralPath (Join-Path $workspaceRoot 'docs\user\QUICKSTART.md') -Destination (Join-Path $publishDirectory '使用说明.md')
+    Copy-Item -LiteralPath (Join-Path $workspaceRoot 'docs\user\THIRD-PARTY.md') -Destination (Join-Path $publishDirectory '第三方说明.md')
+    Copy-Item -LiteralPath $changelogPath -Destination (Join-Path $publishDirectory 'CHANGELOG.md')
     Copy-Item -LiteralPath (Join-Path $workspaceRoot 'docs\licenses') -Destination $publishDirectory -Recurse
-    Copy-Item -LiteralPath $HomeDirectory -Destination (Join-Path $publishDirectory 'Home') -Recurse
-    Copy-Item -LiteralPath $HomeLicenseDirectory -Destination (Join-Path $publishDirectory 'licenses\Home') -Recurse
+    # Remove only known development documents from this checked staging directory.
+    $stagingPrefix = [IO.Path]::GetFullPath($publishDirectory) + [IO.Path]::DirectorySeparatorChar
+    foreach ($relative in @('TactileUI.Wpf.xml', 'Resources\Files\Fonts\README.md')) {
+        $developmentDocument = [IO.Path]::GetFullPath((Join-Path $publishDirectory $relative))
+        if (!$developmentDocument.StartsWith($stagingPrefix, [StringComparison]::OrdinalIgnoreCase)) { throw '文档路径超出发布暂存目录。' }
+        if (Test-Path -LiteralPath $developmentDocument -PathType Leaf) { Remove-Item -LiteralPath $developmentDocument }
+    }
+    Copy-Item -LiteralPath (Join-Path $workspaceRoot 'docs\user\SILVER-DRAGON-NOTICE.txt') -Destination (Join-Path $publishDirectory 'Resources\Pet\SilverDragon\NOTICE.txt')
+    # These two original characters keep runtime animation data; authoring provenance stays in source control.
+    foreach ($relative in @('Resources\Pet\manifest.json', 'Resources\Pet\SilverDragon\manifest.json')) {
+        $manifestPath = Join-Path $publishDirectory $relative
+        $characterManifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $characterManifest.PSObject.Properties.Remove('source')
+        $characterManifest.PSObject.Properties.Remove('emotionSymbols')
+        $characterManifest | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $manifestPath -Encoding UTF8
+    }
+    foreach ($relative in @('Home', 'licenses\Home')) {
+        if (Test-Path -LiteralPath (Join-Path $publishDirectory $relative)) { throw "当前桌面安装包不能包含家园目录：$relative。请重新生成干净的发布文件。" }
+    }
     $fileArray = @(Get-ChildItem -LiteralPath $publishDirectory -Recurse -File)
+    $userDocumentArray = @('使用说明.md', '第三方说明.md', 'CHANGELOG.md', 'Resources\Pet\BlueFatFish\ASSET_LICENSE.md')
     $forbiddenArray = @($fileArray | Where-Object {
         $relativePath = $_.FullName.Substring($publishDirectory.Length + 1)
-        # This existing Unity build registers these four assemblies in RuntimeInitializeOnLoads.json.
-        $isUnityRuntimeAssembly = $relativePath -match '^Home\\Tuantuan\.Home_Data\\Managed\\Unity\.Collections\.Tests\.CoreCLR\.(InternalJobNestedPrivate|PrivateJobNested|ProtectedJobNested|PublicJobPrivateGeneric)\.dll$'
+        $_.Name -eq 'Tuantuan.development' -or
+        $_.Name -match '(?i)^(Tuantuan\.Home(?:\.|$)|UnityPlayer\.dll$|UnityCrashHandler.*\.exe$)' -or
+        ($_.Extension -eq '.md' -and $relativePath -notin $userDocumentArray) -or
+        $relativePath -match '(?i)(BackUpThisFolder_ButDontShipItWithYourGame|BurstDebugInformation_DoNotShip)' -or
         $_.Extension -in '.cs', '.xaml', '.db', '.db-wal', '.db-shm', '.sqlite', '.sqlite3', '.trx', '.pdb', '.log', '.user' -or
-        (!$isUnityRuntimeAssembly -and $_.Name -match '(?i)(testhost|\.Tests\.|^xunit|secrets|credentials|appsettings\.Development|^\.env|reference)') -or
+        ($_.Name -match '(?i)(testhost|\.Tests\.|^xunit|secrets|credentials|appsettings\.Development|^\.env|reference)') -or
         $_.FullName -match '(?i)[\\/](backups|profiles|TestResults|updates)[\\/]'
     })
     if ($forbiddenArray.Count) { throw ('发布目录包含源码、测试产物或用户数据：' + ($forbiddenArray.Name -join ', ')) }
+    foreach ($relative in @('使用说明.md', '第三方说明.md', 'Resources\Pet\SilverDragon\NOTICE.txt')) {
+        $document = Get-Content -LiteralPath (Join-Path $publishDirectory $relative) -Raw -Encoding UTF8
+        if ($document -match '(?i)(artifacts[/\\]|src[/\\]Tuantuan|Visual Studio|--data-dir|generation-prompts|localhost:18765)') {
+            throw "用户说明中仍包含开发信息：$relative"
+        }
+    }
     foreach ($relative in @('Tuantuan.exe', 'Tuantuan.dll', 'coreclr.dll', 'PresentationFramework.dll', 'e_sqlite3.dll', 'CHANGELOG.md')) {
         if (!(Test-Path -LiteralPath (Join-Path $publishDirectory $relative))) { throw "发布目录缺少 $relative。" }
     }
@@ -117,9 +139,8 @@ try {
     if ([Text.Encoding]::UTF8.GetByteCount($updateManifest) -gt 64KB) { throw '更新清单超过客户端 64 KiB 上限。' }
     [IO.File]::WriteAllText((Join-Path $outputDirectory 'latest.json'), $updateManifest, [Text.UTF8Encoding]::new($false))
     "$installerHash  $installerName" | Set-Content -LiteralPath (Join-Path $outputDirectory 'SHA256SUMS.txt') -Encoding ascii
-    Copy-Item -LiteralPath $changelogPath -Destination $outputDirectory
-    Copy-Item -LiteralPath (Join-Path $workspaceRoot 'docs\UPDATES.md') -Destination (Join-Path $outputDirectory '安装和更新说明.md')
-    if (!$SkipTests) { Copy-Item -LiteralPath (Join-Path $stagingRoot 'tests\release-tests.trx') -Destination $outputDirectory }
+    Copy-Item -LiteralPath $changelogPath -Destination (Join-Path $outputDirectory 'CHANGELOG.md')
+    Copy-Item -LiteralPath $installationGuidePath -Destination (Join-Path $outputDirectory '安装和更新说明.md')
     $inventory = @($fileArray | ForEach-Object {
         [ordered]@{ path = $_.FullName.Substring($publishDirectory.Length + 1); size = $_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
     })
@@ -130,14 +151,23 @@ try {
         sourceHasUncommittedChanges = [bool](& git status --porcelain)
         innoVersion = (Get-Item -LiteralPath $InnoCompiler).VersionInfo.FileVersion
         testsRun = !$SkipTests
-        homeSource = [IO.Path]::GetFullPath($HomeDirectory)
+        includesHome = $false
         files = $inventory
-    } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $outputDirectory 'release-manifest.json') -Encoding utf8
+    } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $stagingRoot 'release-manifest.json') -Encoding utf8
     New-Item -ItemType Directory -Path (Split-Path -Parent $releaseDirectory) -Force | Out-Null
     # Both checked absolute paths stay beneath this repository's artifacts directory.
     $artifactRoot = [IO.Path]::GetFullPath((Join-Path $workspaceRoot 'artifacts')) + [IO.Path]::DirectorySeparatorChar
     foreach ($path in @($outputDirectory, $releaseDirectory)) {
         if (![IO.Path]::GetFullPath($path).StartsWith($artifactRoot, [StringComparison]::OrdinalIgnoreCase)) { throw '输出路径超出 artifacts。' }
+    }
+    if (Test-Path -LiteralPath $releaseDirectory) {
+        if (!$Repackage) { throw '发布期间出现了同版本安装包，已停止替换。' }
+        $backupRoot = Join-Path $workspaceRoot 'artifacts\release-backups'
+        $previousReleaseDirectory = [IO.Path]::GetFullPath((Join-Path $backupRoot ($Version + '-' + [datetime]::UtcNow.ToString('yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N'))))
+        if (!$previousReleaseDirectory.StartsWith($artifactRoot, [StringComparison]::OrdinalIgnoreCase)) { throw '旧包备份路径超出 artifacts。' }
+        New-Item -ItemType Directory -Path $backupRoot -Force | Out-Null
+        Move-Item -LiteralPath $releaseDirectory -Destination $previousReleaseDirectory
+        Write-Output "同版本旧包已备份：$previousReleaseDirectory"
     }
     Move-Item -LiteralPath $outputDirectory -Destination $releaseDirectory
     Write-Output "安装包：$(Join-Path $releaseDirectory $installerName)"

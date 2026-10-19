@@ -37,8 +37,7 @@ internal sealed class AppUpdateService : IDisposable
         {
             Timeout = Timeout.InfiniteTimeSpan
         };
-        _cacheDirectory = Path.GetFullPath(cacheDirectory ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Tuantuan", "updates"));
+        _cacheDirectory = Path.GetFullPath(cacheDirectory ?? Path.Combine(AppDataDirectory.Resolve(null), "updates"));
     }
 
     public void Dispose()

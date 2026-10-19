@@ -27,8 +27,8 @@ public sealed class AppUpdateViewTests(HiddenWpfHost host)
         });
         host.Run(() =>
         {
-            Assert.True(Field<Button>(scenario.Editor, "_check").IsEnabled);
-            Assert.NotEmpty(Field<TextBox>(scenario.Editor, "_manifestUrl").Text);
+            Assert.Equal(!string.IsNullOrWhiteSpace(new AppUpdateSettings().ManifestUrl), Field<Button>(scenario.Editor, "_check").IsEnabled);
+            Assert.Equal(new AppUpdateSettings().ManifestUrl, Field<TextBox>(scenario.Editor, "_manifestUrl").Text);
             Field<TextBox>(scenario.Editor, "_manifestUrl").Text = "http://192.168.1.10/tuantuan/latest.json";
             Assert.True(Field<Button>(scenario.Editor, "_check").IsEnabled);
             Click(Field<Button>(scenario.Editor, "_save"));
@@ -43,19 +43,17 @@ public sealed class AppUpdateViewTests(HiddenWpfHost host)
         });
     }
 
-    /// <summary>新安装直接使用安装包内置来源，首次请求仍必须由用户点击检查触发。</summary>
+    /// <summary>配置更新来源后，首次请求仍必须由用户点击检查触发。</summary>
     [Fact]
-    public async Task CheckForUpdateAsync_NewInstallation_UsesBuiltInSourceAfterExplicitCheck()
+    public async Task CheckForUpdateAsync_ConfiguredSource_UsesSourceAfterExplicitCheck()
     {
         var requestUriList = new List<Uri>();
         using var scenario = new UpdateScenario(host, (request, _) =>
         {
             requestUriList.Add(request.RequestUri!);
             return Task.FromResult(CreateManifestResponse([1, 2, 3]));
-        });
-        string? packagedManifestUrl = Assert.Single(typeof(App).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>(),
-            metadata => metadata.Key == "TuantuanUpdateManifestUrl").Value;
-        Assert.False(string.IsNullOrWhiteSpace(packagedManifestUrl));
+        }, new AppUpdateSettings { ManifestUrl = "https://updates.example.test/latest.json" });
+        const string packagedManifestUrl = "https://updates.example.test/latest.json";
         host.Run(() =>
         {
             Assert.Equal(packagedManifestUrl, Field<TextBox>(scenario.Editor, "_manifestUrl").Text);
@@ -68,6 +66,27 @@ public sealed class AppUpdateViewTests(HiddenWpfHost host)
         Assert.Equal(new Uri(packagedManifestUrl!), Assert.Single(requestUriList));
         host.Run(() => Assert.Equal(Visibility.Visible, Field<Button>(scenario.Editor, "_download").Visibility));
         Assert.Empty(scenario.InstallPathList);
+    }
+
+    [Fact]
+    public void AppUpdateView_EmptySource_ShowsManualUpgradeWithoutAdvancedSettingsOrNetwork()
+    {
+        int requestCount = 0;
+        using var scenario = new UpdateScenario(host, (_, _) =>
+        {
+            requestCount++;
+            throw new InvalidOperationException("此场景不应联网。");
+        }, new AppUpdateSettings { ManifestUrl = "" });
+        host.Run(() =>
+        {
+            Grid body = Assert.IsType<Grid>(scenario.Editor.Content);
+            AppUpdateLayout layout = Assert.IsType<AppUpdateLayout>(body.Children[0]);
+            Assert.False(layout.SourceExpander.IsExpanded);
+            Assert.False(Field<Button>(scenario.Editor, "_check").IsEnabled);
+            Assert.Contains("新版安装包", Field<TextBlock>(scenario.Editor, "_message").Text);
+            Assert.DoesNotContain("localhost", Field<TextBox>(scenario.Editor, "_manifestUrl").ToolTip.ToString());
+            Assert.Equal(0, requestCount);
+        });
     }
 
     /// <summary>已保存的自定义地址或空地址停用选择不应被安装包默认来源覆盖。</summary>

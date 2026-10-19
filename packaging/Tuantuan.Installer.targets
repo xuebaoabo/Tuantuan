@@ -10,8 +10,6 @@
     </PropertyGroup>
     <Error Condition="'$(_TuantuanActualPublishDirectory)' != '$(_TuantuanExpectedPublishDirectory)'"
            Text="安装包发布目录必须保持为 artifacts\visual-studio-publish\app。请关闭并重新打开 VS 发布页，使用 TuantuanInstaller 配置。实际目录：$(_TuantuanActualPublishDirectory)" />
-    <Error Condition="Exists('$(_TuantuanWorkspaceRoot)\artifacts\releases\$(Version)')"
-           Text="版本 $(Version) 已有安装包，拒绝覆盖。请先递增 Tuantuan.csproj 版本号并添加 CHANGELOG.md 版本记录。" />
   </Target>
   <Target Name="PrepareTuantuanInstallerPublishDirectory"
           BeforeTargets="PrepareForPublish"
@@ -41,18 +39,20 @@
       <_TuantuanPublishedAppDirectory>$(_TuantuanActualPublishDirectory).</_TuantuanPublishedAppDirectory>
       <_TuantuanWindowsPowerShellDirectory>$(SystemRoot)\System32\WindowsPowerShell\v1.0</_TuantuanWindowsPowerShellDirectory>
     </PropertyGroup>
-    <Message Importance="High" Text="正在生成团团完整安装包（含家园和 .NET 运行时）。本步骤跳过测试；发布前请在测试资源管理器中运行全部测试。" />
+    <Message Importance="High" Text="正在生成团团桌面安装包（含 .NET 运行时）。本步骤跳过测试；发布前请在测试资源管理器中运行全部测试。" />
     <!-- Windows PowerShell must not load incompatible PowerShell 7 modules inherited from a parent shell. -->
-    <Exec Command="&quot;$(_TuantuanWindowsPowerShellDirectory)\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(_TuantuanWorkspaceRoot)\scripts\Publish.ps1&quot; -PublishedAppDirectory &quot;$(_TuantuanPublishedAppDirectory)&quot; -SkipTests"
+    <Exec Command="&quot;$(_TuantuanWindowsPowerShellDirectory)\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(_TuantuanWorkspaceRoot)\scripts\Publish.ps1&quot; -PublishedAppDirectory &quot;$(_TuantuanPublishedAppDirectory)&quot; -SkipTests -Repackage"
           EnvironmentVariables="PSModulePath=$(_TuantuanWindowsPowerShellDirectory)\Modules"
           WorkingDirectory="$(_TuantuanWorkspaceRoot)" />
     <PropertyGroup>
       <_TuantuanInstallerOutputDirectory>$(_TuantuanActualPublishDirectory)安装包</_TuantuanInstallerOutputDirectory>
       <_TuantuanInstallerFile>$(_TuantuanWorkspaceRoot)\artifacts\releases\$(Version)\Tuantuan-$(Version)-Setup.exe</_TuantuanInstallerFile>
+      <_TuantuanInstallerGuide>$(_TuantuanWorkspaceRoot)\artifacts\releases\$(Version)\安装和更新说明.md</_TuantuanInstallerGuide>
+      <_TuantuanInstallerChangelog>$(_TuantuanWorkspaceRoot)\artifacts\releases\$(Version)\CHANGELOG.md</_TuantuanInstallerChangelog>
     </PropertyGroup>
     <!-- VS Navigate opens PublishDir. Expose the finished installer there after packaging is complete. -->
     <MakeDir Directories="$(_TuantuanInstallerOutputDirectory)" />
-    <Copy SourceFiles="$(_TuantuanInstallerFile)" DestinationFolder="$(_TuantuanInstallerOutputDirectory)" />
+    <Copy SourceFiles="$(_TuantuanInstallerFile);$(_TuantuanInstallerGuide);$(_TuantuanInstallerChangelog)" DestinationFolder="$(_TuantuanInstallerOutputDirectory)" />
     <Message Importance="High" Text="安装包已生成。点击发布页“导航”，打开“安装包”文件夹：$(_TuantuanInstallerOutputDirectory)\Tuantuan-$(Version)-Setup.exe" />
     <Message Importance="High" Text="完整安装包和更新清单：$(_TuantuanWorkspaceRoot)\artifacts\releases\$(Version)" />
   </Target>

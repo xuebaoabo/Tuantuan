@@ -31,7 +31,7 @@ UsePreviousAppDir=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-MinVersion=10.0.22000
+MinVersion=10.0.19045
 OutputDir={#OutputDir}
 OutputBaseFilename=Tuantuan-{#AppVersion}-Setup
 Compression=lzma2
@@ -48,8 +48,18 @@ SetupMutex=Tuantuan.Setup.Installing
 [Languages]
 Name: "chinesesimp"; MessagesFile: "ChineseSimplified.isl"
 
+[Messages]
+WindowsVersionNotSupported=团团需要 Windows 10 22H2（19045）或更新版本的 64 位 Windows。
+
 [Files]
 Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[InstallDelete]
+Type: files; Name: "{app}\TactileUI.Wpf.xml"
+Type: files; Name: "{app}\Resources\Files\Fonts\README.md"
+; Only old installed runtime files are removed; user saves under LocalAppData stay untouched.
+Type: filesandordirs; Name: "{app}\Home"
+Type: filesandordirs; Name: "{app}\licenses\Home"
 
 #ifndef TestMode
 [Tasks]

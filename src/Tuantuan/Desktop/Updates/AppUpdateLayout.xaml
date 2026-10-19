@@ -12,7 +12,7 @@
         <StackPanel>
             <TextBlock Text="应用更新" Style="{StaticResource SettingsSectionHeading}"/>
             <TextBlock x:Name="Version" FontSize="12" d:Text="当前版本 · 1.0.6"/>
-            <TextBlock Text="检查新版本后，可在这里下载完整安装包并升级。备忘、待办、提醒和设置会保留。" Style="{StaticResource SettingsFieldLabel}"/>
+            <TextBlock Text="升级会保留现有内容和设置。已配置在线更新时，可在这里检查和下载新版。" Style="{StaticResource SettingsFieldLabel}"/>
             <WrapPanel Margin="0,6,0,0">
                 <Button x:Name="CheckButton" Content="检查更新" ToolTip="检查可用的新版本。" Style="{DynamicResource SettingsPrimaryButton}" Margin="0,0,8,0"/>
             </WrapPanel>
@@ -27,7 +27,7 @@
             <Expander x:Name="SourceExpander" Header="高级设置" Margin="0,12,0,0" Style="{DynamicResource SettingsExpander}" AutomationProperties.Name="更新来源">
                 <StackPanel>
                     <TextBlock Text="更新信息地址" Style="{StaticResource SettingsFieldLabel}"/>
-                    <TextBox x:Name="ManifestUrl" TextWrapping="Wrap" AutomationProperties.Name="更新信息地址" ToolTip="本机更新网站例如 http://localhost:18765/latest.json。支持 HTTPS；局域网 HTTP 请使用私有 IP。"/>
+                    <TextBox x:Name="ManifestUrl" TextWrapping="Wrap" AutomationProperties.Name="更新信息地址" ToolTip="仅在软件提供方给出更新地址时填写。留空也可以直接运行新版安装包升级。"/>
                     <TextBlock Text="仅在需要更换更新服务器时修改。留空可停用更新检查；保存地址不会自动联网。" Style="{StaticResource SettingsFieldLabel}"/>
                     <WrapPanel Margin="0,6,0,0">
                         <Button x:Name="SaveButton" Content="保存更新地址" Style="{DynamicResource SettingsSecondaryButton}"/>

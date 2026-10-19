@@ -1,0 +1,4 @@
+PdfPig 0.1.16
+Author: UglyToad
+Project: https://github.com/UglyToad/PdfPig
+License: Apache License 2.0. See PdfPig-APACHE-2.0.txt.

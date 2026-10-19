@@ -1,20 +1,24 @@
-# 安装发布与自建更新网站
+# 开发者发布与更新网站部署说明
+
+本文件供项目维护者使用，不随安装包分发。给普通用户的说明单独保存在[安装和更新说明](user/INSTALL_UPDATE.md)。
+
+仅调整打包方式、附带说明或分发文件时，沿用当前正式版本号，不单列新版本。Visual Studio 发布会在新包生成成功后自动备份同版本旧包；命令行使用 `./scripts/Publish.ps1 -Repackage`。旧包保留在 `artifacts/release-backups/`，不覆盖个人数据。正式功能内容更新时再调整版本号和版本记录。
 
 ## 首版安装
 
 正式版本从 1.0.0 开始；0.1.x、0.2.x 历史开发包保留在 RELEASE.md。
 
-当前安装包位于 `artifacts/releases/1.0.2/Tuantuan-1.0.2-Setup.exe`。Windows 11 x64，当前用户安装，无需单独安装 .NET。从 1.0.1 起可在安装向导中选择有写入权限的目录，后续升级默认沿用上次选择的位置。升级使用相同 AppId 和用户数据目录，禁止旧版本覆盖新版。安装器不会强制结束团团或家园，也不会删除个人数据。
+当前安装包位于 `artifacts/releases/1.0.2/Tuantuan-1.0.2-Setup.exe`。Windows 10 22H2（19045）或 Windows 11 x64，当前用户安装，无需单独安装 .NET。从 1.0.1 起可在安装向导中选择有写入权限的目录，后续升级默认沿用上次选择的位置。升级使用相同 AppId 和用户数据目录，禁止旧版本覆盖新版。安装器不会强制结束团团或家园，也不会删除个人数据。
 
 默认程序目录：`%LOCALAPPDATA%\Programs\Tuantuan`，也可选择例如 `D:\Apps\Tuantuan`。团团数据：`%LOCALAPPDATA%\Tuantuan`。家园存档：`%LOCALAPPDATA%\TuantuanHome`。选择安装目录不会迁移个人数据，卸载保留后两者，重新安装可以继续使用。数据库结构升级沿用现有迁移逻辑：迁移前备份、事务失败回滚。
 
 ## 在 Visual Studio 一键生成完整安装包
 
 1. 打开 `Tuantuan.slnx`，右键 **Tuantuan** 项目 → **发布**，选择 **TuantuanInstaller**。如果仍显示旧配置，关闭发布页后重新打开。旧 ClickOnce 配置已停用，备份在 `artifacts/legacy-publish-profiles`。
-2. 修改 `src/Tuantuan/Tuantuan.csproj` 的 `<Version>`，例如下次从 `1.0.2` 改为 `1.0.3`。在 `CHANGELOG.md` 顶部添加对应的 `## 1.0.3 · YYYY-MM-DD` 和变化，然后保存全部文件。
+2. 正式内容升级时修改 `src/Tuantuan/Tuantuan.csproj` 的 `<Version>`；仅重打安装包时保持原版本号。在根目录 `CHANGELOG.md` 顶部添加对应版本的完整记录，然后保存全部文件。版本记录只维护这一份，程序和安装包使用同一份内容。
 3. 发布前可在 **测试 → 测试资源管理器 → 运行所有测试** 中验证。VS 发布入口直接使用当前构建结果，不在发布过程中重复构建测试，生成清单如实记录 `testsRun=false`。
-4. 点击 **发布**。VS 自包含发布主程序后自动打包家园、资源、运行时和许可证，生成完整安装包与 `latest.json`。不是 ClickOnce，也不是差分补丁。
-5. 显示“成功发布”后，点击当前发布页的 **导航**（或 **目标位置**），打开 **安装包** 文件夹，里面的 `Tuantuan-<版本>-Setup.exe` 就是可双击安装的完整安装包。正式归档同时保存在 `artifacts/releases/<版本>/`。新安装和升级使用同一个安装包，已发布版本不会被覆盖。
+4. 点击 **发布**。VS 自包含发布主程序后自动打包桌面资源、运行时和许可证，生成完整安装包与 `latest.json`。不是 ClickOnce，也不是差分补丁。
+5. 显示“成功发布”后，点击当前发布页的 **导航**（或 **目标位置**），打开 **安装包** 文件夹，里面的 `Tuantuan-<版本>-Setup.exe` 就是可双击安装的完整安装包。正式归档同时保存在 `artifacts/releases/<版本>/`。新安装和升级使用同一个安装包，同版本重打会先将旧包另存备份。
 
 发布页显示“文件夹”是 VS 的发布入口类型；当前 **TuantuanInstaller** 配置会在文件发布完成后自动编译安装包，直接点击右上角 **发布** 即可，无需改成 ClickOnce 或另外寻找安装包选项。
 
@@ -39,7 +43,7 @@
 
 网站提供下载入口与版本记录。脚本运行时保持终端打开，按 Ctrl+C 停止；日常开发推荐直接在 VS 启动。
 
-当前本地版已内置 `http://localhost:18765/latest.json`，无需复制或填写。网站运行后，在团团托盘菜单点 **应用升级**（或设置 → 系统），依次点 **检查更新 → 下载更新 → 安装更新并退出**。程序比较版本并校验下载长度和 SHA-256；安装前先退出家园，草稿保存失败时不会启动安装。打开更新页不会自动联网。
+当前发行包不预置本机测试更新地址。维护者配置更新来源、运行网站后，在团团托盘菜单点 **应用升级**（或设置 → 系统），依次点 **检查更新 → 下载更新 → 安装更新并退出**。程序比较版本并校验下载长度和 SHA-256；草稿保存失败时不会启动安装；如旧版家园仍在运行，安装器会要求先退出。打开更新页不会自动联网。
 
 以后网站改用局域网 IP 或正式域名时，发布者在 `src/Tuantuan/Tuantuan.csproj` 修改 `TuantuanUpdateManifestUrl` 后再发布；地址通过程序集元数据内置给新用户。开发者需要临时切换时可使用客户端的“高级设置”，已保存的自定义地址或显式停用设置保留。localhost 只指运行客户端的本机；给其他电脑使用的安装包应内置网站电脑的局域网 IP 或 HTTPS 地址。
 
@@ -60,13 +64,13 @@
 ## 命令行发布（可选）
 
 1. 修改 `src/Tuantuan/Tuantuan.csproj` 中的 Version：例如修复用 1.0.3，新增兼容功能用 1.1.0，重大不兼容改变用 2.0.0。每段为 0–65535 的整数，无前导零。
-2. 在根目录 `CHANGELOG.md` 顶部新增 `## 1.0.3 · YYYY-MM-DD`，写明这次实际变化。不要覆盖已发布版本的安装包。
+2. 在根目录 `CHANGELOG.md` 顶部新增对应版本的完整记录，不拆分精简版或开发版。安装包附带同一份完整文件，更新信息取其中当前版本的说明。安装和更新指南另用 `docs/user/INSTALL_UPDATE.md`，开发者打包与部署步骤留在本文。仅重打安装包时沿用当前正式版本并使用 `-Repackage`，旧包自动保留备份。
 3. 首次准备打包工具时运行 `./scripts/Install-PackagingTools.ps1`。它从官方仓库下载固定 Inno Setup 6.7.3，核验发布者签名，以便携方式解压到项目 artifacts/tools。
-4. 运行 `./scripts/Publish.ps1`。脚本校验版本记录，按锁文件还原依赖，运行完整测试，自包含发布，附带家园运行文件和许可证，检查发布内容，然后编译安装包。
-5. 检查 `artifacts/releases/<版本>/` 中的安装包、`latest.json`、`SHA256SUMS.txt`、`release-manifest.json` 和测试报告。明确交由人工验证时可运行 `./scripts/Publish.ps1 -SkipTests`；此时不生成测试报告，发布清单记录 testsRun=false。同一版本目录已存在时脚本拒绝覆盖。失败的构建保留在 artifacts/release-staging，修复后可重新运行。
+4. 运行 `./scripts/Publish.ps1`。脚本校验版本记录，按锁文件还原依赖，运行完整测试，自包含发布，附带桌面资源和许可证，检查发布内容，然后编译安装包。
+5. 对外目录 `artifacts/releases/<版本>/` 保留安装包、完整 `CHANGELOG.md`、用户版 `安装和更新说明.md`、`latest.json` 和 `SHA256SUMS.txt`；给普通用户发送安装包及两份说明即可。包含本机路径的 `release-manifest.json` 和测试报告仅留在本次 `artifacts/release-staging/<版本-标识>/` 下，不对外分发。明确交由人工验证时可运行 `./scripts/Publish.ps1 -SkipTests`；此时不生成测试报告，发布清单记录 testsRun=false。同一版本目录已存在时使用 `-Repackage`，新包完成后先备份旧目录，再更新发布目录。失败构建保留在暂存目录，修复后可重新运行。
 6. 把安装包上传到网站，确认能完整下载，再最后替换网站的 `latest.json`。这样客户端不会先看到不存在的安装包。
 
-编译器可以用 `-InnoCompiler` 指定。完整家园依赖默认取相邻 TuantuanHome 项目中已经构建的 `artifacts/integration/package/Home`，许可默认取现有集成交付目录；换电脑时通过 `-HomeDirectory`、`-HomeLicenseDirectory` 指定。家园必须先独立构建，团团脚本不隐式重建 Unity 项目。缺少依赖时停止打包，不生成入口残缺的安装包。
+编译器可以用 `-InnoCompiler` 指定。当前只发布桌面端，不读取相邻 TuantuanHome 项目的构建文件，不再接受 `-HomeDirectory` 或 `-HomeLicenseDirectory`。家园集成源码保留用于后续开发；现有存档仍保存在用户数据目录。覆盖安装只清理程序目录下的 `Home` 和 `licenses/Home`，不删除用户存档。
 
 安装器隔离回归：运行 `./scripts/Test-Installer.ps1`，使用独立测试 AppId 和 artifacts 内安装目录，验证安装、修复、升级、拒绝降级、运行互斥和卸载保留外部数据。
 
